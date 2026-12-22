@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Apuntes e Informes de Ingeniería Civil (UTP) | Alejandro José Felipe Huaranga Alan</title>
-  <meta name="description" content="Descarga 100% gratis y sin registros 100 informes técnicos, laboratorios, planos y tareas de Ingeniería Civil (UTP) organizados por ciclo por Alejandro José Felipe Huaranga Alan." />
+  <meta name="description" content="Descarga 100% gratis y sin registros 100 informes técnicos, laboratorios, exámenes y tareas de Ingeniería Civil (UTP) organizados por ciclo y curso por Alejandro José Felipe Huaranga Alan." />
   <meta name="author" content="Alejandro José Felipe Huaranga Alan" />
-  <meta name="keywords" content="Alejandro José Felipe Huaranga Alan, Ingeniería Civil, UTP, informes universitarios gratis, Construcción, Topografía, Tecnología del Concreto, Mecánica de Fluidos, Geología, Planos y Metrados" />
+  <meta name="keywords" content="Alejandro José Felipe Huaranga Alan, Ingeniería Civil, UTP, informes universitarios gratis, Construcción, Topografía, Tecnología del Concreto, Mecánica de Fluidos, Geología" />
   <meta property="og:title" content="Biblioteca Abierta de Ingeniería Civil | Alejandro José Felipe Huaranga Alan" />
-  <meta property="og:description" content="100 informes, laboratorios y trabajos universitarios de Ingeniería Civil (UTP) organizados por ciclo y disponibles 100% gratis." />
+  <meta property="og:description" content="100 informes, laboratorios, exámenes y tareas de Ingeniería Civil (UTP) organizados por ciclo y curso, 100% gratis." />
   <meta property="og:type" content="website" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Biblioteca Académica de Ingeniería Civil - Alejandro José Felipe Huaranga Alan","description":"Colección gratuita y abierta de 100 informes, laboratorios, cálculos y trabajos universitarios de Ingeniería Civil (UTP) organizados por ciclo académico por Alejandro José Felipe Huaranga Alan.","author":{"@type":"Person","name":"Alejandro José Felipe Huaranga Alan","description":"Estudiante de Ingeniería Civil - Universidad Tecnológica del Perú (UTP)"},"inLanguage":"es-PE","numberOfItems":100}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Biblioteca Académica de Ingeniería Civil - Alejandro José Felipe Huaranga Alan","description":"Colección gratuita y abierta de 100 informes, laboratorios, exámenes y tareas de Ingeniería Civil (UTP) organizados por ciclo y curso por Alejandro José Felipe Huaranga Alan.","author":{"@type":"Person","name":"Alejandro José Felipe Huaranga Alan","description":"Estudiante de Ingeniería Civil - Universidad Tecnológica del Perú (UTP)"},"inLanguage":"es-PE","numberOfItems":100}</script>
   <style>
     :root {
       --bg: #f8fafc;
@@ -33,7 +33,7 @@
     header {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
       color: #fff;
-      padding: 44px 20px 38px;
+      padding: 40px 20px 34px;
     }
     .wrap { max-width: 1120px; margin: 0 auto; }
     .badge-free {
@@ -49,23 +49,22 @@
       letter-spacing: 0.4px;
       text-transform: uppercase;
     }
-    h1 { margin: 0 0 10px; font-size: clamp(24px, 3.5vw, 36px); font-weight: 800; letter-spacing: -0.5px; }
-    .subtitle { margin: 0; color: #cbd5e1; max-width: 760px; font-size: 16px; }
-    .stats { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px; }
+    h1 { margin: 0 0 8px; font-size: clamp(24px, 3.5vw, 34px); font-weight: 800; letter-spacing: -0.5px; }
+    .subtitle { margin: 0; color: #cbd5e1; max-width: 760px; font-size: 15.5px; }
+    .stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
     .stat {
       background: rgba(255,255,255,0.09);
       border: 1px solid rgba(255,255,255,0.14);
-      padding: 10px 16px;
+      padding: 8px 14px;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 13.5px;
     }
-    .stat strong { font-size: 18px; color: #fff; margin-right: 4px; }
-    main { padding: 28px 20px 60px; }
-    .controls {
-      display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
-      margin-bottom: 16px;
-    }
-    #search {
+    .stat strong { font-size: 17px; color: #fff; margin-right: 4px; }
+    main { padding: 28px 20px 64px; min-height: 60vh; }
+
+    /* Search & tabs */
+    .top-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 18px; }
+    #globalSearch {
       flex: 1; min-width: 240px;
       padding: 12px 16px;
       border: 1px solid var(--border);
@@ -74,19 +73,9 @@
       background: var(--surface);
       outline: none;
     }
-    #search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29,78,216,0.12); }
-    #courseSelect {
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 14px;
-      background: var(--surface);
-      color: var(--ink);
-      max-width: 340px;
-    }
-    .cycle-tabs {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;
-    }
+    #globalSearch:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29,78,216,0.12); }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
     .tab {
       border: 1px solid var(--border);
       background: var(--surface);
@@ -100,80 +89,108 @@
     }
     .tab:hover { border-color: var(--accent); color: var(--accent); }
     .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
-    .count-bar { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
-    .cycle-section { margin-bottom: 36px; }
+
+    /* Cycle sections & Course cards */
+    .cycle-section { margin-bottom: 34px; }
     .cycle-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between;
       border-bottom: 2px solid var(--border);
-      padding-bottom: 8px;
-      margin-bottom: 16px;
+      padding-bottom: 8px; margin-bottom: 16px;
     }
-    .cycle-header h2 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 800;
-      color: #0f172a;
+    .cycle-header h2 { margin: 0; font-size: 19px; font-weight: 800; color: #0f172a; }
+    .cycle-count {
+      background: #e2e8f0; color: #334155;
+      font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
     }
-    .cycle-badge {
-      background: #e2e8f0;
-      color: #334155;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .grid {
+    .course-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 16px;
     }
-    .card {
+    .course-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.15s, box-shadow 0.15s;
+      border-radius: 14px;
+      padding: 20px;
+      cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+      text-align: left;
     }
-    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,23,42,0.06); }
-    .course-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 3px 9px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-      text-transform: uppercase;
+    .course-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 24px rgba(15,23,42,0.08);
     }
-    .card h3 {
-      margin: 0 0 8px;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.35;
+    .course-card h3 { margin: 0 0 10px; font-size: 16.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .cat-pill {
+      font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 6px;
+      background: #f1f5f9; color: #334155;
     }
-    .card-meta { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
-    .actions { display: flex; gap: 8px; }
+    .course-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 12px; border-top: 1px solid #f1f5f9;
+      font-size: 13px; font-weight: 700; color: var(--accent);
+    }
+    .course-footer span.muted { color: var(--muted); font-weight: 500; }
+
+    /* Course Detail View */
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--ink); padding: 9px 16px; border-radius: 10px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      margin-bottom: 20px; transition: all 0.15s;
+    }
+    .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .course-banner {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px 24px; margin-bottom: 22px;
+    }
+    .course-banner .period-tag {
+      display: inline-block; font-size: 12px; font-weight: 700;
+      color: var(--accent); background: var(--accent-soft);
+      padding: 4px 10px; border-radius: 6px; margin-bottom: 8px;
+    }
+    .course-banner h2 { margin: 0 0 6px; font-size: 24px; font-weight: 800; }
+    .course-banner p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .cat-section { margin-bottom: 28px; }
+    .cat-heading {
+      font-size: 16px; font-weight: 800; color: #1e293b;
+      margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .doc-list { display: flex; flex-direction: column; gap: 10px; }
+    .doc-row {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .doc-row:hover { border-color: #cbd5e1; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
+    .doc-info { flex: 1; min-width: 240px; }
+    .doc-title { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+    .doc-meta { font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .tag-cat {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 5px;
+    }
+    .tag-exam { background: #fef2f2; color: #b91c1c; }
+    .tag-lab { background: #ecfdf5; color: #047857; }
+    .tag-inf { background: #eff6ff; color: #1d4ed8; }
+    .tag-tar { background: #fefce8; color: #a16207; }
+
+    .doc-actions { display: flex; gap: 8px; }
     .btn {
-      flex: 1;
-      text-align: center;
-      text-decoration: none;
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      transition: background 0.15s;
+      text-decoration: none; padding: 8px 14px; border-radius: 8px;
+      font-size: 13px; font-weight: 600; white-space: nowrap; transition: background 0.15s;
     }
     .btn-view { background: #f1f5f9; color: var(--ink); }
     .btn-view:hover { background: #e2e8f0; }
     .btn-dl { background: var(--accent); color: #fff; }
     .btn-dl:hover { background: var(--accent-hover); }
+
     footer {
       border-top: 1px solid var(--border);
       padding: 26px 20px;
@@ -190,52 +207,20 @@
       <span class="badge-free">Acceso 100% Gratuito · Sin Registro · Sin Paywall</span>
       <h1>Biblioteca Académica de Ingeniería Civil</h1>
       <p class="subtitle">
-        Informes técnicos, laboratorios, cálculos y trabajos universitarios realizados en la
+        Informes técnicos, laboratorios, exámenes y tareas realizadas en la
         <strong>Universidad Tecnológica del Perú (UTP)</strong> por
-        <strong>Alejandro José Felipe Huaranga Alan</strong>. Organizados por ciclo académico y compartidos libremente para apoyar a otros estudiantes.
+        <strong>Alejandro José Felipe Huaranga Alan</strong>. Elige un ciclo y abre el curso para ver y descargar los documentos gratis.
       </p>
       <div class="stats">
-        <div class="stat"><strong>100</strong> Documentos PDF</div>
         <div class="stat"><strong>7</strong> Ciclos</div>
-        <div class="stat"><strong>21</strong> Cursos</div>
+        <div class="stat"><strong>22</strong> Cursos</div>
+        <div class="stat"><strong>100</strong> Documentos PDF</div>
         <div class="stat"><strong>100%</strong> Descarga Libre</div>
       </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <div class="controls">
-      <input id="search" type="search" placeholder="Buscar por curso, ciclo o tema (ej. concreto, topografía, 2026, química)..." />
-      <select id="courseSelect">
-        <option value="ALL">Todos los cursos (21)</option>
-        <option value="CÁLCULO I">CÁLCULO I</option>
-        <option value="CÁLCULO II">CÁLCULO II</option>
-        <option value="CIUDADANÍA Y REFLEXIÓN ÉTICA">CIUDADANÍA Y REFLEXIÓN ÉTICA</option>
-        <option value="COMPRENSIÓN Y REDACCIÓN DE TEXTOS I">COMPRENSIÓN Y REDACCIÓN DE TEXTOS I</option>
-        <option value="COMPRENSIÓN Y REDACCIÓN DE TEXTOS II">COMPRENSIÓN Y REDACCIÓN DE TEXTOS II</option>
-        <option value="CONSTRUCCIÓN">CONSTRUCCIÓN</option>
-        <option value="DIBUJO PARA INGENIERÍA">DIBUJO PARA INGENIERÍA</option>
-        <option value="ESTADÍSTICA DESCRIPTIVA Y PROBABILIDADES">ESTADÍSTICA DESCRIPTIVA Y PROBABILIDADES</option>
-        <option value="FLUIDOS Y TERMODINÁMICA">FLUIDOS Y TERMODINÁMICA</option>
-        <option value="FUNDAMENTOS DE DINÁMICA">FUNDAMENTOS DE DINÁMICA</option>
-        <option value="GEOLOGÍA">GEOLOGÍA</option>
-        <option value="GEOMÁTICA">GEOMÁTICA</option>
-        <option value="INDIVIDUO Y MEDIO AMBIENTE">INDIVIDUO Y MEDIO AMBIENTE</option>
-        <option value="LABORATORIO DE FLUIDOS Y TERMODINÁMICA">LABORATORIO DE FLUIDOS Y TERMODINÁMICA</option>
-        <option value="LABORATORIO DE MATERIALES DE CONSTRUCCIÓN">LABORATORIO DE MATERIALES DE CONSTRUCCIÓN</option>
-        <option value="LABORATORIO DE MECÁNICA CLÁSICA">LABORATORIO DE MECÁNICA CLÁSICA</option>
-        <option value="LABORATORIO DE MECÁNICA DE FLUIDOS">LABORATORIO DE MECÁNICA DE FLUIDOS</option>
-        <option value="MECÁNICA CLÁSICA">MECÁNICA CLÁSICA</option>
-        <option value="PROBLEMAS Y DESAFÍOS EN EL PERÚ ACTUAL">PROBLEMAS Y DESAFÍOS EN EL PERÚ ACTUAL</option>
-        <option value="TECNOLOGÍA DEL CONCRETO">TECNOLOGÍA DEL CONCRETO</option>
-        <option value="TOPOGRAFÍA - INGENIERIA CIVIL">TOPOGRAFÍA - INGENIERIA CIVIL</option>
-      </select>
-    </div>
-
-    <div class="cycle-tabs" id="cycleTabs"></div>
-    <div class="count-bar" id="countBar"></div>
-    <div id="sections"></div>
-  </main>
+  <main class="wrap" id="app"></main>
 
   <footer>
     <div class="wrap">
@@ -245,92 +230,237 @@
   </footer>
 
   <script>
-    const DOCS = [{"course":"CÁLCULO I","courseSlug":"CALCULO_I","period":"2025-2 - Ciclo 2 Agosto","title":"CÁLCULO I - (AC-S08-AP) AVANCE DE PORTAFOLIO","file":"CALCULO_I_-_AC-S08-AP_AVANCE_DE_PORTAFOLIO_-_Alejandro_Huaranga.pdf","url":"pdfs/CALCULO_I/CALCULO_I_-_AC-S08-AP_AVANCE_DE_PORTAFOLIO_-_Alejandro_Huaranga.pdf","sizeMB":"0.87"},{"course":"CÁLCULO I","courseSlug":"CALCULO_I","period":"2025-2 - Ciclo 2 Agosto","title":"CÁLCULO I - (AC-S18-PTF) PORTAFOLIO FINAL","file":"CALCULO_I_-_AC-S18-PTF_PORTAFOLIO_FINAL_-_Alejandro_Huaranga.pdf","url":"pdfs/CALCULO_I/CALCULO_I_-_AC-S18-PTF_PORTAFOLIO_FINAL_-_Alejandro_Huaranga.pdf","sizeMB":"1.10"},{"course":"CÁLCULO II","courseSlug":"CALCULO_II","period":"2026-0 - Verano 2026","title":"CÁLCULO II - (AC-S09-PTF) PORTAFOLIO FINAL","file":"CALCULO_II_-_AC-S09-PTF_PORTAFOLIO_FINAL_-_Alejandro_Huaranga.pdf","url":"pdfs/CALCULO_II/CALCULO_II_-_AC-S09-PTF_PORTAFOLIO_FINAL_-_Alejandro_Huaranga.pdf","sizeMB":"1.22"},{"course":"CIUDADANÍA Y REFLEXIÓN ÉTICA","courseSlug":"CIUDADANIA_Y_REFLEXION_ETICA","period":"2025-2 - Ciclo 2 Agosto","title":"CIUDADANÍA Y REFLEXIÓN ÉTICA - (AC-S04-TA1) – Tarea Académica 1","file":"CIUDADANIA_Y_REFLEXION_ETICA_-_AC-S04-TA1_Tarea_Academica_1_-_Alejandro_Huaranga.pdf","url":"pdfs/CIUDADANIA_Y_REFLEXION_ETICA/CIUDADANIA_Y_REFLEXION_ETICA_-_AC-S04-TA1_Tarea_Academica_1_-_Alejandro_Huaranga.pdf","sizeMB":"0.25"},{"course":"CIUDADANÍA Y REFLEXIÓN ÉTICA","courseSlug":"CIUDADANIA_Y_REFLEXION_ETICA","period":"2025-2 - Ciclo 2 Agosto","title":"CIUDADANÍA Y REFLEXIÓN ÉTICA - (AC-S09-TA2) – Tarea Académica 2","file":"CIUDADANIA_Y_REFLEXION_ETICA_-_AC-S09-TA2_Tarea_Academica_2_-_Alejandro_Huaranga.pdf","url":"pdfs/CIUDADANIA_Y_REFLEXION_ETICA/CIUDADANIA_Y_REFLEXION_ETICA_-_AC-S09-TA2_Tarea_Academica_2_-_Alejandro_Huaranga.pdf","sizeMB":"0.20"},{"course":"CIUDADANÍA Y REFLEXIÓN ÉTICA","courseSlug":"CIUDADANIA_Y_REFLEXION_ETICA","period":"2025-2 - Ciclo 2 Agosto","title":"CIUDADANÍA Y REFLEXIÓN ÉTICA - (AC-S12-PC) – Práctica Calificada","file":"CIUDADANIA_Y_REFLEXION_ETICA_-_AC-S12-PC_Practica_Calificada_-_Alejandro_Huaranga.pdf","url":"pdfs/CIUDADANIA_Y_REFLEXION_ETICA/CIUDADANIA_Y_REFLEXION_ETICA_-_AC-S12-PC_Practica_Calificada_-_Alejandro_Huaranga.pdf","sizeMB":"0.30"},{"course":"CIUDADANÍA Y REFLEXIÓN ÉTICA","courseSlug":"CIUDADANIA_Y_REFLEXION_ETICA","period":"2025-2 - Ciclo 2 Agosto","title":"CIUDADANÍA Y REFLEXIÓN ÉTICA - (AC-S17-EXFN) – Examen Final","file":"CIUDADANIA_Y_REFLEXION_ETICA_-_AC-S17-EXFN_Examen_Final_-_Alejandro_Huaranga.pdf","url":"pdfs/CIUDADANIA_Y_REFLEXION_ETICA/CIUDADANIA_Y_REFLEXION_ETICA_-_AC-S17-EXFN_Examen_Final_-_Alejandro_Huaranga.pdf","sizeMB":"0.23"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_I","period":"2024-2 - Ciclo 2 Agosto","title":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I - (AC-S03) Semana 03 - Tema 01 Tarea - Tarea Académica 1 (","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S03_Semana_03_-_Tema_01_Tarea_-_Tar_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_I/COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S03_Semana_03_-_Tema_01_Tarea_-_Tar_-_Alejandro_Huaranga.pdf","sizeMB":"0.13"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_I","period":"2024-2 - Ciclo 2 Agosto","title":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I - (AC-S07) Semana 07 - Tema 01 Tarea - Práctica Calificada","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S07_Semana_07_-_Tema_01_Tarea_-_Pra_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_I/COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S07_Semana_07_-_Tema_01_Tarea_-_Pra_-_Alejandro_Huaranga.pdf","sizeMB":"0.13"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_I","period":"2024-2 - Ciclo 2 Agosto","title":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I - (AC-S15) Semana 15 - Tema 01 Tarea - Práctica Calificada","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S15_Semana_15_-_Tema_01_Tarea_-_Pra_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_I/COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S15_Semana_15_-_Tema_01_Tarea_-_Pra_-_Alejandro_Huaranga.pdf","sizeMB":"0.15"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_I","period":"2024-2 - Ciclo 2 Agosto","title":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I - (AC-S18) Semana 18 - Tema 01 Tarea - Examen Final (EXFN)","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S18_Semana_18_-_Tema_01_Tarea_-_Exa_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_I/COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S18_Semana_18_-_Tema_01_Tarea_-_Exa_-_Alejandro_Huaranga.pdf","sizeMB":"0.12"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_I","period":"2024-2 - Ciclo 2 Agosto","title":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I - REFORZAMIENTO ACADÉMICO","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_REFORZAMIENTO_ACADEMICO_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_I/COMPRENSION_Y_REDACCION_DE_TEX_-_REFORZAMIENTO_ACADEMICO_-_Alejandro_Huaranga.pdf","sizeMB":"0.13"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_I","period":"2024-2 - Ciclo 2 Agosto","title":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I - Semana 01 - Temas 01 y 02 Tarea - Redacción de un texto","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_01_-_Temas_01_y_02_Tarea_-_Reda_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_I/COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_01_-_Temas_01_y_02_Tarea_-_Reda_-_Alejandro_Huaranga.pdf","sizeMB":"0.70"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_I","period":"2024-2 - Ciclo 2 Agosto","title":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I - Semana 02 - Temas 01 y 02 Tarea - Presentación del esque","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_02_-_Temas_01_y_02_Tarea_-_Pres_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_I/COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_02_-_Temas_01_y_02_Tarea_-_Pres_-_Alejandro_Huaranga.pdf","sizeMB":"0.12"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_I","period":"2024-2 - Ciclo 2 Agosto","title":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I - Semana 02 - Temas 01 y 02 Tarea - Redacción preliminar d","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_02_-_Temas_01_y_02_Tarea_-_Reda_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_I/COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_02_-_Temas_01_y_02_Tarea_-_Reda_-_Alejandro_Huaranga.pdf","sizeMB":"0.21"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_II","period":"2025-0 - Verano 2025","title":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II - (AC-S02) Semana 02 - Tema 02 Tarea - Tarea Académica 1","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S02_Semana_02_-_Tema_02_Tarea_-_Tar_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_II/COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S02_Semana_02_-_Tema_02_Tarea_-_Tar_-_Alejandro_Huaranga.pdf","sizeMB":"0.09"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_II","period":"2025-0 - Verano 2025","title":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II - (AC-S04) Semana 04 - Tema 02 Tarea - Práctica Calificada","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S04_Semana_04_-_Tema_02_Tarea_-_Pra_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_II/COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S04_Semana_04_-_Tema_02_Tarea_-_Pra_-_Alejandro_Huaranga.pdf","sizeMB":"0.23"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_II","period":"2025-0 - Verano 2025","title":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II - (AC-S06) Semana 06 - Tema 02 Tarea - Tarea Académica 2","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S06_Semana_06_-_Tema_02_Tarea_-_Tar_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_II/COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S06_Semana_06_-_Tema_02_Tarea_-_Tar_-_Alejandro_Huaranga.pdf","sizeMB":"0.15"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_II","period":"2025-0 - Verano 2025","title":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II - (AC-S08) Semana 08 - Tema 02 Tarea - Práctica Calificada","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S08_Semana_08_-_Tema_02_Tarea_-_Pra_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_II/COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S08_Semana_08_-_Tema_02_Tarea_-_Pra_-_Alejandro_Huaranga.pdf","sizeMB":"0.02"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_II","period":"2025-0 - Verano 2025","title":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II - (AC-S09) Semana 09 - Tema 01 Tarea - Examen Final","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S09_Semana_09_-_Tema_01_Tarea_-_Exa_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_II/COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S09_Semana_09_-_Tema_01_Tarea_-_Exa_-_Alejandro_Huaranga.pdf","sizeMB":"0.02"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_II","period":"2025-0 - Verano 2025","title":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II - Semana 01 - Tema 01 Tarea - El correo electrónico ejerci","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_01_-_Tema_01_Tarea_-_El_correo_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_II/COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_01_-_Tema_01_Tarea_-_El_correo_-_Alejandro_Huaranga.pdf","sizeMB":"0.19"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_II","period":"2025-0 - Verano 2025","title":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II - Semana 01 - Tema 02 Tarea - Ejercicio de transferencia c","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_01_-_Tema_02_Tarea_-_Ejercicio_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_II/COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_01_-_Tema_02_Tarea_-_Ejercicio_-_Alejandro_Huaranga.pdf","sizeMB":"0.19"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_II","period":"2025-0 - Verano 2025","title":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II - Semana 02 - Tema 01 Tarea académica 1 organizador, esque","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_02_-_Tema_01_Tarea_academica_1_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_II/COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_02_-_Tema_01_Tarea_academica_1_-_Alejandro_Huaranga.pdf","sizeMB":"0.24"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_II","period":"2025-0 - Verano 2025","title":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II - Semana 03 - Tema 01 Tarea - Ejercicio de transferencia d","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_03_-_Tema_01_Tarea_-_Ejercicio_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_II/COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_03_-_Tema_01_Tarea_-_Ejercicio_-_Alejandro_Huaranga.pdf","sizeMB":"0.22"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_II","period":"2025-0 - Verano 2025","title":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II - Semana 04 - Tema 01 Tarea - Práctica calificada 1 versió","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_04_-_Tema_01_Tarea_-_Practica_c_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_II/COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_04_-_Tema_01_Tarea_-_Practica_c_-_Alejandro_Huaranga.pdf","sizeMB":"0.23"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"CONSTRUCCIÓN - Tarea Académica - SEMANA 01","file":"CONSTRUCCION_-_Tarea_Academica_-_SEMANA_01_-_Alejandro_Huaranga.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_-_SEMANA_01_-_Alejandro_Huaranga.pdf","sizeMB":"3.88"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"CONSTRUCCIÓN - Tarea Académica N° 01 - SEMANA 01","file":"CONSTRUCCION_-_Tarea_Academica_N_01_-_SEMANA_01_-_Alejandro_Huaranga.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_01_-_SEMANA_01_-_Alejandro_Huaranga.pdf","sizeMB":"3.88"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"CONSTRUCCIÓN - Tarea Académica N° 02 - SEMANA 02","file":"CONSTRUCCION_-_Tarea_Academica_N_02_-_SEMANA_02_-_Alejandro_Huaranga.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_02_-_SEMANA_02_-_Alejandro_Huaranga.pdf","sizeMB":"5.72"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"CONSTRUCCIÓN - Tarea Académica N° 03 - SEMANA 03","file":"CONSTRUCCION_-_Tarea_Academica_N_03_-_SEMANA_03_-_Alejandro_Huaranga.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_03_-_SEMANA_03_-_Alejandro_Huaranga.pdf","sizeMB":"0.73"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"CONSTRUCCIÓN - Tarea Académica N° 05 - SEMANA 06","file":"CONSTRUCCION_-_Tarea_Academica_N_05_-_SEMANA_06_-_Alejandro_Huaranga.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_05_-_SEMANA_06_-_Alejandro_Huaranga.pdf","sizeMB":"0.88"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"CONSTRUCCIÓN - Tarea Académica N° 067- SEMANA 09","file":"CONSTRUCCION_-_Tarea_Academica_N_067-_SEMANA_09_-_Alejandro_Huaranga.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_067-_SEMANA_09_-_Alejandro_Huaranga.pdf","sizeMB":"2.12"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"CONSTRUCCIÓN - Tarea Académica N° 06 - SEMANA 07","file":"CONSTRUCCION_-_Tarea_Academica_N_06_-_SEMANA_07_-_Alejandro_Huaranga.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_06_-_SEMANA_07_-_Alejandro_Huaranga.pdf","sizeMB":"1.18"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"CONSTRUCCIÓN - Tarea Académica N° 08- SEMANA 10","file":"CONSTRUCCION_-_Tarea_Academica_N_08-_SEMANA_10_-_Alejandro_Huaranga.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_08-_SEMANA_10_-_Alejandro_Huaranga.pdf","sizeMB":"0.24"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"CONSTRUCCIÓN - Tarea Académica N° 09- SEMANA 11","file":"CONSTRUCCION_-_Tarea_Academica_N_09-_SEMANA_11_-_Alejandro_Huaranga.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_09-_SEMANA_11_-_Alejandro_Huaranga.pdf","sizeMB":"1.88"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"CONSTRUCCIÓN - Tarea Académica N° 10- SEMANA 13","file":"CONSTRUCCION_-_Tarea_Academica_N_10-_SEMANA_13_-_Alejandro_Huaranga.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_10-_SEMANA_13_-_Alejandro_Huaranga.pdf","sizeMB":"1.40"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"CONSTRUCCIÓN - Tarea Académica N° 11- SEMANA 15","file":"CONSTRUCCION_-_Tarea_Academica_N_11-_SEMANA_15_-_Alejandro_Huaranga.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_11-_SEMANA_15_-_Alejandro_Huaranga.pdf","sizeMB":"3.28"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"CONSTRUCCIÓN - Tarea Académica N° 4 - SEMANA 05","file":"CONSTRUCCION_-_Tarea_Academica_N_4_-_SEMANA_05_-_Alejandro_Huaranga.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_4_-_SEMANA_05_-_Alejandro_Huaranga.pdf","sizeMB":"0.41"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"CONSTRUCCIÓN - Tarea Académica N° 4 - SEMANA 05","file":"CONSTRUCCION_-_Tarea_Academica_N_4_-_SEMANA_05_-_Alejandro_Huaranga_2.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_4_-_SEMANA_05_-_Alejandro_Huaranga_2.pdf","sizeMB":"0.41"},{"course":"DIBUJO PARA INGENIERÍA","courseSlug":"DIBUJO_PARA_INGENIERIA","period":"2025-2 - Ciclo 2 Agosto","title":"DIBUJO PARA INGENIERÍA - PROYECTO FINAL","file":"DIBUJO_PARA_INGENIERIA_-_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf","url":"pdfs/DIBUJO_PARA_INGENIERIA/DIBUJO_PARA_INGENIERIA_-_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf","sizeMB":"0.65"},{"course":"ESTADÍSTICA DESCRIPTIVA Y PROBABILIDADES","courseSlug":"ESTADISTICA_DESCRIPTIVA_Y_PROBABILIDADES","period":"2025-2 - Ciclo 2 Agosto","title":"ESTADÍSTICA DESCRIPTIVA Y PROBABILIDADES - (AC-S10-APF) Avance de proyecto final","file":"ESTADISTICA_DESCRIPTIVA_Y_PROB_-_AC-S10-APF_Avance_de_proyecto_final_-_Alejandro_Huaranga.pdf","url":"pdfs/ESTADISTICA_DESCRIPTIVA_Y_PROBABILIDADES/ESTADISTICA_DESCRIPTIVA_Y_PROB_-_AC-S10-APF_Avance_de_proyecto_final_-_Alejandro_Huaranga.pdf","sizeMB":"0.66"},{"course":"ESTADÍSTICA DESCRIPTIVA Y PROBABILIDADES","courseSlug":"ESTADISTICA_DESCRIPTIVA_Y_PROBABILIDADES","period":"2025-2 - Ciclo 2 Agosto","title":"ESTADÍSTICA DESCRIPTIVA Y PROBABILIDADES - (AC-S10-APF) Avance de proyecto final","file":"ESTADISTICA_DESCRIPTIVA_Y_PROB_-_AC-S10-APF_Avance_de_proyecto_final_-_Alejandro_Huaranga_2.pdf","url":"pdfs/ESTADISTICA_DESCRIPTIVA_Y_PROBABILIDADES/ESTADISTICA_DESCRIPTIVA_Y_PROB_-_AC-S10-APF_Avance_de_proyecto_final_-_Alejandro_Huaranga_2.pdf","sizeMB":"0.57"},{"course":"ESTADÍSTICA DESCRIPTIVA Y PROBABILIDADES","courseSlug":"ESTADISTICA_DESCRIPTIVA_Y_PROBABILIDADES","period":"2025-2 - Ciclo 2 Agosto","title":"ESTADÍSTICA DESCRIPTIVA Y PROBABILIDADES - (AC-S17-PROY) PROYECTO FINAL","file":"ESTADISTICA_DESCRIPTIVA_Y_PROB_-_AC-S17-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf","url":"pdfs/ESTADISTICA_DESCRIPTIVA_Y_PROBABILIDADES/ESTADISTICA_DESCRIPTIVA_Y_PROB_-_AC-S17-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf","sizeMB":"0.28"},{"course":"ESTADÍSTICA DESCRIPTIVA Y PROBABILIDADES","courseSlug":"ESTADISTICA_DESCRIPTIVA_Y_PROBABILIDADES","period":"2025-2 - Ciclo 2 Agosto","title":"ESTADÍSTICA DESCRIPTIVA Y PROBABILIDADES - (AC-S17-PROY) PROYECTO FINAL","file":"ESTADISTICA_DESCRIPTIVA_Y_PROB_-_AC-S17-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga_2.pdf","url":"pdfs/ESTADISTICA_DESCRIPTIVA_Y_PROBABILIDADES/ESTADISTICA_DESCRIPTIVA_Y_PROB_-_AC-S17-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga_2.pdf","sizeMB":"0.69"},{"course":"FLUIDOS Y TERMODINÁMICA","courseSlug":"FLUIDOS_Y_TERMODINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"FLUIDOS Y TERMODINÁMICA - (AC-S11-APF) AVANCE DE PROYECTO FINAL","file":"FLUIDOS_Y_TERMODINAMICA_-_AC-S11-APF_AVANCE_DE_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf","url":"pdfs/FLUIDOS_Y_TERMODINAMICA/FLUIDOS_Y_TERMODINAMICA_-_AC-S11-APF_AVANCE_DE_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf","sizeMB":"0.39"},{"course":"FLUIDOS Y TERMODINÁMICA","courseSlug":"FLUIDOS_Y_TERMODINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"FLUIDOS Y TERMODINÁMICA - (AC-S18-PROY) PROYECTO FINAL","file":"FLUIDOS_Y_TERMODINAMICA_-_AC-S18-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf","url":"pdfs/FLUIDOS_Y_TERMODINAMICA/FLUIDOS_Y_TERMODINAMICA_-_AC-S18-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf","sizeMB":"2.87"},{"course":"FLUIDOS Y TERMODINÁMICA","courseSlug":"FLUIDOS_Y_TERMODINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"FLUIDOS Y TERMODINÁMICA - (AC-S18-PROY) PROYECTO FINAL","file":"FLUIDOS_Y_TERMODINAMICA_-_AC-S18-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga_2.pdf","url":"pdfs/FLUIDOS_Y_TERMODINAMICA/FLUIDOS_Y_TERMODINAMICA_-_AC-S18-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga_2.pdf","sizeMB":"2.94"},{"course":"FLUIDOS Y TERMODINÁMICA","courseSlug":"FLUIDOS_Y_TERMODINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"FLUIDOS Y TERMODINÁMICA - Ideas de Proyectos","file":"FLUIDOS_Y_TERMODINAMICA_-_Ideas_de_Proyectos_-_Alejandro_Huaranga.pdf","url":"pdfs/FLUIDOS_Y_TERMODINAMICA/FLUIDOS_Y_TERMODINAMICA_-_Ideas_de_Proyectos_-_Alejandro_Huaranga.pdf","sizeMB":"0.15"},{"course":"FUNDAMENTOS DE DINÁMICA","courseSlug":"FUNDAMENTOS_DE_DINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"FUNDAMENTOS DE DINÁMICA - ACTIVIDAD SEMANA 17","file":"FUNDAMENTOS_DE_DINAMICA_-_ACTIVIDAD_SEMANA_17_-_Alejandro_Huaranga.pdf","url":"pdfs/FUNDAMENTOS_DE_DINAMICA/FUNDAMENTOS_DE_DINAMICA_-_ACTIVIDAD_SEMANA_17_-_Alejandro_Huaranga.pdf","sizeMB":"1.78"},{"course":"FUNDAMENTOS DE DINÁMICA","courseSlug":"FUNDAMENTOS_DE_DINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"FUNDAMENTOS DE DINÁMICA - ACTIVIDAD SEMANA 8","file":"FUNDAMENTOS_DE_DINAMICA_-_ACTIVIDAD_SEMANA_8_-_Alejandro_Huaranga.pdf","url":"pdfs/FUNDAMENTOS_DE_DINAMICA/FUNDAMENTOS_DE_DINAMICA_-_ACTIVIDAD_SEMANA_8_-_Alejandro_Huaranga.pdf","sizeMB":"0.81"},{"course":"FUNDAMENTOS DE DINÁMICA","courseSlug":"FUNDAMENTOS_DE_DINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"FUNDAMENTOS DE DINÁMICA - Actividad semana 3","file":"FUNDAMENTOS_DE_DINAMICA_-_Actividad_semana_3_-_Alejandro_Huaranga.pdf","url":"pdfs/FUNDAMENTOS_DE_DINAMICA/FUNDAMENTOS_DE_DINAMICA_-_Actividad_semana_3_-_Alejandro_Huaranga.pdf","sizeMB":"0.73"},{"course":"FUNDAMENTOS DE DINÁMICA","courseSlug":"FUNDAMENTOS_DE_DINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"FUNDAMENTOS DE DINÁMICA - Actividad semana 4","file":"FUNDAMENTOS_DE_DINAMICA_-_Actividad_semana_4_-_Alejandro_Huaranga.pdf","url":"pdfs/FUNDAMENTOS_DE_DINAMICA/FUNDAMENTOS_DE_DINAMICA_-_Actividad_semana_4_-_Alejandro_Huaranga.pdf","sizeMB":"0.95"},{"course":"FUNDAMENTOS DE DINÁMICA","courseSlug":"FUNDAMENTOS_DE_DINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"FUNDAMENTOS DE DINÁMICA - ejercicios 10","file":"FUNDAMENTOS_DE_DINAMICA_-_ejercicios_10_-_Alejandro_Huaranga.pdf","url":"pdfs/FUNDAMENTOS_DE_DINAMICA/FUNDAMENTOS_DE_DINAMICA_-_ejercicios_10_-_Alejandro_Huaranga.pdf","sizeMB":"2.12"},{"course":"GEOLOGÍA","courseSlug":"GEOLOGIA","period":"2026-0 - Verano 2026","title":"GEOLOGÍA - (AC-S05) Semana 05 – Tema 01 Evaluación - Tarea Académic","file":"GEOLOGIA_-_AC-S05_Semana_05_Tema_01_Evaluacion_-_-_Alejandro_Huaranga.pdf","url":"pdfs/GEOLOGIA/GEOLOGIA_-_AC-S05_Semana_05_Tema_01_Evaluacion_-_-_Alejandro_Huaranga.pdf","sizeMB":"6.61"},{"course":"GEOLOGÍA","courseSlug":"GEOLOGIA","period":"2026-0 - Verano 2026","title":"GEOLOGÍA - (AC-S05) Semana 05– Tema 01 Evaluación - Tarea Académica","file":"GEOLOGIA_-_AC-S05_Semana_05_Tema_01_Evaluacion_-_-_Alejandro_Huaranga_2.pdf","url":"pdfs/GEOLOGIA/GEOLOGIA_-_AC-S05_Semana_05_Tema_01_Evaluacion_-_-_Alejandro_Huaranga_2.pdf","sizeMB":"0.69"},{"course":"GEOLOGÍA","courseSlug":"GEOLOGIA","period":"2026-0 - Verano 2026","title":"GEOLOGÍA - (AC-S06) Semana 06 – Tema 01 Evaluación - Tarea Académic","file":"GEOLOGIA_-_AC-S06_Semana_06_Tema_01_Evaluacion_-_-_Alejandro_Huaranga.pdf","url":"pdfs/GEOLOGIA/GEOLOGIA_-_AC-S06_Semana_06_Tema_01_Evaluacion_-_-_Alejandro_Huaranga.pdf","sizeMB":"0.40"},{"course":"GEOLOGÍA","courseSlug":"GEOLOGIA","period":"2026-0 - Verano 2026","title":"GEOLOGÍA - (AC-S18) Semana 18 – Tema 01 Evaluación - Trabajo Final","file":"GEOLOGIA_-_AC-S18_Semana_18_Tema_01_Evaluacion_-_-_Alejandro_Huaranga.pdf","url":"pdfs/GEOLOGIA/GEOLOGIA_-_AC-S18_Semana_18_Tema_01_Evaluacion_-_-_Alejandro_Huaranga.pdf","sizeMB":"0.69"},{"course":"GEOMÁTICA","courseSlug":"GEOMATICA","period":"2026-2 - Ciclo 2 Agosto","title":"GEOMÁTICA - (AC-S11-APF3) Avance de proyecto final 3","file":"GEOMATICA_-_AC-S11-APF3_Avance_de_proyecto_final_3_-_Alejandro_Huaranga.pdf","url":"pdfs/GEOMATICA/GEOMATICA_-_AC-S11-APF3_Avance_de_proyecto_final_3_-_Alejandro_Huaranga.pdf","sizeMB":"8.47"},{"course":"GEOMÁTICA","courseSlug":"GEOMATICA","period":"2026-2 - Ciclo 2 Agosto","title":"GEOMÁTICA - LAB2. TAREA (Subir portada virtual con enlace OneDrive d","file":"GEOMATICA_-_LAB2_TAREA_Subir_portada_virtual_con_e_-_Alejandro_Huaranga.pdf","url":"pdfs/GEOMATICA/GEOMATICA_-_LAB2_TAREA_Subir_portada_virtual_con_e_-_Alejandro_Huaranga.pdf","sizeMB":"4.58"},{"course":"INDIVIDUO Y MEDIO AMBIENTE","courseSlug":"INDIVIDUO_Y_MEDIO_AMBIENTE","period":"2025-0 - Verano 2025","title":"INDIVIDUO Y MEDIO AMBIENTE - (AC-S08) Semana 08 - Portafolio Final","file":"INDIVIDUO_Y_MEDIO_AMBIENTE_-_AC-S08_Semana_08_-_Portafolio_Final_-_Alejandro_Huaranga.pdf","url":"pdfs/INDIVIDUO_Y_MEDIO_AMBIENTE/INDIVIDUO_Y_MEDIO_AMBIENTE_-_AC-S08_Semana_08_-_Portafolio_Final_-_Alejandro_Huaranga.pdf","sizeMB":"1.02"},{"course":"INDIVIDUO Y MEDIO AMBIENTE","courseSlug":"INDIVIDUO_Y_MEDIO_AMBIENTE","period":"2024-2 - Ciclo 2 Agosto","title":"INDIVIDUO Y MEDIO AMBIENTE - (AC-S17) Semana 17 - Portafolio Final (PTF)","file":"INDIVIDUO_Y_MEDIO_AMBIENTE_-_AC-S17_Semana_17_-_Portafolio_Final_PT_-_Alejandro_Huaranga.pdf","url":"pdfs/INDIVIDUO_Y_MEDIO_AMBIENTE/INDIVIDUO_Y_MEDIO_AMBIENTE_-_AC-S17_Semana_17_-_Portafolio_Final_PT_-_Alejandro_Huaranga.pdf","sizeMB":"1.02"},{"course":"INDIVIDUO Y MEDIO AMBIENTE","courseSlug":"INDIVIDUO_Y_MEDIO_AMBIENTE","period":"2025-0 - Verano 2025","title":"INDIVIDUO Y MEDIO AMBIENTE - Semana 01 - Tema 02 Tarea - Ecosistemas del Perú","file":"INDIVIDUO_Y_MEDIO_AMBIENTE_-_Semana_01_-_Tema_02_Tarea_-_Ecosistema_-_Alejandro_Huaranga.pdf","url":"pdfs/INDIVIDUO_Y_MEDIO_AMBIENTE/INDIVIDUO_Y_MEDIO_AMBIENTE_-_Semana_01_-_Tema_02_Tarea_-_Ecosistema_-_Alejandro_Huaranga.pdf","sizeMB":"0.09"},{"course":"INDIVIDUO Y MEDIO AMBIENTE","courseSlug":"INDIVIDUO_Y_MEDIO_AMBIENTE","period":"2024-2 - Ciclo 2 Agosto","title":"INDIVIDUO Y MEDIO AMBIENTE - Semana 02 - Tema 01 Tarea - Ecosistemas del Perú","file":"INDIVIDUO_Y_MEDIO_AMBIENTE_-_Semana_02_-_Tema_01_Tarea_-_Ecosistema_-_Alejandro_Huaranga.pdf","url":"pdfs/INDIVIDUO_Y_MEDIO_AMBIENTE/INDIVIDUO_Y_MEDIO_AMBIENTE_-_Semana_02_-_Tema_01_Tarea_-_Ecosistema_-_Alejandro_Huaranga.pdf","sizeMB":"0.09"},{"course":"INDIVIDUO Y MEDIO AMBIENTE","courseSlug":"INDIVIDUO_Y_MEDIO_AMBIENTE","period":"2024-2 - Ciclo 2 Agosto","title":"INDIVIDUO Y MEDIO AMBIENTE - Semana 15 - Redacción del borrador del informe","file":"INDIVIDUO_Y_MEDIO_AMBIENTE_-_Semana_15_-_Redaccion_del_borrador_del_-_Alejandro_Huaranga.pdf","url":"pdfs/INDIVIDUO_Y_MEDIO_AMBIENTE/INDIVIDUO_Y_MEDIO_AMBIENTE_-_Semana_15_-_Redaccion_del_borrador_del_-_Alejandro_Huaranga.pdf","sizeMB":"1.02"},{"course":"LABORATORIO DE FLUIDOS Y TERMODINÁMICA","courseSlug":"LABORATORIO_DE_FLUIDOS_Y_TERMODINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"LABORATORIO DE FLUIDOS Y TERMODINÁMICA - Informe de Laboratorio 1","file":"LABORATORIO_DE_FLUIDOS_Y_TERMO_-_Informe_de_Laboratorio_1_-_Alejandro_Huaranga.pdf","url":"pdfs/LABORATORIO_DE_FLUIDOS_Y_TERMODINAMICA/LABORATORIO_DE_FLUIDOS_Y_TERMO_-_Informe_de_Laboratorio_1_-_Alejandro_Huaranga.pdf","sizeMB":"8.59"},{"course":"LABORATORIO DE FLUIDOS Y TERMODINÁMICA","courseSlug":"LABORATORIO_DE_FLUIDOS_Y_TERMODINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"LABORATORIO DE FLUIDOS Y TERMODINÁMICA - Informe de Laboratorio 2","file":"LABORATORIO_DE_FLUIDOS_Y_TERMO_-_Informe_de_Laboratorio_2_-_Alejandro_Huaranga.pdf","url":"pdfs/LABORATORIO_DE_FLUIDOS_Y_TERMODINAMICA/LABORATORIO_DE_FLUIDOS_Y_TERMO_-_Informe_de_Laboratorio_2_-_Alejandro_Huaranga.pdf","sizeMB":"0.66"},{"course":"LABORATORIO DE FLUIDOS Y TERMODINÁMICA","courseSlug":"LABORATORIO_DE_FLUIDOS_Y_TERMODINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"LABORATORIO DE FLUIDOS Y TERMODINÁMICA - Informe de Laboratorio 3","file":"LABORATORIO_DE_FLUIDOS_Y_TERMO_-_Informe_de_Laboratorio_3_-_Alejandro_Huaranga.pdf","url":"pdfs/LABORATORIO_DE_FLUIDOS_Y_TERMODINAMICA/LABORATORIO_DE_FLUIDOS_Y_TERMO_-_Informe_de_Laboratorio_3_-_Alejandro_Huaranga.pdf","sizeMB":"1.04"},{"course":"LABORATORIO DE FLUIDOS Y TERMODINÁMICA","courseSlug":"LABORATORIO_DE_FLUIDOS_Y_TERMODINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"LABORATORIO DE FLUIDOS Y TERMODINÁMICA - Informe de Laboratorio 4","file":"LABORATORIO_DE_FLUIDOS_Y_TERMO_-_Informe_de_Laboratorio_4_-_Alejandro_Huaranga.pdf","url":"pdfs/LABORATORIO_DE_FLUIDOS_Y_TERMODINAMICA/LABORATORIO_DE_FLUIDOS_Y_TERMO_-_Informe_de_Laboratorio_4_-_Alejandro_Huaranga.pdf","sizeMB":"0.49"},{"course":"LABORATORIO DE MATERIALES DE CONSTRUCCIÓN","courseSlug":"LABORATORIO_DE_MATERIALES_DE_CONSTRUCCION","period":"2026-1 - Ciclo 1 Marzo","title":"LABORATORIO DE MATERIALES DE CONSTRUCCIÓN - LABORATORIO CALIFICADO","file":"LABORATORIO_DE_MATERIALES_DE_C_-_LABORATORIO_CALIFICADO_-_Alejandro_Huaranga.pdf","url":"pdfs/LABORATORIO_DE_MATERIALES_DE_CONSTRUCCION/LABORATORIO_DE_MATERIALES_DE_C_-_LABORATORIO_CALIFICADO_-_Alejandro_Huaranga.pdf","sizeMB":"1.19"},{"course":"LABORATORIO DE MATERIALES DE CONSTRUCCIÓN","courseSlug":"LABORATORIO_DE_MATERIALES_DE_CONSTRUCCION","period":"2026-1 - Ciclo 1 Marzo","title":"LABORATORIO DE MATERIALES DE CONSTRUCCIÓN - LABORATORIO CALIFICADO","file":"LABORATORIO_DE_MATERIALES_DE_C_-_LABORATORIO_CALIFICADO_-_Alejandro_Huaranga_2.pdf","url":"pdfs/LABORATORIO_DE_MATERIALES_DE_CONSTRUCCION/LABORATORIO_DE_MATERIALES_DE_C_-_LABORATORIO_CALIFICADO_-_Alejandro_Huaranga_2.pdf","sizeMB":"1.66"},{"course":"LABORATORIO DE MECÁNICA CLÁSICA","courseSlug":"LABORATORIO_DE_MECANICA_CLASICA","period":"2025-2 - Ciclo 2 Agosto","title":"LABORATORIO DE MECÁNICA CLÁSICA - Informe de Laboratorio 1","file":"LABORATORIO_DE_MECANICA_CLASIC_-_Informe_de_Laboratorio_1_-_Alejandro_Huaranga.pdf","url":"pdfs/LABORATORIO_DE_MECANICA_CLASICA/LABORATORIO_DE_MECANICA_CLASIC_-_Informe_de_Laboratorio_1_-_Alejandro_Huaranga.pdf","sizeMB":"0.96"},{"course":"LABORATORIO DE MECÁNICA CLÁSICA","courseSlug":"LABORATORIO_DE_MECANICA_CLASICA","period":"2025-2 - Ciclo 2 Agosto","title":"LABORATORIO DE MECÁNICA CLÁSICA - Informe de Laboratorio 2","file":"LABORATORIO_DE_MECANICA_CLASIC_-_Informe_de_Laboratorio_2_-_Alejandro_Huaranga.pdf","url":"pdfs/LABORATORIO_DE_MECANICA_CLASICA/LABORATORIO_DE_MECANICA_CLASIC_-_Informe_de_Laboratorio_2_-_Alejandro_Huaranga.pdf","sizeMB":"1.34"},{"course":"LABORATORIO DE MECÁNICA CLÁSICA","courseSlug":"LABORATORIO_DE_MECANICA_CLASICA","period":"2025-2 - Ciclo 2 Agosto","title":"LABORATORIO DE MECÁNICA CLÁSICA - Informe de Laboratorio 4","file":"LABORATORIO_DE_MECANICA_CLASIC_-_Informe_de_Laboratorio_4_-_Alejandro_Huaranga.pdf","url":"pdfs/LABORATORIO_DE_MECANICA_CLASICA/LABORATORIO_DE_MECANICA_CLASIC_-_Informe_de_Laboratorio_4_-_Alejandro_Huaranga.pdf","sizeMB":"0.90"},{"course":"LABORATORIO DE MECÁNICA CLÁSICA","courseSlug":"LABORATORIO_DE_MECANICA_CLASICA","period":"2025-2 - Ciclo 2 Agosto","title":"LABORATORIO DE MECÁNICA CLÁSICA - Informe de Práctica de Laboratorio 3","file":"LABORATORIO_DE_MECANICA_CLASIC_-_Informe_de_Practica_de_Laboratorio_3_-_Alejandro_Huaranga.pdf","url":"pdfs/LABORATORIO_DE_MECANICA_CLASICA/LABORATORIO_DE_MECANICA_CLASIC_-_Informe_de_Practica_de_Laboratorio_3_-_Alejandro_Huaranga.pdf","sizeMB":"2.35"},{"course":"LABORATORIO DE MECÁNICA DE FLUIDOS","courseSlug":"LABORATORIO_DE_MECANICA_DE_FLUIDOS","period":"2026-2 - Ciclo 2 Agosto","title":"LABORATORIO DE MECÁNICA DE FLUIDOS - LABORATORIO 01","file":"LABORATORIO_DE_MECANICA_DE_FLU_-_LABORATORIO_01_-_Alejandro_Huaranga.pdf","url":"pdfs/LABORATORIO_DE_MECANICA_DE_FLUIDOS/LABORATORIO_DE_MECANICA_DE_FLU_-_LABORATORIO_01_-_Alejandro_Huaranga.pdf","sizeMB":"8.20"},{"course":"LABORATORIO DE MECÁNICA DE FLUIDOS","courseSlug":"LABORATORIO_DE_MECANICA_DE_FLUIDOS","period":"2026-2 - Ciclo 2 Agosto","title":"LABORATORIO DE MECÁNICA DE FLUIDOS - LABORATORIO 02","file":"LABORATORIO_DE_MECANICA_DE_FLU_-_LABORATORIO_02_-_Alejandro_Huaranga.pdf","url":"pdfs/LABORATORIO_DE_MECANICA_DE_FLUIDOS/LABORATORIO_DE_MECANICA_DE_FLU_-_LABORATORIO_02_-_Alejandro_Huaranga.pdf","sizeMB":"2.00"},{"course":"LABORATORIO DE MECÁNICA DE FLUIDOS","courseSlug":"LABORATORIO_DE_MECANICA_DE_FLUIDOS","period":"2026-2 - Ciclo 2 Agosto","title":"LABORATORIO DE MECÁNICA DE FLUIDOS - LABORATORIO 04","file":"LABORATORIO_DE_MECANICA_DE_FLU_-_LABORATORIO_04_-_Alejandro_Huaranga.pdf","url":"pdfs/LABORATORIO_DE_MECANICA_DE_FLUIDOS/LABORATORIO_DE_MECANICA_DE_FLU_-_LABORATORIO_04_-_Alejandro_Huaranga.pdf","sizeMB":"2.39"},{"course":"LABORATORIO DE MECÁNICA DE FLUIDOS","courseSlug":"LABORATORIO_DE_MECANICA_DE_FLUIDOS","period":"2026-2 - Ciclo 2 Agosto","title":"LABORATORIO DE MECÁNICA DE FLUIDOS - LABORATORIO 04","file":"LABORATORIO_DE_MECANICA_DE_FLU_-_LABORATORIO_04_-_Alejandro_Huaranga_2.pdf","url":"pdfs/LABORATORIO_DE_MECANICA_DE_FLUIDOS/LABORATORIO_DE_MECANICA_DE_FLU_-_LABORATORIO_04_-_Alejandro_Huaranga_2.pdf","sizeMB":"2.39"},{"course":"MECÁNICA CLÁSICA","courseSlug":"MECANICA_CLASICA","period":"2025-2 - Ciclo 2 Agosto","title":"MECÁNICA CLÁSICA - (AC-S11-APF) AVANCE DE PROYECTO FINAL","file":"MECANICA_CLASICA_-_AC-S11-APF_AVANCE_DE_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf","url":"pdfs/MECANICA_CLASICA/MECANICA_CLASICA_-_AC-S11-APF_AVANCE_DE_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf","sizeMB":"0.58"},{"course":"MECÁNICA CLÁSICA","courseSlug":"MECANICA_CLASICA","period":"2025-2 - Ciclo 2 Agosto","title":"MECÁNICA CLÁSICA - (AC-S18-PROY) PROYECTO FINAL","file":"MECANICA_CLASICA_-_AC-S18-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf","url":"pdfs/MECANICA_CLASICA/MECANICA_CLASICA_-_AC-S18-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf","sizeMB":"0.46"},{"course":"MECÁNICA CLÁSICA","courseSlug":"MECANICA_CLASICA","period":"2025-2 - Ciclo 2 Agosto","title":"MECÁNICA CLÁSICA - (AC-S18-PROY) PROYECTO FINAL","file":"MECANICA_CLASICA_-_AC-S18-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga_2.pdf","url":"pdfs/MECANICA_CLASICA/MECANICA_CLASICA_-_AC-S18-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga_2.pdf","sizeMB":"1.68"},{"course":"MECÁNICA CLÁSICA","courseSlug":"MECANICA_CLASICA","period":"2025-2 - Ciclo 2 Agosto","title":"MECÁNICA CLÁSICA - Solución de ejercicios","file":"MECANICA_CLASICA_-_Solucion_de_ejercicios_-_Alejandro_Huaranga.pdf","url":"pdfs/MECANICA_CLASICA/MECANICA_CLASICA_-_Solucion_de_ejercicios_-_Alejandro_Huaranga.pdf","sizeMB":"1.27"},{"course":"PROBLEMAS Y DESAFÍOS EN EL PERÚ ACTUAL","courseSlug":"PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL","period":"2025-1 - Ciclo 1 Marzo","title":"PROBLEMAS Y DESAFÍOS EN EL PERÚ ACTUAL - (AC - S04) Semana 04 - Tarea Ensayo del oncenio de Leguí","file":"PROBLEMAS_Y_DESAFIOS_EN_EL_PER_-_AC_-_S04_Semana_04_-_Tarea_Ensayo_del_-_Alejandro_Huaranga.pdf","url":"pdfs/PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL/PROBLEMAS_Y_DESAFIOS_EN_EL_PER_-_AC_-_S04_Semana_04_-_Tarea_Ensayo_del_-_Alejandro_Huaranga.pdf","sizeMB":"0.17"},{"course":"PROBLEMAS Y DESAFÍOS EN EL PERÚ ACTUAL","courseSlug":"PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL","period":"2025-1 - Ciclo 1 Marzo","title":"PROBLEMAS Y DESAFÍOS EN EL PERÚ ACTUAL - (AC - S06) Semana 06 - Evaluación – Práctica calificada","file":"PROBLEMAS_Y_DESAFIOS_EN_EL_PER_-_AC_-_S06_Semana_06_-_Evaluacion_Practi_-_Alejandro_Huaranga.pdf","url":"pdfs/PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL/PROBLEMAS_Y_DESAFIOS_EN_EL_PER_-_AC_-_S06_Semana_06_-_Evaluacion_Practi_-_Alejandro_Huaranga.pdf","sizeMB":"0.18"},{"course":"PROBLEMAS Y DESAFÍOS EN EL PERÚ ACTUAL","courseSlug":"PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL","period":"2025-1 - Ciclo 1 Marzo","title":"PROBLEMAS Y DESAFÍOS EN EL PERÚ ACTUAL - (AC - S10) Semana 10 - Tarea Video sobre la reforma agra","file":"PROBLEMAS_Y_DESAFIOS_EN_EL_PER_-_AC_-_S10_Semana_10_-_Tarea_Video_sobre_-_Alejandro_Huaranga.pdf","url":"pdfs/PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL/PROBLEMAS_Y_DESAFIOS_EN_EL_PER_-_AC_-_S10_Semana_10_-_Tarea_Video_sobre_-_Alejandro_Huaranga.pdf","sizeMB":"0.15"},{"course":"PROBLEMAS Y DESAFÍOS EN EL PERÚ ACTUAL","courseSlug":"PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL","period":"2025-1 - Ciclo 1 Marzo","title":"PROBLEMAS Y DESAFÍOS EN EL PERÚ ACTUAL - (AC - S12) Semana 12 - Evaluación – Práctica calificada","file":"PROBLEMAS_Y_DESAFIOS_EN_EL_PER_-_AC_-_S12_Semana_12_-_Evaluacion_Practi_-_Alejandro_Huaranga.pdf","url":"pdfs/PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL/PROBLEMAS_Y_DESAFIOS_EN_EL_PER_-_AC_-_S12_Semana_12_-_Evaluacion_Practi_-_Alejandro_Huaranga.pdf","sizeMB":"0.29"},{"course":"PROBLEMAS Y DESAFÍOS EN EL PERÚ ACTUAL","courseSlug":"PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL","period":"2025-1 - Ciclo 1 Marzo","title":"PROBLEMAS Y DESAFÍOS EN EL PERÚ ACTUAL - (AC - S15) Semana 15 - Tarea Informe sobre el fujimorism","file":"PROBLEMAS_Y_DESAFIOS_EN_EL_PER_-_AC_-_S15_Semana_15_-_Tarea_Informe_sob_-_Alejandro_Huaranga.pdf","url":"pdfs/PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL/PROBLEMAS_Y_DESAFIOS_EN_EL_PER_-_AC_-_S15_Semana_15_-_Tarea_Informe_sob_-_Alejandro_Huaranga.pdf","sizeMB":"0.27"},{"course":"PROBLEMAS Y DESAFÍOS EN EL PERÚ ACTUAL","courseSlug":"PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL","period":"2025-1 - Ciclo 1 Marzo","title":"PROBLEMAS Y DESAFÍOS EN EL PERÚ ACTUAL - (AC - S17) Semana 17 – Examen Final (EXFI)","file":"PROBLEMAS_Y_DESAFIOS_EN_EL_PER_-_AC_-_S17_Semana_17_Examen_Final_EXFI_-_Alejandro_Huaranga.pdf","url":"pdfs/PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL/PROBLEMAS_Y_DESAFIOS_EN_EL_PER_-_AC_-_S17_Semana_17_Examen_Final_EXFI_-_Alejandro_Huaranga.pdf","sizeMB":"0.18"},{"course":"TECNOLOGÍA DEL CONCRETO","courseSlug":"TECNOLOGIA_DEL_CONCRETO","period":"2026-2 - Ciclo 2 Agosto","title":"TECNOLOGÍA DEL CONCRETO - INFORMES 2, 3 Y 4","file":"TECNOLOGIA_DEL_CONCRETO_-_INFORMES_2_3_Y_4_-_Alejandro_Huaranga.pdf","url":"pdfs/TECNOLOGIA_DEL_CONCRETO/TECNOLOGIA_DEL_CONCRETO_-_INFORMES_2_3_Y_4_-_Alejandro_Huaranga.pdf","sizeMB":"3.53"},{"course":"TECNOLOGÍA DEL CONCRETO","courseSlug":"TECNOLOGIA_DEL_CONCRETO","period":"2026-2 - Ciclo 2 Agosto","title":"TECNOLOGÍA DEL CONCRETO - INFORMES 2, 3 Y 4","file":"TECNOLOGIA_DEL_CONCRETO_-_INFORMES_2_3_Y_4_-_Alejandro_Huaranga_2.pdf","url":"pdfs/TECNOLOGIA_DEL_CONCRETO/TECNOLOGIA_DEL_CONCRETO_-_INFORMES_2_3_Y_4_-_Alejandro_Huaranga_2.pdf","sizeMB":"3.56"},{"course":"TECNOLOGÍA DEL CONCRETO","courseSlug":"TECNOLOGIA_DEL_CONCRETO","period":"2026-2 - Ciclo 2 Agosto","title":"TECNOLOGÍA DEL CONCRETO - INFORMES 2, 3 Y 4","file":"TECNOLOGIA_DEL_CONCRETO_-_INFORMES_2_3_Y_4_-_Alejandro_Huaranga_3.pdf","url":"pdfs/TECNOLOGIA_DEL_CONCRETO/TECNOLOGIA_DEL_CONCRETO_-_INFORMES_2_3_Y_4_-_Alejandro_Huaranga_3.pdf","sizeMB":"0.65"},{"course":"TECNOLOGÍA DEL CONCRETO","courseSlug":"TECNOLOGIA_DEL_CONCRETO","period":"2026-2 - Ciclo 2 Agosto","title":"TECNOLOGÍA DEL CONCRETO - INFORME 01 AGREGADOS PÉTREOS","file":"TECNOLOGIA_DEL_CONCRETO_-_INFORME_01_AGREGADOS_PETREOS_-_Alejandro_Huaranga.pdf","url":"pdfs/TECNOLOGIA_DEL_CONCRETO/TECNOLOGIA_DEL_CONCRETO_-_INFORME_01_AGREGADOS_PETREOS_-_Alejandro_Huaranga.pdf","sizeMB":"4.39"},{"course":"TOPOGRAFÍA - INGENIERIA CIVIL","courseSlug":"TOPOGRAFIA_-_INGENIERIA_CIVIL","period":"2026-1 - Ciclo 1 Marzo","title":"TOPOGRAFÍA - INGENIERIA CIVIL - Informe de cuarta salida a campo","file":"TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_cuarta_salida_a_campo_-_Alejandro_Huaranga.pdf","url":"pdfs/TOPOGRAFIA_-_INGENIERIA_CIVIL/TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_cuarta_salida_a_campo_-_Alejandro_Huaranga.pdf","sizeMB":"15.77"},{"course":"TOPOGRAFÍA - INGENIERIA CIVIL","courseSlug":"TOPOGRAFIA_-_INGENIERIA_CIVIL","period":"2026-1 - Ciclo 1 Marzo","title":"TOPOGRAFÍA - INGENIERIA CIVIL - Informe de primera salida a campo","file":"TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_primera_salida_a_campo_-_Alejandro_Huaranga.pdf","url":"pdfs/TOPOGRAFIA_-_INGENIERIA_CIVIL/TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_primera_salida_a_campo_-_Alejandro_Huaranga.pdf","sizeMB":"63.75"},{"course":"TOPOGRAFÍA - INGENIERIA CIVIL","courseSlug":"TOPOGRAFIA_-_INGENIERIA_CIVIL","period":"2026-1 - Ciclo 1 Marzo","title":"TOPOGRAFÍA - INGENIERIA CIVIL - Informe de quinta salida a campo","file":"TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_quinta_salida_a_campo_-_Alejandro_Huaranga.pdf","url":"pdfs/TOPOGRAFIA_-_INGENIERIA_CIVIL/TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_quinta_salida_a_campo_-_Alejandro_Huaranga.pdf","sizeMB":"13.46"},{"course":"TOPOGRAFÍA - INGENIERIA CIVIL","courseSlug":"TOPOGRAFIA_-_INGENIERIA_CIVIL","period":"2026-1 - Ciclo 1 Marzo","title":"TOPOGRAFÍA - INGENIERIA CIVIL - Informe de quinta salida a campo","file":"TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_quinta_salida_a_campo_-_Alejandro_Huaranga_2.pdf","url":"pdfs/TOPOGRAFIA_-_INGENIERIA_CIVIL/TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_quinta_salida_a_campo_-_Alejandro_Huaranga_2.pdf","sizeMB":"4.86"},{"course":"TOPOGRAFÍA - INGENIERIA CIVIL","courseSlug":"TOPOGRAFIA_-_INGENIERIA_CIVIL","period":"2026-1 - Ciclo 1 Marzo","title":"TOPOGRAFÍA - INGENIERIA CIVIL - Informe de segunda salida a campo (SENCICO)","file":"TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_segunda_salida_a_campo_SENC_-_Alejandro_Huaranga.pdf","url":"pdfs/TOPOGRAFIA_-_INGENIERIA_CIVIL/TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_segunda_salida_a_campo_SENC_-_Alejandro_Huaranga.pdf","sizeMB":"20.33"},{"course":"TOPOGRAFÍA - INGENIERIA CIVIL","courseSlug":"TOPOGRAFIA_-_INGENIERIA_CIVIL","period":"2026-1 - Ciclo 1 Marzo","title":"TOPOGRAFÍA - INGENIERIA CIVIL - Informe de sexta salida a campo - SENCICO","file":"TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_sexta_salida_a_campo_-_SENC_-_Alejandro_Huaranga.pdf","url":"pdfs/TOPOGRAFIA_-_INGENIERIA_CIVIL/TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_sexta_salida_a_campo_-_SENC_-_Alejandro_Huaranga.pdf","sizeMB":"1.56"},{"course":"TOPOGRAFÍA - INGENIERIA CIVIL","courseSlug":"TOPOGRAFIA_-_INGENIERIA_CIVIL","period":"2026-1 - Ciclo 1 Marzo","title":"TOPOGRAFÍA - INGENIERIA CIVIL - Informe de sexta salida a campo - SENCICO","file":"TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_sexta_salida_a_campo_-_SENC_-_Alejandro_Huaranga_2.pdf","url":"pdfs/TOPOGRAFIA_-_INGENIERIA_CIVIL/TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_sexta_salida_a_campo_-_SENC_-_Alejandro_Huaranga_2.pdf","sizeMB":"23.66"},{"course":"TOPOGRAFÍA - INGENIERIA CIVIL","courseSlug":"TOPOGRAFIA_-_INGENIERIA_CIVIL","period":"2026-1 - Ciclo 1 Marzo","title":"TOPOGRAFÍA - INGENIERIA CIVIL - Informe de tercera salida a campo","file":"TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_tercera_salida_a_campo_-_Alejandro_Huaranga.pdf","url":"pdfs/TOPOGRAFIA_-_INGENIERIA_CIVIL/TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_tercera_salida_a_campo_-_Alejandro_Huaranga.pdf","sizeMB":"8.40"},{"course":"TOPOGRAFÍA - INGENIERIA CIVIL","courseSlug":"TOPOGRAFIA_-_INGENIERIA_CIVIL","period":"2026-1 - Ciclo 1 Marzo","title":"TOPOGRAFÍA - INGENIERIA CIVIL - Informe de tercera salida a campo","file":"TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_tercera_salida_a_campo_-_Alejandro_Huaranga_2.pdf","url":"pdfs/TOPOGRAFIA_-_INGENIERIA_CIVIL/TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_tercera_salida_a_campo_-_Alejandro_Huaranga_2.pdf","sizeMB":"0.61"}];
+    const COURSES = [{"id":"2026-2 - Ciclo 2 Agosto__CONSTRUCCION","slug":"CONSTRUCCION","name":"CONSTRUCCIÓN","period":"2026-2 - Ciclo 2 Agosto","docs":[{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"Tarea Académica - SEMANA 01","category":"Tareas y Apuntes","file":"CONSTRUCCION_-_Tarea_Academica_-_SEMANA_01_-_Alejandro_Huaranga.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_-_SEMANA_01_-_Alejandro_Huaranga.pdf","sizeMB":"3.88"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"Tarea Académica N° 01 - SEMANA 01","category":"Tareas y Apuntes","file":"CONSTRUCCION_-_Tarea_Academica_N_01_-_SEMANA_01_-_Alejandro_Huaranga.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_01_-_SEMANA_01_-_Alejandro_Huaranga.pdf","sizeMB":"3.88"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"Tarea Académica N° 02 - SEMANA 02","category":"Tareas y Apuntes","file":"CONSTRUCCION_-_Tarea_Academica_N_02_-_SEMANA_02_-_Alejandro_Huaranga.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_02_-_SEMANA_02_-_Alejandro_Huaranga.pdf","sizeMB":"5.72"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"Tarea Académica N° 03 - SEMANA 03","category":"Tareas y Apuntes","file":"CONSTRUCCION_-_Tarea_Academica_N_03_-_SEMANA_03_-_Alejandro_Huaranga.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_03_-_SEMANA_03_-_Alejandro_Huaranga.pdf","sizeMB":"0.73"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"Tarea Académica N° 05 - SEMANA 06","category":"Tareas y Apuntes","file":"CONSTRUCCION_-_Tarea_Academica_N_05_-_SEMANA_06_-_Alejandro_Huaranga.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_05_-_SEMANA_06_-_Alejandro_Huaranga.pdf","sizeMB":"0.88"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"Tarea Académica N° 067- SEMANA 09","category":"Tareas y Apuntes","file":"CONSTRUCCION_-_Tarea_Academica_N_067-_SEMANA_09_-_Alejandro_Huaranga.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_067-_SEMANA_09_-_Alejandro_Huaranga.pdf","sizeMB":"2.12"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"Tarea Académica N° 06 - SEMANA 07","category":"Tareas y Apuntes","file":"CONSTRUCCION_-_Tarea_Academica_N_06_-_SEMANA_07_-_Alejandro_Huaranga.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_06_-_SEMANA_07_-_Alejandro_Huaranga.pdf","sizeMB":"1.18"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"Tarea Académica N° 08- SEMANA 10","category":"Tareas y Apuntes","file":"CONSTRUCCION_-_Tarea_Academica_N_08-_SEMANA_10_-_Alejandro_Huaranga.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_08-_SEMANA_10_-_Alejandro_Huaranga.pdf","sizeMB":"0.24"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"Tarea Académica N° 09- SEMANA 11","category":"Tareas y Apuntes","file":"CONSTRUCCION_-_Tarea_Academica_N_09-_SEMANA_11_-_Alejandro_Huaranga.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_09-_SEMANA_11_-_Alejandro_Huaranga.pdf","sizeMB":"1.88"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"Tarea Académica N° 10- SEMANA 13","category":"Tareas y Apuntes","file":"CONSTRUCCION_-_Tarea_Academica_N_10-_SEMANA_13_-_Alejandro_Huaranga.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_10-_SEMANA_13_-_Alejandro_Huaranga.pdf","sizeMB":"1.40"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"Tarea Académica N° 11- SEMANA 15","category":"Tareas y Apuntes","file":"CONSTRUCCION_-_Tarea_Academica_N_11-_SEMANA_15_-_Alejandro_Huaranga.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_11-_SEMANA_15_-_Alejandro_Huaranga.pdf","sizeMB":"3.28"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"Tarea Académica N° 4 - SEMANA 05","category":"Tareas y Apuntes","file":"CONSTRUCCION_-_Tarea_Academica_N_4_-_SEMANA_05_-_Alejandro_Huaranga.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_4_-_SEMANA_05_-_Alejandro_Huaranga.pdf","sizeMB":"0.41"},{"course":"CONSTRUCCIÓN","courseSlug":"CONSTRUCCION","period":"2026-2 - Ciclo 2 Agosto","title":"Tarea Académica N° 4 - SEMANA 05","category":"Tareas y Apuntes","file":"CONSTRUCCION_-_Tarea_Academica_N_4_-_SEMANA_05_-_Alejandro_Huaranga_2.pdf","url":"pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_4_-_SEMANA_05_-_Alejandro_Huaranga_2.pdf","sizeMB":"0.41"}]},{"id":"2026-2 - Ciclo 2 Agosto__GEOMATICA","slug":"GEOMATICA","name":"GEOMÁTICA","period":"2026-2 - Ciclo 2 Agosto","docs":[{"course":"GEOMÁTICA","courseSlug":"GEOMATICA","period":"2026-2 - Ciclo 2 Agosto","title":"(AC-S11-APF3) Avance de proyecto final 3","category":"Informes y Proyectos","file":"GEOMATICA_-_AC-S11-APF3_Avance_de_proyecto_final_3_-_Alejandro_Huaranga.pdf","url":"pdfs/GEOMATICA/GEOMATICA_-_AC-S11-APF3_Avance_de_proyecto_final_3_-_Alejandro_Huaranga.pdf","sizeMB":"8.47"},{"course":"GEOMÁTICA","courseSlug":"GEOMATICA","period":"2026-2 - Ciclo 2 Agosto","title":"LAB2. TAREA (Subir portada virtual con enlace OneDrive d","category":"Laboratorios","file":"GEOMATICA_-_LAB2_TAREA_Subir_portada_virtual_con_e_-_Alejandro_Huaranga.pdf","url":"pdfs/GEOMATICA/GEOMATICA_-_LAB2_TAREA_Subir_portada_virtual_con_e_-_Alejandro_Huaranga.pdf","sizeMB":"4.58"}]},{"id":"2026-2 - Ciclo 2 Agosto__LABORATORIO_DE_MECANICA_DE_FLUIDOS","slug":"LABORATORIO_DE_MECANICA_DE_FLUIDOS","name":"LABORATORIO DE MECÁNICA DE FLUIDOS","period":"2026-2 - Ciclo 2 Agosto","docs":[{"course":"LABORATORIO DE MECÁNICA DE FLUIDOS","courseSlug":"LABORATORIO_DE_MECANICA_DE_FLUIDOS","period":"2026-2 - Ciclo 2 Agosto","title":"LABORATORIO 01","category":"Laboratorios","file":"LABORATORIO_DE_MECANICA_DE_FLU_-_LABORATORIO_01_-_Alejandro_Huaranga.pdf","url":"pdfs/LABORATORIO_DE_MECANICA_DE_FLUIDOS/LABORATORIO_DE_MECANICA_DE_FLU_-_LABORATORIO_01_-_Alejandro_Huaranga.pdf","sizeMB":"8.20"},{"course":"LABORATORIO DE MECÁNICA DE FLUIDOS","courseSlug":"LABORATORIO_DE_MECANICA_DE_FLUIDOS","period":"2026-2 - Ciclo 2 Agosto","title":"LABORATORIO 02","category":"Laboratorios","file":"LABORATORIO_DE_MECANICA_DE_FLU_-_LABORATORIO_02_-_Alejandro_Huaranga.pdf","url":"pdfs/LABORATORIO_DE_MECANICA_DE_FLUIDOS/LABORATORIO_DE_MECANICA_DE_FLU_-_LABORATORIO_02_-_Alejandro_Huaranga.pdf","sizeMB":"2.00"},{"course":"LABORATORIO DE MECÁNICA DE FLUIDOS","courseSlug":"LABORATORIO_DE_MECANICA_DE_FLUIDOS","period":"2026-2 - Ciclo 2 Agosto","title":"LABORATORIO 04","category":"Laboratorios","file":"LABORATORIO_DE_MECANICA_DE_FLU_-_LABORATORIO_04_-_Alejandro_Huaranga.pdf","url":"pdfs/LABORATORIO_DE_MECANICA_DE_FLUIDOS/LABORATORIO_DE_MECANICA_DE_FLU_-_LABORATORIO_04_-_Alejandro_Huaranga.pdf","sizeMB":"2.39"},{"course":"LABORATORIO DE MECÁNICA DE FLUIDOS","courseSlug":"LABORATORIO_DE_MECANICA_DE_FLUIDOS","period":"2026-2 - Ciclo 2 Agosto","title":"LABORATORIO 04","category":"Laboratorios","file":"LABORATORIO_DE_MECANICA_DE_FLU_-_LABORATORIO_04_-_Alejandro_Huaranga_2.pdf","url":"pdfs/LABORATORIO_DE_MECANICA_DE_FLUIDOS/LABORATORIO_DE_MECANICA_DE_FLU_-_LABORATORIO_04_-_Alejandro_Huaranga_2.pdf","sizeMB":"2.39"}]},{"id":"2026-2 - Ciclo 2 Agosto__TECNOLOGIA_DEL_CONCRETO","slug":"TECNOLOGIA_DEL_CONCRETO","name":"TECNOLOGÍA DEL CONCRETO","period":"2026-2 - Ciclo 2 Agosto","docs":[{"course":"TECNOLOGÍA DEL CONCRETO","courseSlug":"TECNOLOGIA_DEL_CONCRETO","period":"2026-2 - Ciclo 2 Agosto","title":"INFORMES 2, 3 Y 4","category":"Tareas y Apuntes","file":"TECNOLOGIA_DEL_CONCRETO_-_INFORMES_2_3_Y_4_-_Alejandro_Huaranga.pdf","url":"pdfs/TECNOLOGIA_DEL_CONCRETO/TECNOLOGIA_DEL_CONCRETO_-_INFORMES_2_3_Y_4_-_Alejandro_Huaranga.pdf","sizeMB":"3.53"},{"course":"TECNOLOGÍA DEL CONCRETO","courseSlug":"TECNOLOGIA_DEL_CONCRETO","period":"2026-2 - Ciclo 2 Agosto","title":"INFORMES 2, 3 Y 4","category":"Tareas y Apuntes","file":"TECNOLOGIA_DEL_CONCRETO_-_INFORMES_2_3_Y_4_-_Alejandro_Huaranga_2.pdf","url":"pdfs/TECNOLOGIA_DEL_CONCRETO/TECNOLOGIA_DEL_CONCRETO_-_INFORMES_2_3_Y_4_-_Alejandro_Huaranga_2.pdf","sizeMB":"3.56"},{"course":"TECNOLOGÍA DEL CONCRETO","courseSlug":"TECNOLOGIA_DEL_CONCRETO","period":"2026-2 - Ciclo 2 Agosto","title":"INFORMES 2, 3 Y 4","category":"Tareas y Apuntes","file":"TECNOLOGIA_DEL_CONCRETO_-_INFORMES_2_3_Y_4_-_Alejandro_Huaranga_3.pdf","url":"pdfs/TECNOLOGIA_DEL_CONCRETO/TECNOLOGIA_DEL_CONCRETO_-_INFORMES_2_3_Y_4_-_Alejandro_Huaranga_3.pdf","sizeMB":"0.65"},{"course":"TECNOLOGÍA DEL CONCRETO","courseSlug":"TECNOLOGIA_DEL_CONCRETO","period":"2026-2 - Ciclo 2 Agosto","title":"INFORME 01 AGREGADOS PÉTREOS","category":"Informes y Proyectos","file":"TECNOLOGIA_DEL_CONCRETO_-_INFORME_01_AGREGADOS_PETREOS_-_Alejandro_Huaranga.pdf","url":"pdfs/TECNOLOGIA_DEL_CONCRETO/TECNOLOGIA_DEL_CONCRETO_-_INFORME_01_AGREGADOS_PETREOS_-_Alejandro_Huaranga.pdf","sizeMB":"4.39"}]},{"id":"2026-1 - Ciclo 1 Marzo__FLUIDOS_Y_TERMODINAMICA","slug":"FLUIDOS_Y_TERMODINAMICA","name":"FLUIDOS Y TERMODINÁMICA","period":"2026-1 - Ciclo 1 Marzo","docs":[{"course":"FLUIDOS Y TERMODINÁMICA","courseSlug":"FLUIDOS_Y_TERMODINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"(AC-S11-APF) AVANCE DE PROYECTO FINAL","category":"Informes y Proyectos","file":"FLUIDOS_Y_TERMODINAMICA_-_AC-S11-APF_AVANCE_DE_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf","url":"pdfs/FLUIDOS_Y_TERMODINAMICA/FLUIDOS_Y_TERMODINAMICA_-_AC-S11-APF_AVANCE_DE_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf","sizeMB":"0.39"},{"course":"FLUIDOS Y TERMODINÁMICA","courseSlug":"FLUIDOS_Y_TERMODINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"(AC-S18-PROY) PROYECTO FINAL","category":"Informes y Proyectos","file":"FLUIDOS_Y_TERMODINAMICA_-_AC-S18-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf","url":"pdfs/FLUIDOS_Y_TERMODINAMICA/FLUIDOS_Y_TERMODINAMICA_-_AC-S18-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf","sizeMB":"2.87"},{"course":"FLUIDOS Y TERMODINÁMICA","courseSlug":"FLUIDOS_Y_TERMODINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"(AC-S18-PROY) PROYECTO FINAL","category":"Informes y Proyectos","file":"FLUIDOS_Y_TERMODINAMICA_-_AC-S18-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga_2.pdf","url":"pdfs/FLUIDOS_Y_TERMODINAMICA/FLUIDOS_Y_TERMODINAMICA_-_AC-S18-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga_2.pdf","sizeMB":"2.94"},{"course":"FLUIDOS Y TERMODINÁMICA","courseSlug":"FLUIDOS_Y_TERMODINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"Ideas de Proyectos","category":"Tareas y Apuntes","file":"FLUIDOS_Y_TERMODINAMICA_-_Ideas_de_Proyectos_-_Alejandro_Huaranga.pdf","url":"pdfs/FLUIDOS_Y_TERMODINAMICA/FLUIDOS_Y_TERMODINAMICA_-_Ideas_de_Proyectos_-_Alejandro_Huaranga.pdf","sizeMB":"0.15"}]},{"id":"2026-1 - Ciclo 1 Marzo__FUNDAMENTOS_DE_DINAMICA","slug":"FUNDAMENTOS_DE_DINAMICA","name":"FUNDAMENTOS DE DINÁMICA","period":"2026-1 - Ciclo 1 Marzo","docs":[{"course":"FUNDAMENTOS DE DINÁMICA","courseSlug":"FUNDAMENTOS_DE_DINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"ACTIVIDAD SEMANA 17","category":"Tareas y Apuntes","file":"FUNDAMENTOS_DE_DINAMICA_-_ACTIVIDAD_SEMANA_17_-_Alejandro_Huaranga.pdf","url":"pdfs/FUNDAMENTOS_DE_DINAMICA/FUNDAMENTOS_DE_DINAMICA_-_ACTIVIDAD_SEMANA_17_-_Alejandro_Huaranga.pdf","sizeMB":"1.78"},{"course":"FUNDAMENTOS DE DINÁMICA","courseSlug":"FUNDAMENTOS_DE_DINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"ACTIVIDAD SEMANA 8","category":"Tareas y Apuntes","file":"FUNDAMENTOS_DE_DINAMICA_-_ACTIVIDAD_SEMANA_8_-_Alejandro_Huaranga.pdf","url":"pdfs/FUNDAMENTOS_DE_DINAMICA/FUNDAMENTOS_DE_DINAMICA_-_ACTIVIDAD_SEMANA_8_-_Alejandro_Huaranga.pdf","sizeMB":"0.81"},{"course":"FUNDAMENTOS DE DINÁMICA","courseSlug":"FUNDAMENTOS_DE_DINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"Actividad semana 3","category":"Tareas y Apuntes","file":"FUNDAMENTOS_DE_DINAMICA_-_Actividad_semana_3_-_Alejandro_Huaranga.pdf","url":"pdfs/FUNDAMENTOS_DE_DINAMICA/FUNDAMENTOS_DE_DINAMICA_-_Actividad_semana_3_-_Alejandro_Huaranga.pdf","sizeMB":"0.73"},{"course":"FUNDAMENTOS DE DINÁMICA","courseSlug":"FUNDAMENTOS_DE_DINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"Actividad semana 4","category":"Tareas y Apuntes","file":"FUNDAMENTOS_DE_DINAMICA_-_Actividad_semana_4_-_Alejandro_Huaranga.pdf","url":"pdfs/FUNDAMENTOS_DE_DINAMICA/FUNDAMENTOS_DE_DINAMICA_-_Actividad_semana_4_-_Alejandro_Huaranga.pdf","sizeMB":"0.95"},{"course":"FUNDAMENTOS DE DINÁMICA","courseSlug":"FUNDAMENTOS_DE_DINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"ejercicios 10","category":"Tareas y Apuntes","file":"FUNDAMENTOS_DE_DINAMICA_-_ejercicios_10_-_Alejandro_Huaranga.pdf","url":"pdfs/FUNDAMENTOS_DE_DINAMICA/FUNDAMENTOS_DE_DINAMICA_-_ejercicios_10_-_Alejandro_Huaranga.pdf","sizeMB":"2.12"}]},{"id":"2026-1 - Ciclo 1 Marzo__LABORATORIO_DE_FLUIDOS_Y_TERMODINAMICA","slug":"LABORATORIO_DE_FLUIDOS_Y_TERMODINAMICA","name":"LABORATORIO DE FLUIDOS Y TERMODINÁMICA","period":"2026-1 - Ciclo 1 Marzo","docs":[{"course":"LABORATORIO DE FLUIDOS Y TERMODINÁMICA","courseSlug":"LABORATORIO_DE_FLUIDOS_Y_TERMODINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"Informe de Laboratorio 1","category":"Laboratorios","file":"LABORATORIO_DE_FLUIDOS_Y_TERMO_-_Informe_de_Laboratorio_1_-_Alejandro_Huaranga.pdf","url":"pdfs/LABORATORIO_DE_FLUIDOS_Y_TERMODINAMICA/LABORATORIO_DE_FLUIDOS_Y_TERMO_-_Informe_de_Laboratorio_1_-_Alejandro_Huaranga.pdf","sizeMB":"8.59"},{"course":"LABORATORIO DE FLUIDOS Y TERMODINÁMICA","courseSlug":"LABORATORIO_DE_FLUIDOS_Y_TERMODINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"Informe de Laboratorio 2","category":"Laboratorios","file":"LABORATORIO_DE_FLUIDOS_Y_TERMO_-_Informe_de_Laboratorio_2_-_Alejandro_Huaranga.pdf","url":"pdfs/LABORATORIO_DE_FLUIDOS_Y_TERMODINAMICA/LABORATORIO_DE_FLUIDOS_Y_TERMO_-_Informe_de_Laboratorio_2_-_Alejandro_Huaranga.pdf","sizeMB":"0.66"},{"course":"LABORATORIO DE FLUIDOS Y TERMODINÁMICA","courseSlug":"LABORATORIO_DE_FLUIDOS_Y_TERMODINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"Informe de Laboratorio 3","category":"Laboratorios","file":"LABORATORIO_DE_FLUIDOS_Y_TERMO_-_Informe_de_Laboratorio_3_-_Alejandro_Huaranga.pdf","url":"pdfs/LABORATORIO_DE_FLUIDOS_Y_TERMODINAMICA/LABORATORIO_DE_FLUIDOS_Y_TERMO_-_Informe_de_Laboratorio_3_-_Alejandro_Huaranga.pdf","sizeMB":"1.04"},{"course":"LABORATORIO DE FLUIDOS Y TERMODINÁMICA","courseSlug":"LABORATORIO_DE_FLUIDOS_Y_TERMODINAMICA","period":"2026-1 - Ciclo 1 Marzo","title":"Informe de Laboratorio 4","category":"Laboratorios","file":"LABORATORIO_DE_FLUIDOS_Y_TERMO_-_Informe_de_Laboratorio_4_-_Alejandro_Huaranga.pdf","url":"pdfs/LABORATORIO_DE_FLUIDOS_Y_TERMODINAMICA/LABORATORIO_DE_FLUIDOS_Y_TERMO_-_Informe_de_Laboratorio_4_-_Alejandro_Huaranga.pdf","sizeMB":"0.49"}]},{"id":"2026-1 - Ciclo 1 Marzo__LABORATORIO_DE_MATERIALES_DE_CONSTRUCCION","slug":"LABORATORIO_DE_MATERIALES_DE_CONSTRUCCION","name":"LABORATORIO DE MATERIALES DE CONSTRUCCIÓN","period":"2026-1 - Ciclo 1 Marzo","docs":[{"course":"LABORATORIO DE MATERIALES DE CONSTRUCCIÓN","courseSlug":"LABORATORIO_DE_MATERIALES_DE_CONSTRUCCION","period":"2026-1 - Ciclo 1 Marzo","title":"LABORATORIO CALIFICADO","category":"Laboratorios","file":"LABORATORIO_DE_MATERIALES_DE_C_-_LABORATORIO_CALIFICADO_-_Alejandro_Huaranga.pdf","url":"pdfs/LABORATORIO_DE_MATERIALES_DE_CONSTRUCCION/LABORATORIO_DE_MATERIALES_DE_C_-_LABORATORIO_CALIFICADO_-_Alejandro_Huaranga.pdf","sizeMB":"1.19"},{"course":"LABORATORIO DE MATERIALES DE CONSTRUCCIÓN","courseSlug":"LABORATORIO_DE_MATERIALES_DE_CONSTRUCCION","period":"2026-1 - Ciclo 1 Marzo","title":"LABORATORIO CALIFICADO","category":"Laboratorios","file":"LABORATORIO_DE_MATERIALES_DE_C_-_LABORATORIO_CALIFICADO_-_Alejandro_Huaranga_2.pdf","url":"pdfs/LABORATORIO_DE_MATERIALES_DE_CONSTRUCCION/LABORATORIO_DE_MATERIALES_DE_C_-_LABORATORIO_CALIFICADO_-_Alejandro_Huaranga_2.pdf","sizeMB":"1.66"}]},{"id":"2026-1 - Ciclo 1 Marzo__TOPOGRAFIA_-_INGENIERIA_CIVIL","slug":"TOPOGRAFIA_-_INGENIERIA_CIVIL","name":"TOPOGRAFÍA - INGENIERIA CIVIL","period":"2026-1 - Ciclo 1 Marzo","docs":[{"course":"TOPOGRAFÍA - INGENIERIA CIVIL","courseSlug":"TOPOGRAFIA_-_INGENIERIA_CIVIL","period":"2026-1 - Ciclo 1 Marzo","title":"Informe de cuarta salida a campo","category":"Informes y Proyectos","file":"TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_cuarta_salida_a_campo_-_Alejandro_Huaranga.pdf","url":"pdfs/TOPOGRAFIA_-_INGENIERIA_CIVIL/TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_cuarta_salida_a_campo_-_Alejandro_Huaranga.pdf","sizeMB":"15.77"},{"course":"TOPOGRAFÍA - INGENIERIA CIVIL","courseSlug":"TOPOGRAFIA_-_INGENIERIA_CIVIL","period":"2026-1 - Ciclo 1 Marzo","title":"Informe de primera salida a campo","category":"Informes y Proyectos","file":"TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_primera_salida_a_campo_-_Alejandro_Huaranga.pdf","url":"pdfs/TOPOGRAFIA_-_INGENIERIA_CIVIL/TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_primera_salida_a_campo_-_Alejandro_Huaranga.pdf","sizeMB":"63.75"},{"course":"TOPOGRAFÍA - INGENIERIA CIVIL","courseSlug":"TOPOGRAFIA_-_INGENIERIA_CIVIL","period":"2026-1 - Ciclo 1 Marzo","title":"Informe de quinta salida a campo","category":"Informes y Proyectos","file":"TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_quinta_salida_a_campo_-_Alejandro_Huaranga.pdf","url":"pdfs/TOPOGRAFIA_-_INGENIERIA_CIVIL/TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_quinta_salida_a_campo_-_Alejandro_Huaranga.pdf","sizeMB":"13.46"},{"course":"TOPOGRAFÍA - INGENIERIA CIVIL","courseSlug":"TOPOGRAFIA_-_INGENIERIA_CIVIL","period":"2026-1 - Ciclo 1 Marzo","title":"Informe de quinta salida a campo","category":"Informes y Proyectos","file":"TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_quinta_salida_a_campo_-_Alejandro_Huaranga_2.pdf","url":"pdfs/TOPOGRAFIA_-_INGENIERIA_CIVIL/TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_quinta_salida_a_campo_-_Alejandro_Huaranga_2.pdf","sizeMB":"4.86"},{"course":"TOPOGRAFÍA - INGENIERIA CIVIL","courseSlug":"TOPOGRAFIA_-_INGENIERIA_CIVIL","period":"2026-1 - Ciclo 1 Marzo","title":"Informe de segunda salida a campo (SENCICO)","category":"Informes y Proyectos","file":"TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_segunda_salida_a_campo_SENC_-_Alejandro_Huaranga.pdf","url":"pdfs/TOPOGRAFIA_-_INGENIERIA_CIVIL/TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_segunda_salida_a_campo_SENC_-_Alejandro_Huaranga.pdf","sizeMB":"20.33"},{"course":"TOPOGRAFÍA - INGENIERIA CIVIL","courseSlug":"TOPOGRAFIA_-_INGENIERIA_CIVIL","period":"2026-1 - Ciclo 1 Marzo","title":"Informe de sexta salida a campo - SENCICO","category":"Informes y Proyectos","file":"TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_sexta_salida_a_campo_-_SENC_-_Alejandro_Huaranga.pdf","url":"pdfs/TOPOGRAFIA_-_INGENIERIA_CIVIL/TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_sexta_salida_a_campo_-_SENC_-_Alejandro_Huaranga.pdf","sizeMB":"1.56"},{"course":"TOPOGRAFÍA - INGENIERIA CIVIL","courseSlug":"TOPOGRAFIA_-_INGENIERIA_CIVIL","period":"2026-1 - Ciclo 1 Marzo","title":"Informe de sexta salida a campo - SENCICO","category":"Informes y Proyectos","file":"TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_sexta_salida_a_campo_-_SENC_-_Alejandro_Huaranga_2.pdf","url":"pdfs/TOPOGRAFIA_-_INGENIERIA_CIVIL/TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_sexta_salida_a_campo_-_SENC_-_Alejandro_Huaranga_2.pdf","sizeMB":"23.66"},{"course":"TOPOGRAFÍA - INGENIERIA CIVIL","courseSlug":"TOPOGRAFIA_-_INGENIERIA_CIVIL","period":"2026-1 - Ciclo 1 Marzo","title":"Informe de tercera salida a campo","category":"Informes y Proyectos","file":"TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_tercera_salida_a_campo_-_Alejandro_Huaranga.pdf","url":"pdfs/TOPOGRAFIA_-_INGENIERIA_CIVIL/TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_tercera_salida_a_campo_-_Alejandro_Huaranga.pdf","sizeMB":"8.40"},{"course":"TOPOGRAFÍA - INGENIERIA CIVIL","courseSlug":"TOPOGRAFIA_-_INGENIERIA_CIVIL","period":"2026-1 - Ciclo 1 Marzo","title":"Informe de tercera salida a campo","category":"Informes y Proyectos","file":"TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_tercera_salida_a_campo_-_Alejandro_Huaranga_2.pdf","url":"pdfs/TOPOGRAFIA_-_INGENIERIA_CIVIL/TOPOGRAFIA_-_INGENIERIA_CIVIL_-_Informe_de_tercera_salida_a_campo_-_Alejandro_Huaranga_2.pdf","sizeMB":"0.61"}]},{"id":"2026-0 - Verano 2026__CALCULO_II","slug":"CALCULO_II","name":"CÁLCULO II","period":"2026-0 - Verano 2026","docs":[{"course":"CÁLCULO II","courseSlug":"CALCULO_II","period":"2026-0 - Verano 2026","title":"(AC-S09-PTF) PORTAFOLIO FINAL","category":"Informes y Proyectos","file":"CALCULO_II_-_AC-S09-PTF_PORTAFOLIO_FINAL_-_Alejandro_Huaranga.pdf","url":"pdfs/CALCULO_II/CALCULO_II_-_AC-S09-PTF_PORTAFOLIO_FINAL_-_Alejandro_Huaranga.pdf","sizeMB":"1.22"}]},{"id":"2026-0 - Verano 2026__GEOLOGIA","slug":"GEOLOGIA","name":"GEOLOGÍA","period":"2026-0 - Verano 2026","docs":[{"course":"GEOLOGÍA","courseSlug":"GEOLOGIA","period":"2026-0 - Verano 2026","title":"(AC-S05) Semana 05 – Tema 01 Evaluación - Tarea Académic","category":"Exámenes y Prácticas","file":"GEOLOGIA_-_AC-S05_Semana_05_Tema_01_Evaluacion_-_-_Alejandro_Huaranga.pdf","url":"pdfs/GEOLOGIA/GEOLOGIA_-_AC-S05_Semana_05_Tema_01_Evaluacion_-_-_Alejandro_Huaranga.pdf","sizeMB":"6.61"},{"course":"GEOLOGÍA","courseSlug":"GEOLOGIA","period":"2026-0 - Verano 2026","title":"(AC-S05) Semana 05– Tema 01 Evaluación - Tarea Académica","category":"Exámenes y Prácticas","file":"GEOLOGIA_-_AC-S05_Semana_05_Tema_01_Evaluacion_-_-_Alejandro_Huaranga_2.pdf","url":"pdfs/GEOLOGIA/GEOLOGIA_-_AC-S05_Semana_05_Tema_01_Evaluacion_-_-_Alejandro_Huaranga_2.pdf","sizeMB":"0.69"},{"course":"GEOLOGÍA","courseSlug":"GEOLOGIA","period":"2026-0 - Verano 2026","title":"(AC-S06) Semana 06 – Tema 01 Evaluación - Tarea Académic","category":"Exámenes y Prácticas","file":"GEOLOGIA_-_AC-S06_Semana_06_Tema_01_Evaluacion_-_-_Alejandro_Huaranga.pdf","url":"pdfs/GEOLOGIA/GEOLOGIA_-_AC-S06_Semana_06_Tema_01_Evaluacion_-_-_Alejandro_Huaranga.pdf","sizeMB":"0.40"},{"course":"GEOLOGÍA","courseSlug":"GEOLOGIA","period":"2026-0 - Verano 2026","title":"(AC-S18) Semana 18 – Tema 01 Evaluación - Trabajo Final","category":"Exámenes y Prácticas","file":"GEOLOGIA_-_AC-S18_Semana_18_Tema_01_Evaluacion_-_-_Alejandro_Huaranga.pdf","url":"pdfs/GEOLOGIA/GEOLOGIA_-_AC-S18_Semana_18_Tema_01_Evaluacion_-_-_Alejandro_Huaranga.pdf","sizeMB":"0.69"}]},{"id":"2025-2 - Ciclo 2 Agosto__CALCULO_I","slug":"CALCULO_I","name":"CÁLCULO I","period":"2025-2 - Ciclo 2 Agosto","docs":[{"course":"CÁLCULO I","courseSlug":"CALCULO_I","period":"2025-2 - Ciclo 2 Agosto","title":"(AC-S08-AP) AVANCE DE PORTAFOLIO","category":"Informes y Proyectos","file":"CALCULO_I_-_AC-S08-AP_AVANCE_DE_PORTAFOLIO_-_Alejandro_Huaranga.pdf","url":"pdfs/CALCULO_I/CALCULO_I_-_AC-S08-AP_AVANCE_DE_PORTAFOLIO_-_Alejandro_Huaranga.pdf","sizeMB":"0.87"},{"course":"CÁLCULO I","courseSlug":"CALCULO_I","period":"2025-2 - Ciclo 2 Agosto","title":"(AC-S18-PTF) PORTAFOLIO FINAL","category":"Informes y Proyectos","file":"CALCULO_I_-_AC-S18-PTF_PORTAFOLIO_FINAL_-_Alejandro_Huaranga.pdf","url":"pdfs/CALCULO_I/CALCULO_I_-_AC-S18-PTF_PORTAFOLIO_FINAL_-_Alejandro_Huaranga.pdf","sizeMB":"1.10"}]},{"id":"2025-2 - Ciclo 2 Agosto__CIUDADANIA_Y_REFLEXION_ETICA","slug":"CIUDADANIA_Y_REFLEXION_ETICA","name":"CIUDADANÍA Y REFLEXIÓN ÉTICA","period":"2025-2 - Ciclo 2 Agosto","docs":[{"course":"CIUDADANÍA Y REFLEXIÓN ÉTICA","courseSlug":"CIUDADANIA_Y_REFLEXION_ETICA","period":"2025-2 - Ciclo 2 Agosto","title":"(AC-S04-TA1) – Tarea Académica 1","category":"Tareas y Apuntes","file":"CIUDADANIA_Y_REFLEXION_ETICA_-_AC-S04-TA1_Tarea_Academica_1_-_Alejandro_Huaranga.pdf","url":"pdfs/CIUDADANIA_Y_REFLEXION_ETICA/CIUDADANIA_Y_REFLEXION_ETICA_-_AC-S04-TA1_Tarea_Academica_1_-_Alejandro_Huaranga.pdf","sizeMB":"0.25"},{"course":"CIUDADANÍA Y REFLEXIÓN ÉTICA","courseSlug":"CIUDADANIA_Y_REFLEXION_ETICA","period":"2025-2 - Ciclo 2 Agosto","title":"(AC-S09-TA2) – Tarea Académica 2","category":"Tareas y Apuntes","file":"CIUDADANIA_Y_REFLEXION_ETICA_-_AC-S09-TA2_Tarea_Academica_2_-_Alejandro_Huaranga.pdf","url":"pdfs/CIUDADANIA_Y_REFLEXION_ETICA/CIUDADANIA_Y_REFLEXION_ETICA_-_AC-S09-TA2_Tarea_Academica_2_-_Alejandro_Huaranga.pdf","sizeMB":"0.20"},{"course":"CIUDADANÍA Y REFLEXIÓN ÉTICA","courseSlug":"CIUDADANIA_Y_REFLEXION_ETICA","period":"2025-2 - Ciclo 2 Agosto","title":"(AC-S12-PC) – Práctica Calificada","category":"Exámenes y Prácticas","file":"CIUDADANIA_Y_REFLEXION_ETICA_-_AC-S12-PC_Practica_Calificada_-_Alejandro_Huaranga.pdf","url":"pdfs/CIUDADANIA_Y_REFLEXION_ETICA/CIUDADANIA_Y_REFLEXION_ETICA_-_AC-S12-PC_Practica_Calificada_-_Alejandro_Huaranga.pdf","sizeMB":"0.30"},{"course":"CIUDADANÍA Y REFLEXIÓN ÉTICA","courseSlug":"CIUDADANIA_Y_REFLEXION_ETICA","period":"2025-2 - Ciclo 2 Agosto","title":"(AC-S17-EXFN) – Examen Final","category":"Exámenes y Prácticas","file":"CIUDADANIA_Y_REFLEXION_ETICA_-_AC-S17-EXFN_Examen_Final_-_Alejandro_Huaranga.pdf","url":"pdfs/CIUDADANIA_Y_REFLEXION_ETICA/CIUDADANIA_Y_REFLEXION_ETICA_-_AC-S17-EXFN_Examen_Final_-_Alejandro_Huaranga.pdf","sizeMB":"0.23"}]},{"id":"2025-2 - Ciclo 2 Agosto__DIBUJO_PARA_INGENIERIA","slug":"DIBUJO_PARA_INGENIERIA","name":"DIBUJO PARA INGENIERÍA","period":"2025-2 - Ciclo 2 Agosto","docs":[{"course":"DIBUJO PARA INGENIERÍA","courseSlug":"DIBUJO_PARA_INGENIERIA","period":"2025-2 - Ciclo 2 Agosto","title":"PROYECTO FINAL","category":"Informes y Proyectos","file":"DIBUJO_PARA_INGENIERIA_-_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf","url":"pdfs/DIBUJO_PARA_INGENIERIA/DIBUJO_PARA_INGENIERIA_-_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf","sizeMB":"0.65"}]},{"id":"2025-2 - Ciclo 2 Agosto__ESTADISTICA_DESCRIPTIVA_Y_PROBABILIDADES","slug":"ESTADISTICA_DESCRIPTIVA_Y_PROBABILIDADES","name":"ESTADÍSTICA DESCRIPTIVA Y PROBABILIDADES","period":"2025-2 - Ciclo 2 Agosto","docs":[{"course":"ESTADÍSTICA DESCRIPTIVA Y PROBABILIDADES","courseSlug":"ESTADISTICA_DESCRIPTIVA_Y_PROBABILIDADES","period":"2025-2 - Ciclo 2 Agosto","title":"(AC-S10-APF) Avance de proyecto final","category":"Informes y Proyectos","file":"ESTADISTICA_DESCRIPTIVA_Y_PROB_-_AC-S10-APF_Avance_de_proyecto_final_-_Alejandro_Huaranga.pdf","url":"pdfs/ESTADISTICA_DESCRIPTIVA_Y_PROBABILIDADES/ESTADISTICA_DESCRIPTIVA_Y_PROB_-_AC-S10-APF_Avance_de_proyecto_final_-_Alejandro_Huaranga.pdf","sizeMB":"0.66"},{"course":"ESTADÍSTICA DESCRIPTIVA Y PROBABILIDADES","courseSlug":"ESTADISTICA_DESCRIPTIVA_Y_PROBABILIDADES","period":"2025-2 - Ciclo 2 Agosto","title":"(AC-S10-APF) Avance de proyecto final","category":"Informes y Proyectos","file":"ESTADISTICA_DESCRIPTIVA_Y_PROB_-_AC-S10-APF_Avance_de_proyecto_final_-_Alejandro_Huaranga_2.pdf","url":"pdfs/ESTADISTICA_DESCRIPTIVA_Y_PROBABILIDADES/ESTADISTICA_DESCRIPTIVA_Y_PROB_-_AC-S10-APF_Avance_de_proyecto_final_-_Alejandro_Huaranga_2.pdf","sizeMB":"0.57"},{"course":"ESTADÍSTICA DESCRIPTIVA Y PROBABILIDADES","courseSlug":"ESTADISTICA_DESCRIPTIVA_Y_PROBABILIDADES","period":"2025-2 - Ciclo 2 Agosto","title":"(AC-S17-PROY) PROYECTO FINAL","category":"Informes y Proyectos","file":"ESTADISTICA_DESCRIPTIVA_Y_PROB_-_AC-S17-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf","url":"pdfs/ESTADISTICA_DESCRIPTIVA_Y_PROBABILIDADES/ESTADISTICA_DESCRIPTIVA_Y_PROB_-_AC-S17-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf","sizeMB":"0.28"},{"course":"ESTADÍSTICA DESCRIPTIVA Y PROBABILIDADES","courseSlug":"ESTADISTICA_DESCRIPTIVA_Y_PROBABILIDADES","period":"2025-2 - Ciclo 2 Agosto","title":"(AC-S17-PROY) PROYECTO FINAL","category":"Informes y Proyectos","file":"ESTADISTICA_DESCRIPTIVA_Y_PROB_-_AC-S17-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga_2.pdf","url":"pdfs/ESTADISTICA_DESCRIPTIVA_Y_PROBABILIDADES/ESTADISTICA_DESCRIPTIVA_Y_PROB_-_AC-S17-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga_2.pdf","sizeMB":"0.69"}]},{"id":"2025-2 - Ciclo 2 Agosto__LABORATORIO_DE_MECANICA_CLASICA","slug":"LABORATORIO_DE_MECANICA_CLASICA","name":"LABORATORIO DE MECÁNICA CLÁSICA","period":"2025-2 - Ciclo 2 Agosto","docs":[{"course":"LABORATORIO DE MECÁNICA CLÁSICA","courseSlug":"LABORATORIO_DE_MECANICA_CLASICA","period":"2025-2 - Ciclo 2 Agosto","title":"Informe de Laboratorio 1","category":"Laboratorios","file":"LABORATORIO_DE_MECANICA_CLASIC_-_Informe_de_Laboratorio_1_-_Alejandro_Huaranga.pdf","url":"pdfs/LABORATORIO_DE_MECANICA_CLASICA/LABORATORIO_DE_MECANICA_CLASIC_-_Informe_de_Laboratorio_1_-_Alejandro_Huaranga.pdf","sizeMB":"0.96"},{"course":"LABORATORIO DE MECÁNICA CLÁSICA","courseSlug":"LABORATORIO_DE_MECANICA_CLASICA","period":"2025-2 - Ciclo 2 Agosto","title":"Informe de Laboratorio 2","category":"Laboratorios","file":"LABORATORIO_DE_MECANICA_CLASIC_-_Informe_de_Laboratorio_2_-_Alejandro_Huaranga.pdf","url":"pdfs/LABORATORIO_DE_MECANICA_CLASICA/LABORATORIO_DE_MECANICA_CLASIC_-_Informe_de_Laboratorio_2_-_Alejandro_Huaranga.pdf","sizeMB":"1.34"},{"course":"LABORATORIO DE MECÁNICA CLÁSICA","courseSlug":"LABORATORIO_DE_MECANICA_CLASICA","period":"2025-2 - Ciclo 2 Agosto","title":"Informe de Laboratorio 4","category":"Laboratorios","file":"LABORATORIO_DE_MECANICA_CLASIC_-_Informe_de_Laboratorio_4_-_Alejandro_Huaranga.pdf","url":"pdfs/LABORATORIO_DE_MECANICA_CLASICA/LABORATORIO_DE_MECANICA_CLASIC_-_Informe_de_Laboratorio_4_-_Alejandro_Huaranga.pdf","sizeMB":"0.90"},{"course":"LABORATORIO DE MECÁNICA CLÁSICA","courseSlug":"LABORATORIO_DE_MECANICA_CLASICA","period":"2025-2 - Ciclo 2 Agosto","title":"Informe de Práctica de Laboratorio 3","category":"Laboratorios","file":"LABORATORIO_DE_MECANICA_CLASIC_-_Informe_de_Practica_de_Laboratorio_3_-_Alejandro_Huaranga.pdf","url":"pdfs/LABORATORIO_DE_MECANICA_CLASICA/LABORATORIO_DE_MECANICA_CLASIC_-_Informe_de_Practica_de_Laboratorio_3_-_Alejandro_Huaranga.pdf","sizeMB":"2.35"}]},{"id":"2025-2 - Ciclo 2 Agosto__MECANICA_CLASICA","slug":"MECANICA_CLASICA","name":"MECÁNICA CLÁSICA","period":"2025-2 - Ciclo 2 Agosto","docs":[{"course":"MECÁNICA CLÁSICA","courseSlug":"MECANICA_CLASICA","period":"2025-2 - Ciclo 2 Agosto","title":"(AC-S11-APF) AVANCE DE PROYECTO FINAL","category":"Informes y Proyectos","file":"MECANICA_CLASICA_-_AC-S11-APF_AVANCE_DE_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf","url":"pdfs/MECANICA_CLASICA/MECANICA_CLASICA_-_AC-S11-APF_AVANCE_DE_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf","sizeMB":"0.58"},{"course":"MECÁNICA CLÁSICA","courseSlug":"MECANICA_CLASICA","period":"2025-2 - Ciclo 2 Agosto","title":"(AC-S18-PROY) PROYECTO FINAL","category":"Informes y Proyectos","file":"MECANICA_CLASICA_-_AC-S18-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf","url":"pdfs/MECANICA_CLASICA/MECANICA_CLASICA_-_AC-S18-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf","sizeMB":"0.46"},{"course":"MECÁNICA CLÁSICA","courseSlug":"MECANICA_CLASICA","period":"2025-2 - Ciclo 2 Agosto","title":"(AC-S18-PROY) PROYECTO FINAL","category":"Informes y Proyectos","file":"MECANICA_CLASICA_-_AC-S18-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga_2.pdf","url":"pdfs/MECANICA_CLASICA/MECANICA_CLASICA_-_AC-S18-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga_2.pdf","sizeMB":"1.68"},{"course":"MECÁNICA CLÁSICA","courseSlug":"MECANICA_CLASICA","period":"2025-2 - Ciclo 2 Agosto","title":"Solución de ejercicios","category":"Tareas y Apuntes","file":"MECANICA_CLASICA_-_Solucion_de_ejercicios_-_Alejandro_Huaranga.pdf","url":"pdfs/MECANICA_CLASICA/MECANICA_CLASICA_-_Solucion_de_ejercicios_-_Alejandro_Huaranga.pdf","sizeMB":"1.27"}]},{"id":"2025-1 - Ciclo 1 Marzo__PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL","slug":"PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL","name":"PROBLEMAS Y DESAFÍOS EN EL PERÚ ACTUAL","period":"2025-1 - Ciclo 1 Marzo","docs":[{"course":"PROBLEMAS Y DESAFÍOS EN EL PERÚ ACTUAL","courseSlug":"PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL","period":"2025-1 - Ciclo 1 Marzo","title":"(AC - S04) Semana 04 - Tarea Ensayo del oncenio de Leguí","category":"Tareas y Apuntes","file":"PROBLEMAS_Y_DESAFIOS_EN_EL_PER_-_AC_-_S04_Semana_04_-_Tarea_Ensayo_del_-_Alejandro_Huaranga.pdf","url":"pdfs/PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL/PROBLEMAS_Y_DESAFIOS_EN_EL_PER_-_AC_-_S04_Semana_04_-_Tarea_Ensayo_del_-_Alejandro_Huaranga.pdf","sizeMB":"0.17"},{"course":"PROBLEMAS Y DESAFÍOS EN EL PERÚ ACTUAL","courseSlug":"PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL","period":"2025-1 - Ciclo 1 Marzo","title":"(AC - S06) Semana 06 - Evaluación – Práctica calificada","category":"Exámenes y Prácticas","file":"PROBLEMAS_Y_DESAFIOS_EN_EL_PER_-_AC_-_S06_Semana_06_-_Evaluacion_Practi_-_Alejandro_Huaranga.pdf","url":"pdfs/PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL/PROBLEMAS_Y_DESAFIOS_EN_EL_PER_-_AC_-_S06_Semana_06_-_Evaluacion_Practi_-_Alejandro_Huaranga.pdf","sizeMB":"0.18"},{"course":"PROBLEMAS Y DESAFÍOS EN EL PERÚ ACTUAL","courseSlug":"PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL","period":"2025-1 - Ciclo 1 Marzo","title":"(AC - S10) Semana 10 - Tarea Video sobre la reforma agra","category":"Tareas y Apuntes","file":"PROBLEMAS_Y_DESAFIOS_EN_EL_PER_-_AC_-_S10_Semana_10_-_Tarea_Video_sobre_-_Alejandro_Huaranga.pdf","url":"pdfs/PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL/PROBLEMAS_Y_DESAFIOS_EN_EL_PER_-_AC_-_S10_Semana_10_-_Tarea_Video_sobre_-_Alejandro_Huaranga.pdf","sizeMB":"0.15"},{"course":"PROBLEMAS Y DESAFÍOS EN EL PERÚ ACTUAL","courseSlug":"PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL","period":"2025-1 - Ciclo 1 Marzo","title":"(AC - S12) Semana 12 - Evaluación – Práctica calificada","category":"Exámenes y Prácticas","file":"PROBLEMAS_Y_DESAFIOS_EN_EL_PER_-_AC_-_S12_Semana_12_-_Evaluacion_Practi_-_Alejandro_Huaranga.pdf","url":"pdfs/PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL/PROBLEMAS_Y_DESAFIOS_EN_EL_PER_-_AC_-_S12_Semana_12_-_Evaluacion_Practi_-_Alejandro_Huaranga.pdf","sizeMB":"0.29"},{"course":"PROBLEMAS Y DESAFÍOS EN EL PERÚ ACTUAL","courseSlug":"PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL","period":"2025-1 - Ciclo 1 Marzo","title":"(AC - S15) Semana 15 - Tarea Informe sobre el fujimorism","category":"Informes y Proyectos","file":"PROBLEMAS_Y_DESAFIOS_EN_EL_PER_-_AC_-_S15_Semana_15_-_Tarea_Informe_sob_-_Alejandro_Huaranga.pdf","url":"pdfs/PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL/PROBLEMAS_Y_DESAFIOS_EN_EL_PER_-_AC_-_S15_Semana_15_-_Tarea_Informe_sob_-_Alejandro_Huaranga.pdf","sizeMB":"0.27"},{"course":"PROBLEMAS Y DESAFÍOS EN EL PERÚ ACTUAL","courseSlug":"PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL","period":"2025-1 - Ciclo 1 Marzo","title":"(AC - S17) Semana 17 – Examen Final (EXFI)","category":"Exámenes y Prácticas","file":"PROBLEMAS_Y_DESAFIOS_EN_EL_PER_-_AC_-_S17_Semana_17_Examen_Final_EXFI_-_Alejandro_Huaranga.pdf","url":"pdfs/PROBLEMAS_Y_DESAFIOS_EN_EL_PERU_ACTUAL/PROBLEMAS_Y_DESAFIOS_EN_EL_PER_-_AC_-_S17_Semana_17_Examen_Final_EXFI_-_Alejandro_Huaranga.pdf","sizeMB":"0.18"}]},{"id":"2025-0 - Verano 2025__COMPRENSION_Y_REDACCION_DE_TEXTOS_II","slug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_II","name":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II","period":"2025-0 - Verano 2025","docs":[{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_II","period":"2025-0 - Verano 2025","title":"(AC-S02) Semana 02 - Tema 02 Tarea - Tarea Académica 1","category":"Tareas y Apuntes","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S02_Semana_02_-_Tema_02_Tarea_-_Tar_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_II/COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S02_Semana_02_-_Tema_02_Tarea_-_Tar_-_Alejandro_Huaranga.pdf","sizeMB":"0.09"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_II","period":"2025-0 - Verano 2025","title":"(AC-S04) Semana 04 - Tema 02 Tarea - Práctica Calificada","category":"Exámenes y Prácticas","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S04_Semana_04_-_Tema_02_Tarea_-_Pra_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_II/COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S04_Semana_04_-_Tema_02_Tarea_-_Pra_-_Alejandro_Huaranga.pdf","sizeMB":"0.23"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_II","period":"2025-0 - Verano 2025","title":"(AC-S06) Semana 06 - Tema 02 Tarea - Tarea Académica 2","category":"Tareas y Apuntes","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S06_Semana_06_-_Tema_02_Tarea_-_Tar_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_II/COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S06_Semana_06_-_Tema_02_Tarea_-_Tar_-_Alejandro_Huaranga.pdf","sizeMB":"0.15"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_II","period":"2025-0 - Verano 2025","title":"(AC-S08) Semana 08 - Tema 02 Tarea - Práctica Calificada","category":"Exámenes y Prácticas","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S08_Semana_08_-_Tema_02_Tarea_-_Pra_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_II/COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S08_Semana_08_-_Tema_02_Tarea_-_Pra_-_Alejandro_Huaranga.pdf","sizeMB":"0.02"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_II","period":"2025-0 - Verano 2025","title":"(AC-S09) Semana 09 - Tema 01 Tarea - Examen Final","category":"Exámenes y Prácticas","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S09_Semana_09_-_Tema_01_Tarea_-_Exa_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_II/COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S09_Semana_09_-_Tema_01_Tarea_-_Exa_-_Alejandro_Huaranga.pdf","sizeMB":"0.02"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_II","period":"2025-0 - Verano 2025","title":"Semana 01 - Tema 01 Tarea - El correo electrónico ejerci","category":"Tareas y Apuntes","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_01_-_Tema_01_Tarea_-_El_correo_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_II/COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_01_-_Tema_01_Tarea_-_El_correo_-_Alejandro_Huaranga.pdf","sizeMB":"0.19"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_II","period":"2025-0 - Verano 2025","title":"Semana 01 - Tema 02 Tarea - Ejercicio de transferencia c","category":"Tareas y Apuntes","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_01_-_Tema_02_Tarea_-_Ejercicio_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_II/COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_01_-_Tema_02_Tarea_-_Ejercicio_-_Alejandro_Huaranga.pdf","sizeMB":"0.19"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_II","period":"2025-0 - Verano 2025","title":"Semana 02 - Tema 01 Tarea académica 1 organizador, esque","category":"Tareas y Apuntes","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_02_-_Tema_01_Tarea_academica_1_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_II/COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_02_-_Tema_01_Tarea_academica_1_-_Alejandro_Huaranga.pdf","sizeMB":"0.24"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_II","period":"2025-0 - Verano 2025","title":"Semana 03 - Tema 01 Tarea - Ejercicio de transferencia d","category":"Tareas y Apuntes","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_03_-_Tema_01_Tarea_-_Ejercicio_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_II/COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_03_-_Tema_01_Tarea_-_Ejercicio_-_Alejandro_Huaranga.pdf","sizeMB":"0.22"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS II","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_II","period":"2025-0 - Verano 2025","title":"Semana 04 - Tema 01 Tarea - Práctica calificada 1 versió","category":"Exámenes y Prácticas","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_04_-_Tema_01_Tarea_-_Practica_c_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_II/COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_04_-_Tema_01_Tarea_-_Practica_c_-_Alejandro_Huaranga.pdf","sizeMB":"0.23"}]},{"id":"2025-0 - Verano 2025__INDIVIDUO_Y_MEDIO_AMBIENTE","slug":"INDIVIDUO_Y_MEDIO_AMBIENTE","name":"INDIVIDUO Y MEDIO AMBIENTE","period":"2025-0 - Verano 2025","docs":[{"course":"INDIVIDUO Y MEDIO AMBIENTE","courseSlug":"INDIVIDUO_Y_MEDIO_AMBIENTE","period":"2025-0 - Verano 2025","title":"(AC-S08) Semana 08 - Portafolio Final","category":"Informes y Proyectos","file":"INDIVIDUO_Y_MEDIO_AMBIENTE_-_AC-S08_Semana_08_-_Portafolio_Final_-_Alejandro_Huaranga.pdf","url":"pdfs/INDIVIDUO_Y_MEDIO_AMBIENTE/INDIVIDUO_Y_MEDIO_AMBIENTE_-_AC-S08_Semana_08_-_Portafolio_Final_-_Alejandro_Huaranga.pdf","sizeMB":"1.02"},{"course":"INDIVIDUO Y MEDIO AMBIENTE","courseSlug":"INDIVIDUO_Y_MEDIO_AMBIENTE","period":"2025-0 - Verano 2025","title":"Semana 01 - Tema 02 Tarea - Ecosistemas del Perú","category":"Tareas y Apuntes","file":"INDIVIDUO_Y_MEDIO_AMBIENTE_-_Semana_01_-_Tema_02_Tarea_-_Ecosistema_-_Alejandro_Huaranga.pdf","url":"pdfs/INDIVIDUO_Y_MEDIO_AMBIENTE/INDIVIDUO_Y_MEDIO_AMBIENTE_-_Semana_01_-_Tema_02_Tarea_-_Ecosistema_-_Alejandro_Huaranga.pdf","sizeMB":"0.09"}]},{"id":"2024-2 - Ciclo 2 Agosto__COMPRENSION_Y_REDACCION_DE_TEXTOS_I","slug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_I","name":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I","period":"2024-2 - Ciclo 2 Agosto","docs":[{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_I","period":"2024-2 - Ciclo 2 Agosto","title":"(AC-S03) Semana 03 - Tema 01 Tarea - Tarea Académica 1 (","category":"Tareas y Apuntes","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S03_Semana_03_-_Tema_01_Tarea_-_Tar_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_I/COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S03_Semana_03_-_Tema_01_Tarea_-_Tar_-_Alejandro_Huaranga.pdf","sizeMB":"0.13"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_I","period":"2024-2 - Ciclo 2 Agosto","title":"(AC-S07) Semana 07 - Tema 01 Tarea - Práctica Calificada","category":"Exámenes y Prácticas","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S07_Semana_07_-_Tema_01_Tarea_-_Pra_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_I/COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S07_Semana_07_-_Tema_01_Tarea_-_Pra_-_Alejandro_Huaranga.pdf","sizeMB":"0.13"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_I","period":"2024-2 - Ciclo 2 Agosto","title":"(AC-S15) Semana 15 - Tema 01 Tarea - Práctica Calificada","category":"Exámenes y Prácticas","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S15_Semana_15_-_Tema_01_Tarea_-_Pra_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_I/COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S15_Semana_15_-_Tema_01_Tarea_-_Pra_-_Alejandro_Huaranga.pdf","sizeMB":"0.15"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_I","period":"2024-2 - Ciclo 2 Agosto","title":"(AC-S18) Semana 18 - Tema 01 Tarea - Examen Final (EXFN)","category":"Exámenes y Prácticas","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S18_Semana_18_-_Tema_01_Tarea_-_Exa_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_I/COMPRENSION_Y_REDACCION_DE_TEX_-_AC-S18_Semana_18_-_Tema_01_Tarea_-_Exa_-_Alejandro_Huaranga.pdf","sizeMB":"0.12"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_I","period":"2024-2 - Ciclo 2 Agosto","title":"REFORZAMIENTO ACADÉMICO","category":"Tareas y Apuntes","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_REFORZAMIENTO_ACADEMICO_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_I/COMPRENSION_Y_REDACCION_DE_TEX_-_REFORZAMIENTO_ACADEMICO_-_Alejandro_Huaranga.pdf","sizeMB":"0.13"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_I","period":"2024-2 - Ciclo 2 Agosto","title":"Semana 01 - Temas 01 y 02 Tarea - Redacción de un texto","category":"Tareas y Apuntes","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_01_-_Temas_01_y_02_Tarea_-_Reda_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_I/COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_01_-_Temas_01_y_02_Tarea_-_Reda_-_Alejandro_Huaranga.pdf","sizeMB":"0.70"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_I","period":"2024-2 - Ciclo 2 Agosto","title":"Semana 02 - Temas 01 y 02 Tarea - Presentación del esque","category":"Tareas y Apuntes","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_02_-_Temas_01_y_02_Tarea_-_Pres_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_I/COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_02_-_Temas_01_y_02_Tarea_-_Pres_-_Alejandro_Huaranga.pdf","sizeMB":"0.12"},{"course":"COMPRENSIÓN Y REDACCIÓN DE TEXTOS I","courseSlug":"COMPRENSION_Y_REDACCION_DE_TEXTOS_I","period":"2024-2 - Ciclo 2 Agosto","title":"Semana 02 - Temas 01 y 02 Tarea - Redacción preliminar d","category":"Tareas y Apuntes","file":"COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_02_-_Temas_01_y_02_Tarea_-_Reda_-_Alejandro_Huaranga.pdf","url":"pdfs/COMPRENSION_Y_REDACCION_DE_TEXTOS_I/COMPRENSION_Y_REDACCION_DE_TEX_-_Semana_02_-_Temas_01_y_02_Tarea_-_Reda_-_Alejandro_Huaranga.pdf","sizeMB":"0.21"}]},{"id":"2024-2 - Ciclo 2 Agosto__INDIVIDUO_Y_MEDIO_AMBIENTE","slug":"INDIVIDUO_Y_MEDIO_AMBIENTE","name":"INDIVIDUO Y MEDIO AMBIENTE","period":"2024-2 - Ciclo 2 Agosto","docs":[{"course":"INDIVIDUO Y MEDIO AMBIENTE","courseSlug":"INDIVIDUO_Y_MEDIO_AMBIENTE","period":"2024-2 - Ciclo 2 Agosto","title":"(AC-S17) Semana 17 - Portafolio Final (PTF)","category":"Informes y Proyectos","file":"INDIVIDUO_Y_MEDIO_AMBIENTE_-_AC-S17_Semana_17_-_Portafolio_Final_PT_-_Alejandro_Huaranga.pdf","url":"pdfs/INDIVIDUO_Y_MEDIO_AMBIENTE/INDIVIDUO_Y_MEDIO_AMBIENTE_-_AC-S17_Semana_17_-_Portafolio_Final_PT_-_Alejandro_Huaranga.pdf","sizeMB":"1.02"},{"course":"INDIVIDUO Y MEDIO AMBIENTE","courseSlug":"INDIVIDUO_Y_MEDIO_AMBIENTE","period":"2024-2 - Ciclo 2 Agosto","title":"Semana 02 - Tema 01 Tarea - Ecosistemas del Perú","category":"Tareas y Apuntes","file":"INDIVIDUO_Y_MEDIO_AMBIENTE_-_Semana_02_-_Tema_01_Tarea_-_Ecosistema_-_Alejandro_Huaranga.pdf","url":"pdfs/INDIVIDUO_Y_MEDIO_AMBIENTE/INDIVIDUO_Y_MEDIO_AMBIENTE_-_Semana_02_-_Tema_01_Tarea_-_Ecosistema_-_Alejandro_Huaranga.pdf","sizeMB":"0.09"},{"course":"INDIVIDUO Y MEDIO AMBIENTE","courseSlug":"INDIVIDUO_Y_MEDIO_AMBIENTE","period":"2024-2 - Ciclo 2 Agosto","title":"Semana 15 - Redacción del borrador del informe","category":"Informes y Proyectos","file":"INDIVIDUO_Y_MEDIO_AMBIENTE_-_Semana_15_-_Redaccion_del_borrador_del_-_Alejandro_Huaranga.pdf","url":"pdfs/INDIVIDUO_Y_MEDIO_AMBIENTE/INDIVIDUO_Y_MEDIO_AMBIENTE_-_Semana_15_-_Redaccion_del_borrador_del_-_Alejandro_Huaranga.pdf","sizeMB":"1.02"}]}];
     const PERIODS = ["2026-2 - Ciclo 2 Agosto","2026-1 - Ciclo 1 Marzo","2026-0 - Verano 2026","2025-2 - Ciclo 2 Agosto","2025-1 - Ciclo 1 Marzo","2025-0 - Verano 2025","2024-2 - Ciclo 2 Agosto"];
+    const CAT_ORDER = ['Exámenes y Prácticas', 'Laboratorios', 'Informes y Proyectos', 'Tareas y Apuntes'];
 
     let activePeriod = 'ALL';
-    let activeCourse = 'ALL';
-    const searchEl = document.getElementById('search');
-    const selectEl = document.getElementById('courseSelect');
-    const tabsEl = document.getElementById('cycleTabs');
-    const sectionsEl = document.getElementById('sections');
-    const countBar = document.getElementById('countBar');
+    let globalQuery = '';
+    let activeCourseId = null;
+    let activeCategory = 'ALL';
+    let courseQuery = '';
+
+    const app = document.getElementById('app');
 
     function esc(s) {
       return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
 
-    function renderTabs() {
-      const list = ['ALL', ...PERIODS];
-      tabsEl.innerHTML = list.map(p => {
-        const count = p === 'ALL' ? DOCS.length : DOCS.filter(d => d.period === p).length;
-        const label = p === 'ALL' ? 'Todos los ciclos (' + count + ')' : p + ' (' + count + ')';
+    function catClass(cat) {
+      if (cat.startsWith('Ex')) return 'tag-exam';
+      if (cat.startsWith('Lab')) return 'tag-lab';
+      if (cat.startsWith('Inf')) return 'tag-inf';
+      return 'tag-tar';
+    }
+
+    function openCourse(id) {
+      activeCourseId = id;
+      activeCategory = 'ALL';
+      courseQuery = '';
+      window.location.hash = 'curso=' + encodeURIComponent(id);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
+
+    function goHome() {
+      activeCourseId = null;
+      if (window.location.hash) {
+        history.pushState('', document.title, window.location.pathname + window.location.search);
+      }
+      render();
+    }
+
+    function syncFromHash() {
+      const m = window.location.hash.match(/^#curso=(.+)$/);
+      if (m) {
+        const id = decodeURIComponent(m[1]);
+        if (COURSES.some(c => c.id === id)) {
+          activeCourseId = id;
+          activeCategory = 'ALL';
+          courseQuery = '';
+          render();
+          return;
+        }
+      }
+      activeCourseId = null;
+      render();
+    }
+
+    function renderHome() {
+      const q = globalQuery.trim().toLowerCase();
+
+      // If user typed a global search query, show matching documents directly AND matching courses
+      let contentHtml = '';
+
+      if (q) {
+        const matchingDocs = [];
+        for (const c of COURSES) {
+          if (activePeriod !== 'ALL' && c.period !== activePeriod) continue;
+          for (const d of c.docs) {
+            if ((d.title + ' ' + d.course + ' ' + d.period + ' ' + d.category).toLowerCase().includes(q)) {
+              matchingDocs.push(d);
+            }
+          }
+        }
+        contentHtml = matchingDocs.length === 0
+          ? '<p style="color:#64748b;">No se encontraron resultados para "' + esc(globalQuery) + '".</p>'
+          : '<div class="cat-heading">Resultados encontrados (' + matchingDocs.length + ')</div><div class="doc-list">' +
+            matchingDocs.map(d => `
+              <div class="doc-row">
+                <div class="doc-info">
+                  <div class="doc-title">${esc(d.title)}</div>
+                  <div class="doc-meta">
+                    <span class="tag-cat ${catClass(d.category)}">${esc(d.category)}</span>
+                    <span><strong>${esc(d.course)}</strong> · ${esc(d.period)} · ${esc(d.sizeMB)} MB</span>
+                  </div>
+                </div>
+                <div class="doc-actions">
+                  <a class="btn btn-view" href="${d.url}" target="_blank" rel="noopener">Ver PDF</a>
+                  <a class="btn btn-dl" href="${d.url}" download>Descargar gratis</a>
+                </div>
+              </div>
+            `).join('') + '</div>';
+      } else {
+        const periodsToShow = activePeriod === 'ALL' ? PERIODS : [activePeriod];
+        contentHtml = periodsToShow.map(p => {
+          const list = COURSES.filter(c => c.period === p);
+          if (list.length === 0) return '';
+          const totalInCycle = list.reduce((a, c) => a + c.docs.length, 0);
+          return `
+            <section class="cycle-section">
+              <div class="cycle-header">
+                <h2>${esc(p)}</h2>
+                <span class="cycle-count">${list.length} curso${list.length===1?'':'s'} · ${totalInCycle} PDFs</span>
+              </div>
+              <div class="course-grid">
+                ${list.map(c => {
+                  const counts = {};
+                  for (const d of c.docs) counts[d.category] = (counts[d.category] || 0) + 1;
+                  const pills = CAT_ORDER.filter(k => counts[k]).map(k => '<span class="cat-pill">' + esc(k) + ': ' + counts[k] + '</span>').join('');
+                  return `
+                    <button class="course-card" data-cid="${esc(c.id)}">
+                      <div>
+                        <h3>${esc(c.name)}</h3>
+                        <div class="cat-pills">${pills}</div>
+                      </div>
+                      <div class="course-footer">
+                        <span class="muted">${c.docs.length} documento${c.docs.length===1?'':'s'}</span>
+                        <span>Abrir curso →</span>
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+          `;
+        }).join('');
+      }
+
+      const tabsHtml = ['ALL', ...PERIODS].map(p => {
+        const label = p === 'ALL' ? 'Todos los ciclos' : p;
         return '<button class="tab ' + (activePeriod === p ? 'active' : '') + '" data-p="' + esc(p) + '">' + esc(label) + '</button>';
       }).join('');
-      tabsEl.querySelectorAll('.tab').forEach(btn => {
-        btn.onclick = () => {
-          activePeriod = btn.dataset.p;
-          renderTabs();
-          render();
-        };
+
+      app.innerHTML = `
+        <div class="top-bar">
+          <input id="globalSearch" type="search" value="${esc(globalQuery)}" placeholder="Buscar cualquier curso o documento (ej. concreto, topografía, examen, laboratorio)..." />
+        </div>
+        <div class="tabs">${tabsHtml}</div>
+        ${contentHtml}
+      `;
+
+      const inp = document.getElementById('globalSearch');
+      inp.focus();
+      inp.setSelectionRange(inp.value.length, inp.value.length);
+      inp.oninput = (e) => { globalQuery = e.target.value; renderHome(); };
+
+      app.querySelectorAll('.tab').forEach(btn => {
+        btn.onclick = () => { activePeriod = btn.dataset.p; renderHome(); };
+      });
+      app.querySelectorAll('.course-card').forEach(card => {
+        card.onclick = () => openCourse(card.dataset.cid);
+      });
+    }
+
+    function renderCourse() {
+      const course = COURSES.find(c => c.id === activeCourseId);
+      if (!course) { goHome(); return; }
+
+      const availCats = CAT_ORDER.filter(cat => course.docs.some(d => d.category === cat));
+      const q = courseQuery.trim().toLowerCase();
+
+      const filtered = course.docs.filter(d => {
+        if (activeCategory !== 'ALL' && d.category !== activeCategory) return false;
+        if (!q) return true;
+        return (d.title + ' ' + d.category + ' ' + d.file).toLowerCase().includes(q);
+      });
+
+      const catsToShow = (activeCategory === 'ALL' ? availCats : [activeCategory])
+        .filter(cat => filtered.some(d => d.category === cat));
+
+      const tabsHtml = ['ALL', ...availCats].map(cat => {
+        const count = cat === 'ALL' ? course.docs.length : course.docs.filter(d => d.category === cat).length;
+        const label = (cat === 'ALL' ? 'Todos' : cat) + ' (' + count + ')';
+        return '<button class="tab ' + (activeCategory === cat ? 'active' : '') + '" data-cat="' + esc(cat) + '">' + esc(label) + '</button>';
+      }).join('');
+
+      const sectionsHtml = catsToShow.length === 0
+        ? '<p style="color:#64748b;">No hay documentos que coincidan con ese filtro.</p>'
+        : catsToShow.map(cat => {
+            const items = filtered.filter(d => d.category === cat);
+            return `
+              <section class="cat-section">
+                <div class="cat-heading">${esc(cat)} <span class="cycle-count">${items.length}</span></div>
+                <div class="doc-list">
+                  ${items.map(d => `
+                    <div class="doc-row">
+                      <div class="doc-info">
+                        <div class="doc-title">${esc(d.title)}</div>
+                        <div class="doc-meta">
+                          <span class="tag-cat ${catClass(d.category)}">${esc(d.category)}</span>
+                          <span>PDF · ${esc(d.sizeMB)} MB</span>
+                        </div>
+                      </div>
+                      <div class="doc-actions">
+                        <a class="btn btn-view" href="${d.url}" target="_blank" rel="noopener">Ver PDF</a>
+                        <a class="btn btn-dl" href="${d.url}" download>Descargar gratis</a>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </section>
+            `;
+          }).join('');
+
+      app.innerHTML = `
+        <button class="back-btn" id="backBtn">← Volver a todos los cursos</button>
+        <div class="course-banner">
+          <span class="period-tag">${esc(course.period)}</span>
+          <h2>${esc(course.name)}</h2>
+          <p>${course.docs.length} documento${course.docs.length===1?'':'s'} disponible${course.docs.length===1?'':'s'} para ver o descargar 100% gratis.</p>
+        </div>
+        <div class="top-bar">
+          <input id="courseSearch" type="search" value="${esc(courseQuery)}" placeholder="Filtrar dentro de ${esc(course.name)}..." />
+        </div>
+        <div class="tabs">${tabsHtml}</div>
+        ${sectionsHtml}
+      `;
+
+      document.getElementById('backBtn').onclick = goHome;
+      const cinp = document.getElementById('courseSearch');
+      cinp.oninput = (e) => { courseQuery = e.target.value; renderCourse(); };
+      app.querySelectorAll('.tab').forEach(btn => {
+        btn.onclick = () => { activeCategory = btn.dataset.cat; renderCourse(); };
       });
     }
 
     function render() {
-      const q = searchEl.value.trim().toLowerCase();
-      const filtered = DOCS.filter(d => {
-        if (activePeriod !== 'ALL' && d.period !== activePeriod) return false;
-        if (activeCourse !== 'ALL' && d.course !== activeCourse) return false;
-        if (!q) return true;
-        return (d.title + ' ' + d.course + ' ' + d.period + ' ' + d.file).toLowerCase().includes(q);
-      });
-
-      countBar.textContent = 'Mostrando ' + filtered.length + ' de ' + DOCS.length + ' documentos gratuitos';
-
-      const periodsToShow = (activePeriod === 'ALL' ? PERIODS : [activePeriod])
-        .filter(p => filtered.some(d => d.period === p));
-
-      if (periodsToShow.length === 0) {
-        sectionsEl.innerHTML = '<p style="color:#64748b;padding:24px 0;">No se encontraron documentos con ese filtro.</p>';
-        return;
-      }
-
-      sectionsEl.innerHTML = periodsToShow.map(p => {
-        const items = filtered.filter(d => d.period === p).sort((a, b) => a.course.localeCompare(b.course, 'es'));
-        return `
-          <section class="cycle-section">
-            <div class="cycle-header">
-              <h2>${esc(p)}</h2>
-              <span class="cycle-badge">${items.length} documento${items.length === 1 ? '' : 's'}</span>
-            </div>
-            <div class="grid">
-              ${items.map(d => `
-                <article class="card">
-                  <div>
-                    <span class="course-tag">${esc(d.course)}</span>
-                    <h3>${esc(d.title)}</h3>
-                    <div class="card-meta">PDF · ${esc(d.sizeMB)} MB</div>
-                  </div>
-                  <div class="actions">
-                    <a class="btn btn-view" href="${d.url}" target="_blank" rel="noopener">Ver PDF</a>
-                    <a class="btn btn-dl" href="${d.url}" download>Descargar gratis</a>
-                  </div>
-                </article>
-              `).join('')}
-            </div>
-          </section>
-        `;
-      }).join('');
+      if (activeCourseId) renderCourse();
+      else renderHome();
     }
 
-    searchEl.addEventListener('input', render);
-    selectEl.addEventListener('change', () => {
-      activeCourse = selectEl.value;
-      render();
-    });
-
-    renderTabs();
-    render();
+    window.addEventListener('hashchange', syncFromHash);
+    syncFromHash();
   </script>
 </body>
 </html>
