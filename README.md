@@ -1,11 +1,11 @@
 # Biblioteca Académica de Ingeniería Civil — Alejandro José Felipe Huaranga Alan
 
-Colección abierta y **100% gratuita** de **104 informes, laboratorios y trabajos universitarios** de Ingeniería Civil realizados en la Universidad Tecnológica del Perú (UTP).
+Colección abierta y **100% gratuita** de **100 informes, laboratorios y trabajos universitarios** de Ingeniería Civil realizados en la Universidad Tecnológica del Perú (UTP).
 
 - **Autor:** Alejandro José Felipe Huaranga Alan
 - **Acceso web gratuito:** https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/
 
-## Cursos incluidos (22)
+## Cursos incluidos (21)
 - **CÁLCULO I** (2 PDFs)
 - **CÁLCULO II** (1 PDFs)
 - **CIUDADANÍA Y REFLEXIÓN ÉTICA** (4 PDFs)
@@ -24,7 +24,6 @@ Colección abierta y **100% gratuita** de **104 informes, laboratorios y trabajo
 - **LABORATORIO DE MECÁNICA CLÁSICA** (4 PDFs)
 - **LABORATORIO DE MECÁNICA DE FLUIDOS** (4 PDFs)
 - **MECÁNICA CLÁSICA** (4 PDFs)
-- **PLANOS Y METRADOS DE OBRAS DE CONSTRUCCIÓN** (4 PDFs)
 - **PROBLEMAS Y DESAFÍOS EN EL PERÚ ACTUAL** (6 PDFs)
 - **TECNOLOGÍA DEL CONCRETO** (4 PDFs)
 - **TOPOGRAFÍA - INGENIERIA CIVIL** (9 PDFs)
