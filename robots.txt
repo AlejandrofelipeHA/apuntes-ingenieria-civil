@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://TU_USUARIO.github.io/apuntes-ingenieria-civil/sitemap.xml
+Sitemap: https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/sitemap.xml

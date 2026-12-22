@@ -3,7 +3,7 @@
 Colección abierta y **100% gratuita** de **104 informes, laboratorios y trabajos universitarios** de Ingeniería Civil realizados en la Universidad Tecnológica del Perú (UTP).
 
 - **Autor:** Alejandro José Felipe Huaranga Alan
-- **Acceso web gratuito:** https://TU_USUARIO.github.io/apuntes-ingenieria-civil/
+- **Acceso web gratuito:** https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/
 
 ## Cursos incluidos (22)
 - **CÁLCULO I** (2 PDFs)
