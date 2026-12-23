@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elasticidad y Resistencia de Materiales (10000003MT) — Ejercicios y Fijas | Alejandro José Felipe Huaranga Alan</title>
+  <meta name="description" content="Curso completo de Elasticidad y Resistencia de Materiales (UTP - Ingeniería Civil): Sílabo oficial y 183 ejercicios y fijas resueltas en carrusel y PDF por semana por Alejandro José Felipe Huaranga Alan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --dark: #0b0e14;
+      --white: #ffffff;
+      --gray-bg: #f6f7f9;
+      --gray-line: #dde2e8;
+      --ink: #0b0e14;
+      --ink-2: #2d3440;
+      --muted: #5a6370;
+      --accent: #0b3d91;
+      --accent-bright: #1a66ff;
+      --signal: #e03c31;
+      --emerald: #059669;
+      --mono: 'DM Mono', Consolas, monospace;
+      --sans: 'Public Sans', 'Inter', 'Segoe UI', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    section[id], div[id] { scroll-margin-top: 74px; }
+    body {
+      margin: 0; font-family: var(--sans);
+      background: var(--white); color: var(--ink); line-height: 1.55;
+      -webkit-font-smoothing: antialiased; overflow-x: clip;
+    }
+
+    nav {
+      position: sticky; top: 0; z-index: 200;
+      background: #000; color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      padding: 0 3vw; height: 60px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .nav-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .back-link {
+      color: #fff; text-decoration: none; font-weight: 700; font-size: 13.5px;
+      display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+      padding: 6px 12px; border: 1px solid rgba(255,255,255,0.22); border-radius: 4px;
+    }
+    .back-link:hover { background: rgba(255,255,255,0.12); border-color: #fff; }
+    .nav-course { font-family: var(--mono); font-size: 12px; letter-spacing: 0.8px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-right { display: flex; align-items: center; gap: 18px; }
+    .nav-jump { color: #e2e8f0; text-decoration: none; font-size: 13.5px; font-weight: 600; }
+    .nav-jump:hover { color: #fff; text-decoration: underline; }
+    .nav-wa { background: var(--emerald); color: #fff; text-decoration: none; font-weight: 700; font-size: 13px; padding: 7px 14px; border-radius: 4px; white-space: nowrap; }
+    @media (max-width: 820px) { .nav-jump, .nav-course { display: none; } }
+
+    .nasa-hero {
+      position: relative; background: #0b0e14; color: #fff; overflow: hidden;
+      padding: 58px 3vw 0;
+    }
+    .nasa-hero-bg {
+      position: absolute; top: -10%; left: 0; right: 0; bottom: -10%;
+      background: url('resistencia_assets/hero_resistencia_puente.jpg') center/cover no-repeat;
+      opacity: 0.8; will-change: transform;
+    }
+    .nasa-hero-grad {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(90deg, rgba(8,12,20,0.88) 0%, rgba(8,12,20,0.56) 54%, rgba(8,12,20,0.16) 100%),
+                  linear-gradient(180deg, rgba(8,12,20,0.15) 0%, rgba(8,12,20,0.82) 100%);
+    }
+    .nasa-hero-in { position: relative; z-index: 2; max-width: 1600px; margin: 0 auto; }
+    .hero-kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #93c5fd; margin-bottom: 12px; }
+    .nasa-hero h1 { margin: 0 0 14px; font-size: clamp(32px, 4.5vw, 54px); font-weight: 900; letter-spacing: -1.4px; line-height: 1.06; }
+    .nasa-hero-lead { margin: 0 0 34px; max-width: 760px; font-size: 16px; color: #e2e8f0; }
+
+    .hero-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+      border-top: 1px solid rgba(255,255,255,0.22); padding: 20px 0 26px;
+    }
+    @media (max-width: 820px) { .hero-strip { grid-template-columns: 1fr; gap: 14px; } }
+    .hs-item { text-decoration: none; color: #fff; display: block; transition: transform 0.15s; }
+    .hs-item:hover { transform: translateY(-2px); }
+    .hs-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: #94a3b8; margin-bottom: 5px; }
+    .hs-title { font-size: 17px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 9px; }
+    .arrow-dot { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--signal); color: #fff; font-size: 12px; font-weight: 900; flex-shrink: 0; }
+    .hs-sub { font-size: 13px; color: #cbd5e1; margin-top: 3px; }
+
+    .finder-bar { background: var(--gray-bg); border-bottom: 1px solid var(--gray-line); padding: 14px 3vw; }
+    .finder-in { max-width: 1600px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .finder-search { flex: 1; min-width: 240px; max-width: 460px; padding: 10px 14px; font-size: 14px; font-family: var(--sans); background: #fff; color: var(--ink); border: 1.5px solid #cbd5e1; border-radius: 6px; outline: none; }
+    .finder-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fpill { background: #fff; border: 1px solid #cbd5e1; color: var(--ink-2); padding: 8px 13px; border-radius: 4px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .fpill.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .fpill.fija-pill.active { background: var(--signal); border-color: var(--signal); }
+
+    .main-wrap { max-width: 1600px; margin: 0 auto; padding: 36px 3vw 90px; }
+    .layout { display: grid; grid-template-columns: 1fr; gap: 44px; align-items: start; }
+    @media (min-width: 1080px) { .layout { grid-template-columns: 330px 1fr; } }
+
+    .silabo-aside { background: transparent; border: none; border-right: 1px solid var(--gray-line); padding: 4px 28px 16px 0; }
+    @media (min-width: 1080px) { .silabo-aside { position: sticky; top: 78px; } }
+    @media (max-width: 1079px) { .silabo-aside { border-right: none; border-bottom: 1px solid var(--gray-line); padding: 0 0 24px 0; } }
+    .s-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+    .s-h2 { margin: 0 0 14px; font-size: 20px; font-weight: 900; color: var(--ink); }
+    .s-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; padding: 12px 0; border-top: 1px solid var(--gray-line); border-bottom: 1px solid var(--gray-line); margin-bottom: 14px; }
+    .s-meta span { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-transform: uppercase; }
+    .s-meta strong { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .s-eval { font-size: 12.5px; color: var(--ink-2); background: var(--gray-bg); border-left: 3px solid var(--accent); padding: 10px 12px; margin-bottom: 16px; }
+    .s-units { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-direction: column; gap: 11px; }
+    .s-units li { padding-bottom: 10px; border-bottom: 1px solid var(--gray-line); }
+    .s-units li:last-child { border-bottom: none; padding-bottom: 0; }
+    .u-tag { font-family: var(--mono); font-size: 10.5px; color: var(--accent); }
+    .u-name { font-size: 13.5px; font-weight: 600; color: var(--ink); margin: 2px 0; }
+    .u-desc { font-size: 12px; color: var(--muted); }
+    .s-btns { display: flex; flex-direction: column; gap: 8px; }
+    .s-btns-row { display: flex; gap: 8px; }
+
+    .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 6px; }
+    .sec-spacer { margin-top: 44px; }
+    .sec-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 3px; }
+    .sec-h2 { margin: 0; font-size: clamp(22px, 2.6vw, 30px); font-weight: 900; letter-spacing: -0.6px; }
+    .sec-count { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+    details.acc { border-bottom: 1px solid var(--gray-line); background: #fff; }
+    details.acc.hidden-by-filter { display: none; }
+    details.acc summary { list-style: none; cursor: pointer; padding: 16px 4px; display: flex; align-items: center; justify-content: space-between; gap: 14px; user-select: none; }
+    details.acc summary::-webkit-details-marker { display: none; }
+    .sum-left { display: flex; align-items: center; gap: 11px; flex-wrap: wrap; }
+    .sum-num { font-family: var(--mono); font-size: 12px; color: var(--accent); background: #eef4ff; padding: 3px 8px; border-radius: 3px; white-space: nowrap; }
+    .sum-title { font-size: 16px; font-weight: 500; color: #1e293b; }
+    details.acc summary:hover .sum-title { color: var(--accent-bright); }
+    .fija-badge { font-family: var(--mono); font-size: 11px; font-weight: 600; background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 2px 8px; border-radius: 999px; }
+    .sum-meta { font-size: 12px; font-weight: 600; color: var(--muted); display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .sum-chev { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--gray-bg); color: var(--ink); font-size: 13px; transition: transform 0.2s; }
+    details.acc[open] .sum-chev { transform: rotate(180deg); background: var(--ink); color: #fff; }
+    .acc-body { padding: 4px 4px 26px 4px; }
+
+    /* CARRUSEL DE EJERCICIOS POR SEMANA */
+    .ex-car { display: flex; flex-direction: column; gap: 12px; }
+    .ex-stage {
+      position: relative; background: #f8fafc; border: 1px solid var(--gray-line); border-radius: 6px;
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+      min-height: 300px; max-height: 540px; cursor: zoom-in;
+    }
+    .ex-stage img { width: 100%; height: auto; max-height: 520px; object-fit: contain; display: block; transition: opacity 0.2s; }
+    .car-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 40px; height: 40px; border-radius: 50%; border: none;
+      background: rgba(11,14,20,0.82); color: #fff; font-size: 20px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .car-btn:hover { background: var(--signal); }
+    .car-prev { left: 12px; }
+    .car-next { right: 12px; }
+    .ex-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .ex-counter { font-family: var(--mono); font-size: 12.5px; color: var(--ink); font-weight: 600; }
+    .ex-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .btn { text-align: center; text-decoration: none; padding: 9px 14px; border-radius: 4px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1.5px solid transparent; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-v { background: var(--gray-bg); color: var(--ink); border-color: #cbd5e1; }
+    .btn-v:hover { background: #e2e8f0; border-color: var(--ink); }
+    .btn-d { background: var(--accent); color: #fff; }
+    .btn-d:hover { background: #082d6e; }
+
+    .lb { position: fixed; inset: 0; z-index: 3000; background: rgba(11,14,20,0.9); display: none; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(6px); }
+    .lb.open { display: flex; }
+    .lb-in { background: #fff; border-radius: 8px; max-width: 1280px; width: 100%; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; }
+    .lb-h { display: flex; align-items: center; justify-content: space-between; padding: 13px 18px; background: var(--dark); color: #fff; }
+    .lb-h h3 { margin: 0; font-size: 15px; }
+    .lb-x { background: rgba(255,255,255,0.14); color: #fff; border: none; width: 32px; height: 32px; border-radius: 4px; cursor: pointer; font-size: 16px; }
+    .lb-m { flex: 1; overflow: auto; background: #0b0e14; display: flex; align-items: center; justify-content: center; padding: 12px; position: relative; }
+    .lb-m img { max-width: 100%; max-height: 75vh; border-radius: 4px; background: #fff; }
+    .lb-f { padding: 12px 18px; background: var(--gray-bg); border-top: 1px solid var(--gray-line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+
+    footer { background: #000; color: #94a3b8; padding: 28px 3vw 96px; font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    footer strong { color: #fff; }
+
+    .wa-assistant { position: fixed; right: 20px; bottom: 20px; z-index: 999; display: inline-flex; align-items: center; gap: 10px; background: #0b0e14; color: #fff; text-decoration: none; padding: 10px 18px 10px 12px; border-radius: 999px; border: 1.5px solid rgba(16,185,129,0.7); box-shadow: 0 14px 34px rgba(0,0,0,0.32); }
+    .wa-avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); display: inline-flex; align-items: center; justify-content: center; font-size: 17px; position: relative; }
+    .wa-avatar::after { content: ''; position: absolute; right: 0; bottom: 0; width: 9px; height: 9px; border-radius: 50%; background: #4ade80; border: 2px solid #0b0e14; }
+    .wa-txt { display: flex; flex-direction: column; line-height: 1.2; }
+    .wa-txt strong { font-size: 13px; font-weight: 700; }
+    .wa-txt span { font-size: 11px; color: #6ee7b7; }
+
+    @media (max-width: 680px) {
+      nav { padding: 0 14px; height: 56px; }
+      .nav-malla-m { display: none !important; }
+      .nav-wa { padding: 6px 11px; font-size: 12px; }
+      .nasa-hero { padding: 34px 16px 0; }
+      .nasa-hero h1 { font-size: 28px; }
+      .finder-bar { padding: 12px 16px; }
+      .finder-search { min-width: 100%; }
+      .main-wrap { padding: 24px 16px 60px; }
+      .ex-stage { min-height: 200px; max-height: 300px; }
+      .car-btn { width: 34px; height: 34px; font-size: 17px; }
+      .sum-title { font-size: 14.5px; }
+      .wa-assistant { padding: 8px; right: 14px; bottom: 14px; }
+      .wa-txt { display: none; }
+      .wa-avatar { width: 40px; height: 40px; font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-left">
+      <a class="back-link" href="index.html">⌂ Inicio</a>
+      <a class="back-link nav-malla-m" href="index.html#malla" style="border-color:transparent;background:transparent;">Malla Curricular</a>
+      <span class="nav-course">RESISTENCIA DE MATERIALES · 10000003MT</span>
+    </div>
+    <div class="nav-right">
+      <a class="nav-jump" href="#sec-U1">U1 Axial</a>
+      <a class="nav-jump" href="#sec-U2">U2 Torsión</a>
+      <a class="nav-jump" href="#sec-U3">U3 Flexión</a>
+      <a class="nav-jump" href="elasticidad.html">Ir a Laboratorios →</a>
+      <a class="nav-wa" href="https://wa.me/Huarang_Acad?text=Hola%20Alejandro%2C%20vi%20tus%20ejercicios%20y%20fijas%20de%20Resistencia%20de%20Materiales%20y%20quisiera%20consultar%20por%20una%20asesor%C3%ADa." target="_blank" rel="noopener">💬 @Huarang_Acad</a>
+    </div>
+  </nav>
+
+  <header class="nasa-hero">
+    <div class="nasa-hero-bg"></div>
+    <div class="nasa-hero-grad"></div>
+    <div class="nasa-hero-in">
+      <div class="hero-kicker">6TO CICLO · UTP INGENIERÍA CIVIL · CÓDIGO 10000003MT</div>
+      <h1>Elasticidad y Resistencia de Materiales</h1>
+      <p class="nasa-hero-lead">Sílabo oficial y banco de <strong>183 ejercicios y fijas</strong> extraídos y ordenados semana por semana (S01 → S16) con carrusel visual interactivo y PDF descargable por tema.</p>
+
+      <div class="hero-strip">
+        <a class="hs-item" href="#sec-U1">
+          <div class="hs-kicker">UNIDADES 1 Y 2 · SEM 1–9</div>
+          <div class="hs-title">Carga Axial y Torsión <span class="arrow-dot">→</span></div>
+          <div class="hs-sub">Esfuerzos, deformaciones, potencia y fijas PC1 / PC2</div>
+        </a>
+        <a class="hs-item" href="#sec-U3">
+          <div class="hs-kicker">UNIDADES 3, 4 Y 5 · SEM 10–18</div>
+          <div class="hs-title">Flexión, Corte y Mohr <span class="arrow-dot">→</span></div>
+          <div class="hs-sub">Diagramas V-M, vigas, cilindros y fijas PC3 / EXFN</div>
+        </a>
+        <a class="hs-item" href="elasticidad.html">
+          <div class="hs-kicker">COMPLEMENTO PRÁCTICO</div>
+          <div class="hs-title">Laboratorios (25% LC) <span class="arrow-dot">→</span></div>
+          <div class="hs-sub">Ensayos de Tracción, Torsión y Vigas + Excel</div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="finder-bar">
+    <div class="finder-in">
+      <input id="resSearch" class="finder-search" type="search" placeholder="🔍 Buscar tema o fija (ej. Torsión, Mohr, Flexión, Axial, PC1, Cilindros)..." />
+      <div class="finder-pills">
+        <button class="fpill active" data-filter="all">Todo (14)</button>
+        <button class="fpill fija-pill" data-filter="fijas">★ Solo Fijas</button>
+        <button class="fpill" data-filter="u1">U1 Axial</button>
+        <button class="fpill" data-filter="u2">U2 Torsión</button>
+        <button class="fpill" data-filter="u3">U3 Flexión</button>
+        <button class="fpill" data-filter="u4">U4 Corte/Mohr</button>
+        <button class="fpill" data-filter="u5">U5 Cilindros</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-wrap">
+    <div class="layout">
+      <aside class="silabo-aside">
+        <div class="s-kicker">REFERENCIA OFICIAL UTP · 2026</div>
+        <h2 class="s-h2">Sílabo del Curso</h2>
+        <div class="s-meta">
+          <div><span>Código</span><strong>10000003MT</strong></div>
+          <div><span>Créditos</span><strong>2.67 (3.33 h/sem)</strong></div>
+          <div><span>Ciclo</span><strong>6to Ciclo</strong></div>
+          <div><span>Ejercicios</span><strong>183 láminas</strong></div>
+        </div>
+        <div class="s-eval">
+          <strong>Evaluación:</strong><br />
+          15% PC1 + 15% PC2 + 15% PC3 + 25% LC + 30% EXFN
+        </div>
+        <ul class="s-units">
+          <li><div class="u-tag">UNIDAD 1 · SEM 1–5</div><div class="u-name">Tracción y compresión</div><div class="u-desc">Esfuerzos, deformaciones, propiedades mecánicas y carga axial.</div></li>
+          <li><div class="u-tag">UNIDAD 2 · SEM 6–9</div><div class="u-name">Estructuras a torsión</div><div class="u-desc">Potencia, ángulo de giro y sistemas estáticamente indeterminados.</div></li>
+          <li><div class="u-tag">UNIDAD 3 · SEM 10–13</div><div class="u-name">Flexión en vigas</div><div class="u-desc">Diagramas de cortante V, momento flector M y esfuerzo flexionante.</div></li>
+          <li><div class="u-tag">UNIDAD 4 · SEM 14–15</div><div class="u-name">Corte y esfuerzos combinados</div><div class="u-desc">Cortante transversal, transformación de esfuerzos y Círculo de Mohr.</div></li>
+          <li><div class="u-tag">UNIDAD 5 · SEM 16–18</div><div class="u-name">Paredes delgadas y deflexión</div><div class="u-desc">Cilindros presurizados, deflexión de vigas y examen final.</div></li>
+        </ul>
+        <div class="s-btns">
+          <div class="s-btns-row">
+            <a class="btn btn-v" style="flex:1;" href="resistencia_assets/Silabo_Resistencia_Materiales_UTP.pdf" target="_blank">Ver Sílabo</a>
+            <a class="btn btn-d" style="flex:1;" href="resistencia_assets/Silabo_Resistencia_Materiales_UTP.pdf" download>Descargar</a>
+          </div>
+          <a class="btn btn-v" href="elasticidad.html">🧪 Ver Laboratorios del Curso →</a>
+        </div>
+      </aside>
+
+      <section>
+        
+        <div id="sec-U1" class="sec-head ">
+          <div>
+            <span class="sec-kicker">UNIDAD 1 · SEMANAS 1–5</span>
+            <h2 class="sec-h2">Análisis de Tracción y Compresión</h2>
+          </div>
+          <span class="sec-count">4 SEMANAS</span>
+        </div>
+    
+        <details class="acc" open id="acc-S01" data-cat="u1">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">S01</span>
+              <span class="sum-title">Esfuerzos Normales y Cortantes</span>
+              
+            </div>
+            <span class="sum-meta">16 láminas · 0.52 MB <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="ex-car" data-week="S01">
+              <div class="ex-stage" onclick="openSlideLb('S01')">
+                <img id="img-S01" src="resistencia_assets/slides/S01_ej_01.jpg" alt="S01 Ejercicio 1" loading="lazy" />
+                <button type="button" class="car-btn car-prev" onclick="event.stopPropagation(); stepWeek('S01', -1)" aria-label="Anterior">‹</button>
+                <button type="button" class="car-btn car-next" onclick="event.stopPropagation(); stepWeek('S01', 1)" aria-label="Siguiente">›</button>
+              </div>
+              <div class="ex-bar">
+                <span class="ex-counter" id="cnt-S01">Ejercicio 01 / 16</span>
+                <div class="ex-actions">
+                  <button type="button" class="btn btn-v" onclick="openSlideLb('S01')">🔍 Ampliar</button>
+                  <a class="btn btn-v" href="resistencia_assets/pdfs/Ejercicios_S01_Esfuerzos_Normales_y_Cortantes.pdf" target="_blank">Ver PDF (16 págs)</a>
+                  <a class="btn btn-d" href="resistencia_assets/pdfs/Ejercicios_S01_Esfuerzos_Normales_y_Cortantes.pdf" download>Descargar PDF</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      
+        <details class="acc"  id="acc-S02" data-cat="u1">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">S02</span>
+              <span class="sum-title">Deformaciones Axiales y Unitarias</span>
+              
+            </div>
+            <span class="sum-meta">7 láminas · 0.34 MB <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="ex-car" data-week="S02">
+              <div class="ex-stage" onclick="openSlideLb('S02')">
+                <img id="img-S02" src="resistencia_assets/slides/S02_ej_01.jpg" alt="S02 Ejercicio 1" loading="lazy" />
+                <button type="button" class="car-btn car-prev" onclick="event.stopPropagation(); stepWeek('S02', -1)" aria-label="Anterior">‹</button>
+                <button type="button" class="car-btn car-next" onclick="event.stopPropagation(); stepWeek('S02', 1)" aria-label="Siguiente">›</button>
+              </div>
+              <div class="ex-bar">
+                <span class="ex-counter" id="cnt-S02">Ejercicio 01 / 07</span>
+                <div class="ex-actions">
+                  <button type="button" class="btn btn-v" onclick="openSlideLb('S02')">🔍 Ampliar</button>
+                  <a class="btn btn-v" href="resistencia_assets/pdfs/Ejercicios_S02_Deformaciones_Axiales_y_Unitarias.pdf" target="_blank">Ver PDF (7 págs)</a>
+                  <a class="btn btn-d" href="resistencia_assets/pdfs/Ejercicios_S02_Deformaciones_Axiales_y_Unitarias.pdf" download>Descargar PDF</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      
+        <details class="acc"  id="acc-S03" data-cat="u1">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">S03</span>
+              <span class="sum-title">Propiedades Mecánicas de los Materiales</span>
+              
+            </div>
+            <span class="sum-meta">16 láminas · 0.63 MB <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="ex-car" data-week="S03">
+              <div class="ex-stage" onclick="openSlideLb('S03')">
+                <img id="img-S03" src="resistencia_assets/slides/S03_ej_01.jpg" alt="S03 Ejercicio 1" loading="lazy" />
+                <button type="button" class="car-btn car-prev" onclick="event.stopPropagation(); stepWeek('S03', -1)" aria-label="Anterior">‹</button>
+                <button type="button" class="car-btn car-next" onclick="event.stopPropagation(); stepWeek('S03', 1)" aria-label="Siguiente">›</button>
+              </div>
+              <div class="ex-bar">
+                <span class="ex-counter" id="cnt-S03">Ejercicio 01 / 16</span>
+                <div class="ex-actions">
+                  <button type="button" class="btn btn-v" onclick="openSlideLb('S03')">🔍 Ampliar</button>
+                  <a class="btn btn-v" href="resistencia_assets/pdfs/Ejercicios_S03_Propiedades_Mecanicas_de_los_Materiales.pdf" target="_blank">Ver PDF (16 págs)</a>
+                  <a class="btn btn-d" href="resistencia_assets/pdfs/Ejercicios_S03_Propiedades_Mecanicas_de_los_Materiales.pdf" download>Descargar PDF</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      
+        <details class="acc"  id="acc-S05" data-cat="u1 fijas">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">S05</span>
+              <span class="sum-title">Aplicaciones en Carga Axial — Repaso PC1</span>
+              <span class="fija-badge">★ Fijas</span>
+            </div>
+            <span class="sum-meta">5 láminas · 0.18 MB <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="ex-car" data-week="S05">
+              <div class="ex-stage" onclick="openSlideLb('S05')">
+                <img id="img-S05" src="resistencia_assets/slides/S05_ej_01.jpg" alt="S05 Ejercicio 1" loading="lazy" />
+                <button type="button" class="car-btn car-prev" onclick="event.stopPropagation(); stepWeek('S05', -1)" aria-label="Anterior">‹</button>
+                <button type="button" class="car-btn car-next" onclick="event.stopPropagation(); stepWeek('S05', 1)" aria-label="Siguiente">›</button>
+              </div>
+              <div class="ex-bar">
+                <span class="ex-counter" id="cnt-S05">Ejercicio 01 / 05</span>
+                <div class="ex-actions">
+                  <button type="button" class="btn btn-v" onclick="openSlideLb('S05')">🔍 Ampliar</button>
+                  <a class="btn btn-v" href="resistencia_assets/pdfs/Ejercicios_S05_Aplicaciones_en_Carga_Axial_Repaso_PC1.pdf" target="_blank">Ver PDF (5 págs)</a>
+                  <a class="btn btn-d" href="resistencia_assets/pdfs/Ejercicios_S05_Aplicaciones_en_Carga_Axial_Repaso_PC1.pdf" download>Descargar PDF</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      
+        <div id="sec-U2" class="sec-head sec-spacer">
+          <div>
+            <span class="sec-kicker">UNIDAD 2 · SEMANAS 6–9</span>
+            <h2 class="sec-h2">Estructuras Sometidas a Torsión</h2>
+          </div>
+          <span class="sec-count">4 SEMANAS</span>
+        </div>
+    
+        <details class="acc"  id="acc-S06" data-cat="u2">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">S06</span>
+              <span class="sum-title">Torsión: Transmisión de Potencia y Ángulo de Giro</span>
+              
+            </div>
+            <span class="sum-meta">22 láminas · 0.63 MB <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="ex-car" data-week="S06">
+              <div class="ex-stage" onclick="openSlideLb('S06')">
+                <img id="img-S06" src="resistencia_assets/slides/S06_ej_01.jpg" alt="S06 Ejercicio 1" loading="lazy" />
+                <button type="button" class="car-btn car-prev" onclick="event.stopPropagation(); stepWeek('S06', -1)" aria-label="Anterior">‹</button>
+                <button type="button" class="car-btn car-next" onclick="event.stopPropagation(); stepWeek('S06', 1)" aria-label="Siguiente">›</button>
+              </div>
+              <div class="ex-bar">
+                <span class="ex-counter" id="cnt-S06">Ejercicio 01 / 22</span>
+                <div class="ex-actions">
+                  <button type="button" class="btn btn-v" onclick="openSlideLb('S06')">🔍 Ampliar</button>
+                  <a class="btn btn-v" href="resistencia_assets/pdfs/Ejercicios_S06_Torsion_Transmision_de_Potencia_y_Angulo_d.pdf" target="_blank">Ver PDF (22 págs)</a>
+                  <a class="btn btn-d" href="resistencia_assets/pdfs/Ejercicios_S06_Torsion_Transmision_de_Potencia_y_Angulo_d.pdf" download>Descargar PDF</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      
+        <details class="acc"  id="acc-S07" data-cat="u2">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">S07</span>
+              <span class="sum-title">Elementos Cargados con Pares de Torsión (Parte 1)</span>
+              
+            </div>
+            <span class="sum-meta">21 láminas · 0.65 MB <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="ex-car" data-week="S07">
+              <div class="ex-stage" onclick="openSlideLb('S07')">
+                <img id="img-S07" src="resistencia_assets/slides/S07_ej_01.jpg" alt="S07 Ejercicio 1" loading="lazy" />
+                <button type="button" class="car-btn car-prev" onclick="event.stopPropagation(); stepWeek('S07', -1)" aria-label="Anterior">‹</button>
+                <button type="button" class="car-btn car-next" onclick="event.stopPropagation(); stepWeek('S07', 1)" aria-label="Siguiente">›</button>
+              </div>
+              <div class="ex-bar">
+                <span class="ex-counter" id="cnt-S07">Ejercicio 01 / 21</span>
+                <div class="ex-actions">
+                  <button type="button" class="btn btn-v" onclick="openSlideLb('S07')">🔍 Ampliar</button>
+                  <a class="btn btn-v" href="resistencia_assets/pdfs/Ejercicios_S07_Elementos_Cargados_con_Pares_de_Torsion_Pa.pdf" target="_blank">Ver PDF (21 págs)</a>
+                  <a class="btn btn-d" href="resistencia_assets/pdfs/Ejercicios_S07_Elementos_Cargados_con_Pares_de_Torsion_Pa.pdf" download>Descargar PDF</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      
+        <details class="acc"  id="acc-S08" data-cat="u2">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">S08</span>
+              <span class="sum-title">Elementos Estáticamente Indeterminados a Torsión</span>
+              
+            </div>
+            <span class="sum-meta">18 láminas · 0.59 MB <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="ex-car" data-week="S08">
+              <div class="ex-stage" onclick="openSlideLb('S08')">
+                <img id="img-S08" src="resistencia_assets/slides/S08_ej_01.jpg" alt="S08 Ejercicio 1" loading="lazy" />
+                <button type="button" class="car-btn car-prev" onclick="event.stopPropagation(); stepWeek('S08', -1)" aria-label="Anterior">‹</button>
+                <button type="button" class="car-btn car-next" onclick="event.stopPropagation(); stepWeek('S08', 1)" aria-label="Siguiente">›</button>
+              </div>
+              <div class="ex-bar">
+                <span class="ex-counter" id="cnt-S08">Ejercicio 01 / 18</span>
+                <div class="ex-actions">
+                  <button type="button" class="btn btn-v" onclick="openSlideLb('S08')">🔍 Ampliar</button>
+                  <a class="btn btn-v" href="resistencia_assets/pdfs/Ejercicios_S08_Elementos_Estaticamente_Indeterminados_a_T.pdf" target="_blank">Ver PDF (18 págs)</a>
+                  <a class="btn btn-d" href="resistencia_assets/pdfs/Ejercicios_S08_Elementos_Estaticamente_Indeterminados_a_T.pdf" download>Descargar PDF</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      
+        <details class="acc"  id="acc-S09" data-cat="u2 fijas">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">S09</span>
+              <span class="sum-title">Aplicaciones de Torsión — Repaso PC2</span>
+              <span class="fija-badge">★ Fijas</span>
+            </div>
+            <span class="sum-meta">16 láminas · 0.48 MB <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="ex-car" data-week="S09">
+              <div class="ex-stage" onclick="openSlideLb('S09')">
+                <img id="img-S09" src="resistencia_assets/slides/S09_ej_01.jpg" alt="S09 Ejercicio 1" loading="lazy" />
+                <button type="button" class="car-btn car-prev" onclick="event.stopPropagation(); stepWeek('S09', -1)" aria-label="Anterior">‹</button>
+                <button type="button" class="car-btn car-next" onclick="event.stopPropagation(); stepWeek('S09', 1)" aria-label="Siguiente">›</button>
+              </div>
+              <div class="ex-bar">
+                <span class="ex-counter" id="cnt-S09">Ejercicio 01 / 16</span>
+                <div class="ex-actions">
+                  <button type="button" class="btn btn-v" onclick="openSlideLb('S09')">🔍 Ampliar</button>
+                  <a class="btn btn-v" href="resistencia_assets/pdfs/Ejercicios_S09_Aplicaciones_de_Torsion_Repaso_PC2.pdf" target="_blank">Ver PDF (16 págs)</a>
+                  <a class="btn btn-d" href="resistencia_assets/pdfs/Ejercicios_S09_Aplicaciones_de_Torsion_Repaso_PC2.pdf" download>Descargar PDF</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      
+        <div id="sec-U3" class="sec-head sec-spacer">
+          <div>
+            <span class="sec-kicker">UNIDAD 3 · SEMANAS 10–13</span>
+            <h2 class="sec-h2">Estructuras Sometidas a Flexión</h2>
+          </div>
+          <span class="sec-count">3 SEMANAS</span>
+        </div>
+    
+        <details class="acc"  id="acc-S10" data-cat="u3">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">S10</span>
+              <span class="sum-title">Diagramas de Fuerza Cortante y Momento Flector (Parte 1)</span>
+              
+            </div>
+            <span class="sum-meta">14 láminas · 0.34 MB <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="ex-car" data-week="S10">
+              <div class="ex-stage" onclick="openSlideLb('S10')">
+                <img id="img-S10" src="resistencia_assets/slides/S10_ej_01.jpg" alt="S10 Ejercicio 1" loading="lazy" />
+                <button type="button" class="car-btn car-prev" onclick="event.stopPropagation(); stepWeek('S10', -1)" aria-label="Anterior">‹</button>
+                <button type="button" class="car-btn car-next" onclick="event.stopPropagation(); stepWeek('S10', 1)" aria-label="Siguiente">›</button>
+              </div>
+              <div class="ex-bar">
+                <span class="ex-counter" id="cnt-S10">Ejercicio 01 / 14</span>
+                <div class="ex-actions">
+                  <button type="button" class="btn btn-v" onclick="openSlideLb('S10')">🔍 Ampliar</button>
+                  <a class="btn btn-v" href="resistencia_assets/pdfs/Ejercicios_S10_Diagramas_de_Fuerza_Cortante_y_Momento_Fle.pdf" target="_blank">Ver PDF (14 págs)</a>
+                  <a class="btn btn-d" href="resistencia_assets/pdfs/Ejercicios_S10_Diagramas_de_Fuerza_Cortante_y_Momento_Fle.pdf" download>Descargar PDF</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      
+        <details class="acc"  id="acc-S11" data-cat="u3">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">S11</span>
+              <span class="sum-title">Diagramas de Fuerza Cortante y Momento Flector (Parte 2)</span>
+              
+            </div>
+            <span class="sum-meta">10 láminas · 0.32 MB <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="ex-car" data-week="S11">
+              <div class="ex-stage" onclick="openSlideLb('S11')">
+                <img id="img-S11" src="resistencia_assets/slides/S11_ej_01.jpg" alt="S11 Ejercicio 1" loading="lazy" />
+                <button type="button" class="car-btn car-prev" onclick="event.stopPropagation(); stepWeek('S11', -1)" aria-label="Anterior">‹</button>
+                <button type="button" class="car-btn car-next" onclick="event.stopPropagation(); stepWeek('S11', 1)" aria-label="Siguiente">›</button>
+              </div>
+              <div class="ex-bar">
+                <span class="ex-counter" id="cnt-S11">Ejercicio 01 / 10</span>
+                <div class="ex-actions">
+                  <button type="button" class="btn btn-v" onclick="openSlideLb('S11')">🔍 Ampliar</button>
+                  <a class="btn btn-v" href="resistencia_assets/pdfs/Ejercicios_S11_Diagramas_de_Fuerza_Cortante_y_Momento_Fle.pdf" target="_blank">Ver PDF (10 págs)</a>
+                  <a class="btn btn-d" href="resistencia_assets/pdfs/Ejercicios_S11_Diagramas_de_Fuerza_Cortante_y_Momento_Fle.pdf" download>Descargar PDF</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      
+        <details class="acc"  id="acc-S12" data-cat="u3 fijas">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">S12</span>
+              <span class="sum-title">Esfuerzo Flexionante en Elementos Rectos — Repaso PC3</span>
+              <span class="fija-badge">★ Fijas</span>
+            </div>
+            <span class="sum-meta">8 láminas · 0.48 MB <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="ex-car" data-week="S12">
+              <div class="ex-stage" onclick="openSlideLb('S12')">
+                <img id="img-S12" src="resistencia_assets/slides/S12_ej_01.jpg" alt="S12 Ejercicio 1" loading="lazy" />
+                <button type="button" class="car-btn car-prev" onclick="event.stopPropagation(); stepWeek('S12', -1)" aria-label="Anterior">‹</button>
+                <button type="button" class="car-btn car-next" onclick="event.stopPropagation(); stepWeek('S12', 1)" aria-label="Siguiente">›</button>
+              </div>
+              <div class="ex-bar">
+                <span class="ex-counter" id="cnt-S12">Ejercicio 01 / 08</span>
+                <div class="ex-actions">
+                  <button type="button" class="btn btn-v" onclick="openSlideLb('S12')">🔍 Ampliar</button>
+                  <a class="btn btn-v" href="resistencia_assets/pdfs/Ejercicios_S12_Esfuerzo_Flexionante_en_Elementos_Rectos_R.pdf" target="_blank">Ver PDF (8 págs)</a>
+                  <a class="btn btn-d" href="resistencia_assets/pdfs/Ejercicios_S12_Esfuerzo_Flexionante_en_Elementos_Rectos_R.pdf" download>Descargar PDF</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      
+        <div id="sec-U4" class="sec-head sec-spacer">
+          <div>
+            <span class="sec-kicker">UNIDAD 4 · SEMANAS 14–15</span>
+            <h2 class="sec-h2">Corte Transversal y Esfuerzos Combinados</h2>
+          </div>
+          <span class="sec-count">2 SEMANAS</span>
+        </div>
+    
+        <details class="acc"  id="acc-S14" data-cat="u4">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">S14</span>
+              <span class="sum-title">Esfuerzo Cortante Transversal en Vigas</span>
+              
+            </div>
+            <span class="sum-meta">11 láminas · 0.38 MB <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="ex-car" data-week="S14">
+              <div class="ex-stage" onclick="openSlideLb('S14')">
+                <img id="img-S14" src="resistencia_assets/slides/S14_ej_01.jpg" alt="S14 Ejercicio 1" loading="lazy" />
+                <button type="button" class="car-btn car-prev" onclick="event.stopPropagation(); stepWeek('S14', -1)" aria-label="Anterior">‹</button>
+                <button type="button" class="car-btn car-next" onclick="event.stopPropagation(); stepWeek('S14', 1)" aria-label="Siguiente">›</button>
+              </div>
+              <div class="ex-bar">
+                <span class="ex-counter" id="cnt-S14">Ejercicio 01 / 11</span>
+                <div class="ex-actions">
+                  <button type="button" class="btn btn-v" onclick="openSlideLb('S14')">🔍 Ampliar</button>
+                  <a class="btn btn-v" href="resistencia_assets/pdfs/Ejercicios_S14_Esfuerzo_Cortante_Transversal_en_Vigas.pdf" target="_blank">Ver PDF (11 págs)</a>
+                  <a class="btn btn-d" href="resistencia_assets/pdfs/Ejercicios_S14_Esfuerzo_Cortante_Transversal_en_Vigas.pdf" download>Descargar PDF</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      
+        <details class="acc"  id="acc-S15" data-cat="u4 fijas">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">S15</span>
+              <span class="sum-title">Transformación de Esfuerzos y Círculo de Mohr — Fijas</span>
+              <span class="fija-badge">★ Fijas</span>
+            </div>
+            <span class="sum-meta">9 láminas · 0.40 MB <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="ex-car" data-week="S15">
+              <div class="ex-stage" onclick="openSlideLb('S15')">
+                <img id="img-S15" src="resistencia_assets/slides/S15_ej_01.jpg" alt="S15 Ejercicio 1" loading="lazy" />
+                <button type="button" class="car-btn car-prev" onclick="event.stopPropagation(); stepWeek('S15', -1)" aria-label="Anterior">‹</button>
+                <button type="button" class="car-btn car-next" onclick="event.stopPropagation(); stepWeek('S15', 1)" aria-label="Siguiente">›</button>
+              </div>
+              <div class="ex-bar">
+                <span class="ex-counter" id="cnt-S15">Ejercicio 01 / 09</span>
+                <div class="ex-actions">
+                  <button type="button" class="btn btn-v" onclick="openSlideLb('S15')">🔍 Ampliar</button>
+                  <a class="btn btn-v" href="resistencia_assets/pdfs/Ejercicios_S15_Transformacion_de_Esfuerzos_y_Circulo_de_M.pdf" target="_blank">Ver PDF (9 págs)</a>
+                  <a class="btn btn-d" href="resistencia_assets/pdfs/Ejercicios_S15_Transformacion_de_Esfuerzos_y_Circulo_de_M.pdf" download>Descargar PDF</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      
+        <div id="sec-U5" class="sec-head sec-spacer">
+          <div>
+            <span class="sec-kicker">UNIDAD 5 · SEMANAS 16–18</span>
+            <h2 class="sec-h2">Cilindros de Paredes Delgadas y Deflexión</h2>
+          </div>
+          <span class="sec-count">1 SEMANA</span>
+        </div>
+    
+        <details class="acc"  id="acc-S16" data-cat="u5 fijas">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">S16</span>
+              <span class="sum-title">Cilindros de Paredes Delgadas — Repaso Examen Final</span>
+              <span class="fija-badge">★ Fijas</span>
+            </div>
+            <span class="sum-meta">10 láminas · 0.34 MB <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="ex-car" data-week="S16">
+              <div class="ex-stage" onclick="openSlideLb('S16')">
+                <img id="img-S16" src="resistencia_assets/slides/S16_ej_01.jpg" alt="S16 Ejercicio 1" loading="lazy" />
+                <button type="button" class="car-btn car-prev" onclick="event.stopPropagation(); stepWeek('S16', -1)" aria-label="Anterior">‹</button>
+                <button type="button" class="car-btn car-next" onclick="event.stopPropagation(); stepWeek('S16', 1)" aria-label="Siguiente">›</button>
+              </div>
+              <div class="ex-bar">
+                <span class="ex-counter" id="cnt-S16">Ejercicio 01 / 10</span>
+                <div class="ex-actions">
+                  <button type="button" class="btn btn-v" onclick="openSlideLb('S16')">🔍 Ampliar</button>
+                  <a class="btn btn-v" href="resistencia_assets/pdfs/Ejercicios_S16_Cilindros_de_Paredes_Delgadas_Repaso_Exame.pdf" target="_blank">Ver PDF (10 págs)</a>
+                  <a class="btn btn-d" href="resistencia_assets/pdfs/Ejercicios_S16_Cilindros_de_Paredes_Delgadas_Repaso_Exame.pdf" download>Descargar PDF</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div><strong>Alejandro José Felipe Huaranga Alan</strong> · Ingeniería Civil (UTP)</div>
+    <div>Banco de ejercicios 100% gratuito · <a href="index.html#malla" style="color:#93c5fd;text-decoration:none;">Volver a la Malla Curricular →</a></div>
+  </footer>
+
+  <!-- LIGHTBOX CON NAVEGACIÓN DE EJERCICIOS -->
+  <div class="lb" id="lb" onclick="if(event.target===this) closeLb()">
+    <div class="lb-in">
+      <div class="lb-h">
+        <h3 id="lbT"></h3>
+        <button class="lb-x" onclick="closeLb()">✕</button>
+      </div>
+      <div class="lb-m">
+        <img id="lbImg" src="" alt="Ejercicio ampliado" />
+        <button type="button" class="car-btn car-prev" onclick="stepLb(-1)">‹</button>
+        <button type="button" class="car-btn car-next" onclick="stepLb(1)">›</button>
+      </div>
+      <div class="lb-f">
+        <span style="font-family:var(--mono);font-size:12px;color:var(--muted);" id="lbMeta"></span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-v" id="lbPdf" href="#" target="_blank">Ver PDF completo</a>
+          <a class="btn btn-d" id="lbDl" href="#" download>Descargar PDF</a>
+          <a class="btn" style="background:#059669;color:#fff;" href="https://wa.me/Huarang_Acad?text=Hola%20Alejandro%2C%20vi%20tus%20ejercicios%20y%20fijas%20de%20Resistencia%20de%20Materiales%20y%20quisiera%20consultar%20por%20una%20asesor%C3%ADa." target="_blank">💬 Asesoría WSP</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a class="wa-assistant" href="https://wa.me/Huarang_Acad?text=Hola%20Alejandro%2C%20vi%20tus%20ejercicios%20y%20fijas%20de%20Resistencia%20de%20Materiales%20y%20quisiera%20consultar%20por%20una%20asesor%C3%ADa." target="_blank" rel="noopener">
+    <span class="wa-avatar">💬</span>
+    <span class="wa-txt">
+      <strong>¿Dudas con algún ejercicio?</strong>
+      <span>WhatsApp · @Huarang_Acad</span>
+    </span>
+  </a>
+
+  <script>
+    const WEEKS = {"S01":{"title":"S01 — Esfuerzos Normales y Cortantes","pdfUrl":"resistencia_assets/pdfs/Ejercicios_S01_Esfuerzos_Normales_y_Cortantes.pdf","slides":["resistencia_assets/slides/S01_ej_01.jpg","resistencia_assets/slides/S01_ej_02.jpg","resistencia_assets/slides/S01_ej_03.jpg","resistencia_assets/slides/S01_ej_04.jpg","resistencia_assets/slides/S01_ej_05.jpg","resistencia_assets/slides/S01_ej_06.jpg","resistencia_assets/slides/S01_ej_07.jpg","resistencia_assets/slides/S01_ej_08.jpg","resistencia_assets/slides/S01_ej_09.jpg","resistencia_assets/slides/S01_ej_10.jpg","resistencia_assets/slides/S01_ej_11.jpg","resistencia_assets/slides/S01_ej_12.jpg","resistencia_assets/slides/S01_ej_13.jpg","resistencia_assets/slides/S01_ej_14.jpg","resistencia_assets/slides/S01_ej_15.jpg","resistencia_assets/slides/S01_ej_16.jpg"]},"S02":{"title":"S02 — Deformaciones Axiales y Unitarias","pdfUrl":"resistencia_assets/pdfs/Ejercicios_S02_Deformaciones_Axiales_y_Unitarias.pdf","slides":["resistencia_assets/slides/S02_ej_01.jpg","resistencia_assets/slides/S02_ej_02.jpg","resistencia_assets/slides/S02_ej_03.jpg","resistencia_assets/slides/S02_ej_04.jpg","resistencia_assets/slides/S02_ej_05.jpg","resistencia_assets/slides/S02_ej_06.jpg","resistencia_assets/slides/S02_ej_07.jpg"]},"S03":{"title":"S03 — Propiedades Mecánicas de los Materiales","pdfUrl":"resistencia_assets/pdfs/Ejercicios_S03_Propiedades_Mecanicas_de_los_Materiales.pdf","slides":["resistencia_assets/slides/S03_ej_01.jpg","resistencia_assets/slides/S03_ej_02.jpg","resistencia_assets/slides/S03_ej_03.jpg","resistencia_assets/slides/S03_ej_04.jpg","resistencia_assets/slides/S03_ej_05.jpg","resistencia_assets/slides/S03_ej_06.jpg","resistencia_assets/slides/S03_ej_07.jpg","resistencia_assets/slides/S03_ej_08.jpg","resistencia_assets/slides/S03_ej_09.jpg","resistencia_assets/slides/S03_ej_10.jpg","resistencia_assets/slides/S03_ej_11.jpg","resistencia_assets/slides/S03_ej_12.jpg","resistencia_assets/slides/S03_ej_13.jpg","resistencia_assets/slides/S03_ej_14.jpg","resistencia_assets/slides/S03_ej_15.jpg","resistencia_assets/slides/S03_ej_16.jpg"]},"S05":{"title":"S05 — Aplicaciones en Carga Axial — Repaso PC1","pdfUrl":"resistencia_assets/pdfs/Ejercicios_S05_Aplicaciones_en_Carga_Axial_Repaso_PC1.pdf","slides":["resistencia_assets/slides/S05_ej_01.jpg","resistencia_assets/slides/S05_ej_02.jpg","resistencia_assets/slides/S05_ej_03.jpg","resistencia_assets/slides/S05_ej_04.jpg","resistencia_assets/slides/S05_ej_05.jpg"]},"S06":{"title":"S06 — Torsión: Transmisión de Potencia y Ángulo de Giro","pdfUrl":"resistencia_assets/pdfs/Ejercicios_S06_Torsion_Transmision_de_Potencia_y_Angulo_d.pdf","slides":["resistencia_assets/slides/S06_ej_01.jpg","resistencia_assets/slides/S06_ej_02.jpg","resistencia_assets/slides/S06_ej_03.jpg","resistencia_assets/slides/S06_ej_04.jpg","resistencia_assets/slides/S06_ej_05.jpg","resistencia_assets/slides/S06_ej_06.jpg","resistencia_assets/slides/S06_ej_07.jpg","resistencia_assets/slides/S06_ej_08.jpg","resistencia_assets/slides/S06_ej_09.jpg","resistencia_assets/slides/S06_ej_10.jpg","resistencia_assets/slides/S06_ej_11.jpg","resistencia_assets/slides/S06_ej_12.jpg","resistencia_assets/slides/S06_ej_13.jpg","resistencia_assets/slides/S06_ej_14.jpg","resistencia_assets/slides/S06_ej_15.jpg","resistencia_assets/slides/S06_ej_16.jpg","resistencia_assets/slides/S06_ej_17.jpg","resistencia_assets/slides/S06_ej_18.jpg","resistencia_assets/slides/S06_ej_19.jpg","resistencia_assets/slides/S06_ej_20.jpg","resistencia_assets/slides/S06_ej_21.jpg","resistencia_assets/slides/S06_ej_22.jpg"]},"S07":{"title":"S07 — Elementos Cargados con Pares de Torsión (Parte 1)","pdfUrl":"resistencia_assets/pdfs/Ejercicios_S07_Elementos_Cargados_con_Pares_de_Torsion_Pa.pdf","slides":["resistencia_assets/slides/S07_ej_01.jpg","resistencia_assets/slides/S07_ej_02.jpg","resistencia_assets/slides/S07_ej_03.jpg","resistencia_assets/slides/S07_ej_04.jpg","resistencia_assets/slides/S07_ej_05.jpg","resistencia_assets/slides/S07_ej_06.jpg","resistencia_assets/slides/S07_ej_07.jpg","resistencia_assets/slides/S07_ej_08.jpg","resistencia_assets/slides/S07_ej_09.jpg","resistencia_assets/slides/S07_ej_10.jpg","resistencia_assets/slides/S07_ej_11.jpg","resistencia_assets/slides/S07_ej_12.jpg","resistencia_assets/slides/S07_ej_13.jpg","resistencia_assets/slides/S07_ej_14.jpg","resistencia_assets/slides/S07_ej_15.jpg","resistencia_assets/slides/S07_ej_16.jpg","resistencia_assets/slides/S07_ej_17.jpg","resistencia_assets/slides/S07_ej_18.jpg","resistencia_assets/slides/S07_ej_19.jpg","resistencia_assets/slides/S07_ej_20.jpg","resistencia_assets/slides/S07_ej_21.jpg"]},"S08":{"title":"S08 — Elementos Estáticamente Indeterminados a Torsión","pdfUrl":"resistencia_assets/pdfs/Ejercicios_S08_Elementos_Estaticamente_Indeterminados_a_T.pdf","slides":["resistencia_assets/slides/S08_ej_01.jpg","resistencia_assets/slides/S08_ej_02.jpg","resistencia_assets/slides/S08_ej_03.jpg","resistencia_assets/slides/S08_ej_04.jpg","resistencia_assets/slides/S08_ej_05.jpg","resistencia_assets/slides/S08_ej_06.jpg","resistencia_assets/slides/S08_ej_07.jpg","resistencia_assets/slides/S08_ej_08.jpg","resistencia_assets/slides/S08_ej_09.jpg","resistencia_assets/slides/S08_ej_10.jpg","resistencia_assets/slides/S08_ej_11.jpg","resistencia_assets/slides/S08_ej_12.jpg","resistencia_assets/slides/S08_ej_13.jpg","resistencia_assets/slides/S08_ej_14.jpg","resistencia_assets/slides/S08_ej_15.jpg","resistencia_assets/slides/S08_ej_16.jpg","resistencia_assets/slides/S08_ej_17.jpg","resistencia_assets/slides/S08_ej_18.jpg"]},"S09":{"title":"S09 — Aplicaciones de Torsión — Repaso PC2","pdfUrl":"resistencia_assets/pdfs/Ejercicios_S09_Aplicaciones_de_Torsion_Repaso_PC2.pdf","slides":["resistencia_assets/slides/S09_ej_01.jpg","resistencia_assets/slides/S09_ej_02.jpg","resistencia_assets/slides/S09_ej_03.jpg","resistencia_assets/slides/S09_ej_04.jpg","resistencia_assets/slides/S09_ej_05.jpg","resistencia_assets/slides/S09_ej_06.jpg","resistencia_assets/slides/S09_ej_07.jpg","resistencia_assets/slides/S09_ej_08.jpg","resistencia_assets/slides/S09_ej_09.jpg","resistencia_assets/slides/S09_ej_10.jpg","resistencia_assets/slides/S09_ej_11.jpg","resistencia_assets/slides/S09_ej_12.jpg","resistencia_assets/slides/S09_ej_13.jpg","resistencia_assets/slides/S09_ej_14.jpg","resistencia_assets/slides/S09_ej_15.jpg","resistencia_assets/slides/S09_ej_16.jpg"]},"S10":{"title":"S10 — Diagramas de Fuerza Cortante y Momento Flector (Parte 1)","pdfUrl":"resistencia_assets/pdfs/Ejercicios_S10_Diagramas_de_Fuerza_Cortante_y_Momento_Fle.pdf","slides":["resistencia_assets/slides/S10_ej_01.jpg","resistencia_assets/slides/S10_ej_02.jpg","resistencia_assets/slides/S10_ej_03.jpg","resistencia_assets/slides/S10_ej_04.jpg","resistencia_assets/slides/S10_ej_05.jpg","resistencia_assets/slides/S10_ej_06.jpg","resistencia_assets/slides/S10_ej_07.jpg","resistencia_assets/slides/S10_ej_08.jpg","resistencia_assets/slides/S10_ej_09.jpg","resistencia_assets/slides/S10_ej_10.jpg","resistencia_assets/slides/S10_ej_11.jpg","resistencia_assets/slides/S10_ej_12.jpg","resistencia_assets/slides/S10_ej_13.jpg","resistencia_assets/slides/S10_ej_14.jpg"]},"S11":{"title":"S11 — Diagramas de Fuerza Cortante y Momento Flector (Parte 2)","pdfUrl":"resistencia_assets/pdfs/Ejercicios_S11_Diagramas_de_Fuerza_Cortante_y_Momento_Fle.pdf","slides":["resistencia_assets/slides/S11_ej_01.jpg","resistencia_assets/slides/S11_ej_02.jpg","resistencia_assets/slides/S11_ej_03.jpg","resistencia_assets/slides/S11_ej_04.jpg","resistencia_assets/slides/S11_ej_05.jpg","resistencia_assets/slides/S11_ej_06.jpg","resistencia_assets/slides/S11_ej_07.jpg","resistencia_assets/slides/S11_ej_08.jpg","resistencia_assets/slides/S11_ej_09.jpg","resistencia_assets/slides/S11_ej_10.jpg"]},"S12":{"title":"S12 — Esfuerzo Flexionante en Elementos Rectos — Repaso PC3","pdfUrl":"resistencia_assets/pdfs/Ejercicios_S12_Esfuerzo_Flexionante_en_Elementos_Rectos_R.pdf","slides":["resistencia_assets/slides/S12_ej_01.jpg","resistencia_assets/slides/S12_ej_02.jpg","resistencia_assets/slides/S12_ej_03.jpg","resistencia_assets/slides/S12_ej_04.jpg","resistencia_assets/slides/S12_ej_05.jpg","resistencia_assets/slides/S12_ej_06.jpg","resistencia_assets/slides/S12_ej_07.jpg","resistencia_assets/slides/S12_ej_08.jpg"]},"S14":{"title":"S14 — Esfuerzo Cortante Transversal en Vigas","pdfUrl":"resistencia_assets/pdfs/Ejercicios_S14_Esfuerzo_Cortante_Transversal_en_Vigas.pdf","slides":["resistencia_assets/slides/S14_ej_01.jpg","resistencia_assets/slides/S14_ej_02.jpg","resistencia_assets/slides/S14_ej_03.jpg","resistencia_assets/slides/S14_ej_04.jpg","resistencia_assets/slides/S14_ej_05.jpg","resistencia_assets/slides/S14_ej_06.jpg","resistencia_assets/slides/S14_ej_07.jpg","resistencia_assets/slides/S14_ej_08.jpg","resistencia_assets/slides/S14_ej_09.jpg","resistencia_assets/slides/S14_ej_10.jpg","resistencia_assets/slides/S14_ej_11.jpg"]},"S15":{"title":"S15 — Transformación de Esfuerzos y Círculo de Mohr — Fijas","pdfUrl":"resistencia_assets/pdfs/Ejercicios_S15_Transformacion_de_Esfuerzos_y_Circulo_de_M.pdf","slides":["resistencia_assets/slides/S15_ej_01.jpg","resistencia_assets/slides/S15_ej_02.jpg","resistencia_assets/slides/S15_ej_03.jpg","resistencia_assets/slides/S15_ej_04.jpg","resistencia_assets/slides/S15_ej_05.jpg","resistencia_assets/slides/S15_ej_06.jpg","resistencia_assets/slides/S15_ej_07.jpg","resistencia_assets/slides/S15_ej_08.jpg","resistencia_assets/slides/S15_ej_09.jpg"]},"S16":{"title":"S16 — Cilindros de Paredes Delgadas — Repaso Examen Final","pdfUrl":"resistencia_assets/pdfs/Ejercicios_S16_Cilindros_de_Paredes_Delgadas_Repaso_Exame.pdf","slides":["resistencia_assets/slides/S16_ej_01.jpg","resistencia_assets/slides/S16_ej_02.jpg","resistencia_assets/slides/S16_ej_03.jpg","resistencia_assets/slides/S16_ej_04.jpg","resistencia_assets/slides/S16_ej_05.jpg","resistencia_assets/slides/S16_ej_06.jpg","resistencia_assets/slides/S16_ej_07.jpg","resistencia_assets/slides/S16_ej_08.jpg","resistencia_assets/slides/S16_ej_09.jpg","resistencia_assets/slides/S16_ej_10.jpg"]}};
+    const curIdx = {};
+    for (const k of Object.keys(WEEKS)) curIdx[k] = 0;
+
+    // Solo un desplegable abierto a la vez
+    const accItems = [...document.querySelectorAll('details.acc')];
+    accItems.forEach(d => {
+      d.addEventListener('toggle', () => {
+        if (d.open) accItems.forEach(other => { if (other !== d && other.open) other.open = false; });
+      });
+    });
+
+    function stepWeek(id, delta) {
+      const w = WEEKS[id];
+      if (!w) return;
+      curIdx[id] = (curIdx[id] + delta + w.slides.length) % w.slides.length;
+      document.getElementById('img-' + id).src = w.slides[curIdx[id]];
+      document.getElementById('cnt-' + id).textContent = 'Ejercicio ' + String(curIdx[id] + 1).padStart(2, '0') + ' / ' + String(w.slides.length).padStart(2, '0');
+    }
+
+    let lbWeek = null;
+    function openSlideLb(id) {
+      lbWeek = id;
+      updateLb();
+      document.getElementById('lb').classList.add('open');
+    }
+    function updateLb() {
+      const w = WEEKS[lbWeek];
+      if (!w) return;
+      const i = curIdx[lbWeek];
+      document.getElementById('lbT').textContent = w.title;
+      document.getElementById('lbImg').src = w.slides[i];
+      document.getElementById('lbMeta').textContent = 'Ejercicio ' + String(i + 1).padStart(2, '0') + ' de ' + String(w.slides.length).padStart(2, '0');
+      document.getElementById('lbPdf').href = w.pdfUrl;
+      document.getElementById('lbDl').href = w.pdfUrl;
+    }
+    function stepLb(delta) {
+      if (!lbWeek) return;
+      stepWeek(lbWeek, delta);
+      updateLb();
+    }
+    function closeLb() { document.getElementById('lb').classList.remove('open'); }
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('lb').classList.contains('open')) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowRight') stepLb(1);
+      if (e.key === 'ArrowLeft') stepLb(-1);
+    });
+
+    // Búsqueda y filtros
+    const searchInput = document.getElementById('resSearch');
+    const filterBtns = [...document.querySelectorAll('.fpill')];
+    let activeFilter = 'all';
+    function applyFilter() {
+      const q = (searchInput.value || '').trim().toLowerCase();
+      let openedOne = false;
+      for (const el of accItems) {
+        const cats = (el.dataset.cat || '').split(' ');
+        const matchCat = activeFilter === 'all' || cats.includes(activeFilter);
+        const matchQ = !q || el.textContent.toLowerCase().includes(q);
+        const show = matchCat && matchQ;
+        el.classList.toggle('hidden-by-filter', !show);
+        if (show && !openedOne && (q || activeFilter !== 'all')) { el.open = true; openedOne = true; }
+      }
+    }
+    searchInput.addEventListener('input', applyFilter);
+    filterBtns.forEach(b => {
+      b.onclick = () => {
+        filterBtns.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        activeFilter = b.dataset.filter;
+        applyFilter();
+      };
+    });
+  </script>
+</body>
+</html>

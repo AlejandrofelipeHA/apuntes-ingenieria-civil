@@ -1089,6 +1089,12 @@ window.CURSOS_CONTENIDO = {
       }
     ]
   },
+  "10000003MT": {
+    "curso": "ELASTICIDAD Y RESISTENCIA DE MATERIALES",
+    "descripcion": "Entregables oficiales del sílabo de ELASTICIDAD Y RESISTENCIA DE MATERIALES (6to ciclo), ordenados por unidad/evaluación.",
+    "videosYoutube": [],
+    "secciones": []
+  },
   "10000078IN": {
     "curso": "LABORATORIO DE MECÁNICA DE FLUIDOS",
     "descripcion": "Entregables oficiales del sílabo de LABORATORIO DE MECÁNICA DE FLUIDOS (6to ciclo), ordenados por unidad/evaluación.",

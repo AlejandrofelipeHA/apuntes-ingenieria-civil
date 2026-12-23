@@ -779,7 +779,7 @@
         </details>
 
         <!-- 4. PLANOS EN PDF -->
-        <details class="acc" open id="acc-planos" data-cat="proy planos">
+        <details class="acc" id="acc-planos" data-cat="proy planos">
           <summary>
             <div class="sum-left">
               <span class="sum-num">CAP 04</span>
@@ -957,6 +957,13 @@
     const searchInput = document.getElementById('geoSearch');
     const filterBtns = [...document.querySelectorAll('.fpill')];
     let activeFilter = 'all';
+
+    // Solo un desplegable abierto a la vez (para no marear)
+    accItems.forEach(d => {
+      d.addEventListener('toggle', () => {
+        if (d.open) accItems.forEach(other => { if (other !== d && other.open) other.open = false; });
+      });
+    });
 
     function applyFilter() {
       const q = (searchInput.value || '').trim().toLowerCase();

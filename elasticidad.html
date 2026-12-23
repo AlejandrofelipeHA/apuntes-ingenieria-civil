@@ -59,24 +59,16 @@
       position: relative; background: #0b0e14; color: #fff; overflow: hidden;
       padding: 58px 3vw 0;
     }
-    .hero-aurora {
-      position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden;
+    .nasa-hero-bg {
+      position: absolute; top: -10%; right: 0; bottom: -10%; width: 68%;
+      background: url('elasticidad_assets/hero_maquina_traccion.jpg') center 38%/cover no-repeat;
+      opacity: 0.82; will-change: transform;
     }
-    .hero-aurora::before, .hero-aurora::after {
-      content: ''; position: absolute; border-radius: 50%; filter: blur(75px);
+    .nasa-hero-grad {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(90deg, #0b0e14 0%, #0b0e14 32%, rgba(11,14,20,0.68) 54%, rgba(11,14,20,0.16) 84%, rgba(11,14,20,0.28) 100%),
+                  linear-gradient(180deg, rgba(11,14,20,0.12) 0%, rgba(11,14,20,0.82) 100%);
     }
-    .hero-aurora::before {
-      width: 500px; height: 500px; right: 5%; top: -80px;
-      background: radial-gradient(circle, rgba(26,102,255,0.45) 0%, rgba(56,189,248,0.2) 50%, transparent 72%);
-      animation: a1 8s ease-in-out infinite alternate;
-    }
-    .hero-aurora::after {
-      width: 420px; height: 420px; left: 25%; bottom: -120px;
-      background: radial-gradient(circle, rgba(224,60,49,0.28) 0%, rgba(168,85,247,0.18) 50%, transparent 72%);
-      animation: a2 9.5s ease-in-out infinite alternate;
-    }
-    @keyframes a1 { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-80px, 50px, 0) scale(1.15); } }
-    @keyframes a2 { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(90px, -40px, 0) scale(1.1); } }
     .nasa-hero-in { position: relative; z-index: 2; max-width: 1600px; margin: 0 auto; }
     .hero-kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #93c5fd; margin-bottom: 12px; }
     .nasa-hero h1 { margin: 0 0 14px; font-size: clamp(32px, 4.4vw, 54px); font-weight: 900; letter-spacing: -1.4px; line-height: 1.06; }
@@ -225,7 +217,8 @@
   </nav>
 
   <header class="nasa-hero">
-    <div class="hero-aurora"></div>
+    <div class="nasa-hero-bg"></div>
+    <div class="nasa-hero-grad"></div>
     <div class="nasa-hero-in">
       <div class="hero-kicker">6TO CICLO · UTP INGENIERÍA CIVIL · CÓDIGO 10000003TM</div>
       <h1>Laboratorio de Elasticidad y Resistencia de Materiales</h1>
@@ -400,7 +393,7 @@
         </details>
 
         <!-- LAB 03 -->
-        <details class="acc" open id="lab3" data-cat="informes excel guias">
+        <details class="acc" id="lab3" data-cat="informes excel guias">
           <summary>
             <div class="sum-left">
               <span class="sum-num">LAB 03</span>
@@ -485,6 +478,13 @@
     const searchInput = document.getElementById('elSearch');
     const filterBtns = [...document.querySelectorAll('.fpill')];
     let activeFilter = 'all';
+
+    // Solo un desplegable abierto a la vez
+    accItems.forEach(d => {
+      d.addEventListener('toggle', () => {
+        if (d.open) accItems.forEach(other => { if (other !== d && other.open) other.open = false; });
+      });
+    });
 
     function applyFilter() {
       const q = (searchInput.value || '').trim().toLowerCase();
