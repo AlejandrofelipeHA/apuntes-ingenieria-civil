@@ -52,7 +52,7 @@ window.MI_CONFIG = {
       etiqueta: "AUTOCAD · OBRA CIVIL",
       titulo: "Plano de Ubicación, Localización y Corte de Vereda",
       descripcion: "Elaboración de expediente técnico gráfico Esc. 1/500 y 1/20 con especificaciones de resane.",
-      imagen: "previews/CONSTRUCCION_-_Plano_de_Ubicacion_y_Corte_de_Vereda_-_Alejandro_Huaranga.jpg"
+      imagen: "previews/CONSTRUCCION_-_Plano_Ubicacion_y_Corte_Vereda_-_Alejandro_Huaranga.jpg"
     },
     {
       tipo: "universitario",
