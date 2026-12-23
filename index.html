@@ -641,6 +641,22 @@
 
       .wa-float { right: 14px; bottom: 14px; padding: 10px 15px; font-size: 12.5px; }
     }
+    .hero-nasa-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+      margin-top: 34px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.16);
+      max-width: 900px;
+    }
+    @media (max-width: 768px) { .hero-nasa-strip { grid-template-columns: 1fr; gap: 14px; } }
+    .hns-item { text-decoration: none; color: #fff; display: block; transition: transform 0.15s; }
+    .hns-item:hover { transform: translateY(-2px); }
+    .hns-k { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #94a3b8; margin-bottom: 4px; }
+    .hns-t { font-size: 16px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .hns-dot {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; border-radius: 50%; background: #e03c31;
+      color: #fff; font-size: 11px; font-weight: 900; flex-shrink: 0;
+    }
+    .hns-s { font-size: 12.5px; color: #94a3b8; margin-top: 2px; }
   </style>
 </head>
 <body>
@@ -654,6 +670,7 @@
       </a>
       <div class="nav-links">
         <a href="#planos" id="navPlanos">Planos Destacados</a>
+        <a href="geomatica.html">Geomática</a>
         <a href="#malla" id="navMalla">Malla Curricular (114 PDFs)</a>
         <a class="nav-wa" id="navWa" href="#" target="_blank" rel="noopener"></a>
       </div>
@@ -679,6 +696,23 @@
           <div><strong>114</strong><span>Documentos Gratis</span></div>
           <div><strong>22</strong><span>Cursos con Material</span></div>
           <div><strong>100%</strong><span>Acceso Abierto</span></div>
+        </div>
+        <div class="hero-nasa-strip">
+          <a class="hns-item" href="#planos">
+            <div class="hns-k">01 · GALERÍA TÉCNICA</div>
+            <div class="hns-t">Planos A1 / A2 <span class="hns-dot">→</span></div>
+            <div class="hns-s">Civil 3D, QGIS, Topografía y Ortofotos</div>
+          </a>
+          <a class="hns-item" href="geomatica.html">
+            <div class="hns-k">02 · CURSO COMPLETO</div>
+            <div class="hns-t">Geomática UTP <span class="hns-dot">→</span></div>
+            <div class="hns-s">Sílabo, Labs 01–05, Excel, Proyecto y Dron</div>
+          </a>
+          <a class="hns-item" href="#malla">
+            <div class="hns-k">03 · REPOSITORIO LIBRE</div>
+            <div class="hns-t">Malla Curricular <span class="hns-dot">→</span></div>
+            <div class="hns-s">22 cursos con 114 PDFs gratis</div>
+          </a>
         </div>
       </div>
     </header>

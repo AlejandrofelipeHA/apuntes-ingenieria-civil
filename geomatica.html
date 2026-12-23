@@ -5,587 +5,863 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Geomática (100000CI05) — Sílabo, Laboratorios y Proyecto Final | Alejandro José Felipe Huaranga Alan</title>
   <meta name="description" content="Curso completo de Geomática (UTP - Ingeniería Civil): Sílabo, Laboratorios 01 al 05 con visor de data topográfica (.txt) y libreta Excel (.xlsx), planos A1/A2 y Proyecto Final Bocatoma Monsefú-Reque por Alejandro José Felipe Huaranga Alan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
   <style>
     :root {
-      --bg: #05070d;
-      --bg-soft: #0a0f1a;
-      --border: rgba(148, 163, 184, 0.14);
-      --ink: #f8fafc;
-      --muted: #94a3b8;
-      --cyan: #38bdf8;
-      --blue: #2563eb;
-      --emerald: #10b981;
+      --dark: #0b0e14;
+      --dark-soft: #141923;
+      --white: #ffffff;
+      --gray-bg: #f6f7f9;
+      --gray-line: #dde2e8;
+      --ink: #0b0e14;
+      --ink-2: #2d3440;
+      --muted: #5a6370;
+      --accent: #0b3d91;      /* Azul editorial tipo NASA */
+      --accent-bright: #1a66ff;
+      --signal: #e03c31;      /* Acento flecha editorial tipo NASA */
+      --emerald: #059669;
+      --mono: 'DM Mono', 'Cascadia Code', Consolas, monospace;
+      --sans: 'Public Sans', 'Inter', 'Segoe UI', system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0; font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
-      background: var(--bg); color: var(--ink); line-height: 1.55;
+      margin: 0; font-family: var(--sans);
+      background: var(--white); color: var(--ink); line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
+
+    /* TOP NAV DARK (TIPO NASA) */
     nav {
       position: sticky; top: 0; z-index: 200;
-      background: rgba(5, 7, 13, 0.88); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 3vw; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #000000; color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      padding: 0 3vw; height: 60px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
+    .nav-left { display: flex; align-items: center; gap: 18px; min-width: 0; }
     .back-link {
-      color: #e2e8f0; text-decoration: none; font-weight: 700; font-size: 13.5px;
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
-      padding: 7px 14px; border-radius: 9px; transition: all 0.18s;
+      color: #fff; text-decoration: none; font-weight: 700; font-size: 13.5px;
+      display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+      padding: 6px 12px; border: 1px solid rgba(255,255,255,0.22); border-radius: 4px;
+      transition: background 0.15s, border-color 0.15s;
     }
-    .back-link:hover { border-color: var(--cyan); color: var(--cyan); }
+    .back-link:hover { background: rgba(255,255,255,0.12); border-color: #fff; }
+    .nav-course {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.8px; color: #cbd5e1;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .nav-right { display: flex; align-items: center; gap: 18px; }
+    .nav-jump { color: #e2e8f0; text-decoration: none; font-size: 13.5px; font-weight: 600; }
+    .nav-jump:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
     .nav-wa {
-      background: linear-gradient(135deg, #10b981, #059669); color: #fff; text-decoration: none;
-      font-weight: 700; font-size: 13px; padding: 8px 15px; border-radius: 999px;
+      background: var(--emerald); color: #fff; text-decoration: none;
+      font-weight: 700; font-size: 13px; padding: 7px 14px; border-radius: 4px; white-space: nowrap;
+    }
+    .nav-wa:hover { background: #047857; }
+    @media (max-width: 820px) { .nav-jump, .nav-course { display: none; } }
+
+    /* HERO EDITORIAL DARK FULL-BLEED (INSPIRADO EN NASA.GOV) */
+    .nasa-hero {
+      position: relative; background: #000; color: #fff; overflow: hidden;
+      padding: 58px 3vw 0;
+    }
+    .nasa-hero-bg {
+      position: absolute; inset: 0;
+      background: url('geomatica_assets/dron/foto_dron_1.jpg') center/cover no-repeat;
+      opacity: 0.42;
+    }
+    .nasa-hero-grad {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.72) 52%, rgba(0,0,0,0.38) 100%),
+                  linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.92) 100%);
+    }
+    .nasa-hero-in { position: relative; z-index: 2; max-width: 1600px; margin: 0 auto; }
+    .hero-kicker {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+      color: #93c5fd; margin-bottom: 12px;
+    }
+    .nasa-hero h1 {
+      margin: 0 0 14px; font-size: clamp(36px, 5vw, 60px); font-weight: 900;
+      letter-spacing: -1.5px; line-height: 1.05; color: #fff;
+    }
+    .nasa-hero-lead {
+      margin: 0 0 34px; max-width: 720px; font-size: 16.5px; color: #e2e8f0; line-height: 1.55;
     }
 
-    .course-hero {
-      padding: 36px 3vw 26px;
-      background: radial-gradient(ellipse 65% 60% at 85% 0%, rgba(14,165,233,0.12), transparent 65%), #05070d;
-      border-bottom: 1px solid var(--border);
+    /* FRANJA INFERIOR DE 3 ACCESOS RÁPIDOS (ESTILO PORTADA NASA) */
+    .hero-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+      border-top: 1px solid rgba(255,255,255,0.22);
+      padding: 20px 0 26px;
     }
-    .eyebrow { font-size: 11.5px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: var(--cyan); margin-bottom: 6px; }
-    .course-hero h1 { margin: 0 0 8px; font-size: clamp(26px, 3.6vw, 42px); font-weight: 900; letter-spacing: -1px; }
-    .course-hero p { margin: 0; color: var(--muted); max-width: 900px; font-size: 14.5px; }
+    @media (max-width: 820px) { .hero-strip { grid-template-columns: 1fr; gap: 14px; } }
+    .hs-item {
+      text-decoration: none; color: #fff; display: block;
+      transition: transform 0.15s;
+    }
+    .hs-item:hover { transform: translateY(-2px); }
+    .hs-kicker {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase;
+      color: #94a3b8; margin-bottom: 5px;
+    }
+    .hs-title {
+      font-size: 17px; font-weight: 800; color: #fff;
+      display: flex; align-items: center; gap: 9px;
+    }
+    .arrow-dot {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 50%; background: var(--signal);
+      color: #fff; font-size: 12px; font-weight: 900; flex-shrink: 0;
+    }
+    .hs-sub { font-size: 13px; color: #cbd5e1; margin-top: 3px; }
 
-    /* LAYOUT FULL-WIDTH LIMPIO (SIN CAJAS EMBEBIDAS FEAS) */
+    /* BARRA DE BÚSQUEDA Y FILTRO RÁPIDO (EN FONDO CLARO PARA ENCONTRAR TODO EN 1 SEGUNDO) */
+    .finder-bar {
+      background: var(--gray-bg); border-bottom: 1px solid var(--gray-line);
+      padding: 16px 3vw;
+    }
+    .finder-in {
+      max-width: 1600px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .finder-search {
+      flex: 1; min-width: 260px; max-width: 480px;
+      padding: 10px 14px; font-size: 14.5px; font-family: var(--sans);
+      background: #fff; color: var(--ink); border: 1.5px solid #cbd5e1; border-radius: 6px;
+      outline: none;
+    }
+    .finder-search:focus { border-color: var(--accent-bright); box-shadow: 0 0 0 3px rgba(26,102,255,0.12); }
+    .finder-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fpill {
+      background: #fff; border: 1px solid #cbd5e1; color: var(--ink-2);
+      padding: 8px 14px; border-radius: 4px; font-size: 13px; font-weight: 700; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .fpill:hover { border-color: var(--ink); color: var(--ink); }
+    .fpill.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+    /* LAYOUT PRINCIPAL CLARO (BLANCO PURO + SIDEBAR GRIS SUAVE) */
+    .main-wrap { max-width: 1600px; margin: 0 auto; padding: 36px 3vw 80px; }
     .layout {
-      width: 100%; padding: 28px 3vw 90px;
-      display: grid; grid-template-columns: 1fr; gap: 36px; align-items: start;
+      display: grid; grid-template-columns: 1fr; gap: 44px; align-items: start;
     }
     @media (min-width: 1080px) {
-      .layout { grid-template-columns: 340px 1fr; }
+      .layout { grid-template-columns: 330px 1fr; }
     }
 
-    /* COLUMNA IZQUIERDA: SÍLABO NATIVO DARK (SIN IFRAME) */
+    /* COLUMNA IZQUIERDA: SÍLABO EDITORIAL CLARO */
     .silabo-aside {
-      padding-right: 0;
+      background: var(--gray-bg); border: 1px solid var(--gray-line); border-radius: 6px;
+      padding: 22px 22px 24px;
     }
     @media (min-width: 1080px) {
-      .silabo-aside {
-        position: sticky; top: 76px;
-        border-right: 1px solid var(--border);
-        padding-right: 28px;
-      }
+      .silabo-aside { position: sticky; top: 78px; }
     }
-    .silabo-title {
-      font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px;
-      color: var(--cyan); margin: 0 0 12px; display: flex; align-items: center; justify-content: space-between;
+    .s-kicker {
+      font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 1.2px;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
     }
-    .silabo-meta {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px;
-      padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-      font-size: 12.5px; margin-bottom: 16px;
+    .s-h2 { margin: 0 0 14px; font-size: 20px; font-weight: 900; color: var(--ink); letter-spacing: -0.4px; }
+    .s-meta {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px;
+      padding: 12px 0; border-top: 1px solid var(--gray-line); border-bottom: 1px solid var(--gray-line);
+      margin-bottom: 14px;
     }
-    .silabo-meta span { color: var(--muted); display: block; font-size: 11px; }
-    .silabo-meta strong { color: #f8fafc; font-weight: 700; }
-    .silabo-eval {
-      font-size: 12px; color: #cbd5e1; margin-bottom: 18px;
-      padding: 10px 12px; border-left: 3px solid var(--cyan); background: rgba(56,189,248,0.06);
+    .s-meta span { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-transform: uppercase; }
+    .s-meta strong { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+    .s-eval {
+      font-size: 12.5px; color: var(--ink-2); background: #fff;
+      border-left: 3px solid var(--accent); padding: 10px 12px; margin-bottom: 16px;
     }
-    .silabo-units { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-direction: column; gap: 11px; }
-    .silabo-units li { padding-bottom: 10px; border-bottom: 1px solid rgba(148,163,184,0.08); }
-    .silabo-units li:last-child { border-bottom: none; padding-bottom: 0; }
-    .u-tag { font-size: 11px; font-weight: 800; color: var(--cyan); letter-spacing: 0.5px; }
-    .u-name { font-size: 13.5px; font-weight: 700; color: #f1f5f9; margin: 2px 0; }
-    .u-desc { font-size: 12px; color: var(--muted); }
-    .silabo-actions { display: flex; gap: 8px; }
+    .s-units { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-direction: column; gap: 12px; }
+    .s-units li { padding-bottom: 11px; border-bottom: 1px solid var(--gray-line); }
+    .s-units li:last-child { border-bottom: none; padding-bottom: 0; }
+    .u-tag { font-family: var(--mono); font-size: 10.5px; font-weight: 500; color: var(--accent); }
+    .u-name { font-size: 14px; font-weight: 800; color: var(--ink); margin: 2px 0; line-height: 1.3; }
+    .u-desc { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    .s-btns { display: flex; gap: 8px; }
 
-    /* COLUMNA DERECHA: SECCIONES Y DESPLEGABLES LIMPIOS */
-    .block-title {
-      font-size: 19px; font-weight: 900; letter-spacing: -0.3px; color: #fff;
-      margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(56, 189, 248, 0.35);
-      display: flex; align-items: center; gap: 10px;
+    /* COLUMNA DERECHA: JERARQUÍA EDITORIAL TIPO NASA */
+    .sec-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px;
+      border-bottom: 2px solid var(--ink); padding-bottom: 12px; margin-bottom: 8px;
     }
-    .block-spacer { margin-top: 42px; }
+    .sec-kicker {
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: 1.2px; text-transform: uppercase;
+      color: var(--accent); display: block; margin-bottom: 4px;
+    }
+    .sec-h2 {
+      margin: 0; font-size: clamp(26px, 3vw, 34px); font-weight: 900;
+      letter-spacing: -0.8px; color: var(--ink); line-height: 1.1;
+    }
+    .sec-count { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .sec-spacer { margin-top: 52px; }
 
+    /* DESPLEGABLES ULTRA CLAROS CON NUMERACIÓN MONOSPACE */
     details.acc {
-      border-bottom: 1px solid var(--border);
-      background: transparent;
+      border-bottom: 1px solid var(--gray-line);
+      background: #fff;
     }
+    details.acc.hidden-by-filter { display: none; }
     details.acc summary {
-      list-style: none; cursor: pointer; padding: 15px 6px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      font-weight: 800; font-size: 15.5px; color: #f8fafc;
-      user-select: none; transition: color 0.15s;
+      list-style: none; cursor: pointer; padding: 18px 4px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      user-select: none;
     }
-    details.acc summary:hover { color: var(--cyan); }
     details.acc summary::-webkit-details-marker { display: none; }
-    details.acc summary::after {
-      content: '▾'; font-size: 16px; color: var(--cyan); transition: transform 0.2s; flex-shrink: 0;
+    .sum-left { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+    .sum-num {
+      font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--accent);
+      background: #eef4ff; padding: 3px 8px; border-radius: 3px; white-space: nowrap;
     }
-    details.acc[open] summary::after { transform: rotate(180deg); }
-    .acc-tag {
-      font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.25);
-      margin-left: 8px; white-space: nowrap;
+    .sum-title { font-size: 17.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.2px; }
+    details.acc summary:hover .sum-title { color: var(--accent-bright); }
+    .sum-meta {
+      font-size: 12.5px; font-weight: 600; color: var(--muted);
+      display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
     }
-    .acc-body { padding: 4px 6px 24px; }
+    .sum-chev {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 50%; background: var(--gray-bg);
+      color: var(--ink); font-size: 13px; transition: transform 0.2s, background 0.15s;
+    }
+    details.acc[open] .sum-chev { transform: rotate(180deg); background: var(--ink); color: #fff; }
+    .acc-body { padding: 4px 4px 28px 4px; }
+
+    .sub-label {
+      font-family: var(--mono); font-size: 11.5px; font-weight: 500; text-transform: uppercase;
+      letter-spacing: 1px; color: var(--muted); margin: 20px 0 10px;
+    }
+    .sub-label:first-child { margin-top: 2px; }
 
     .note-box {
-      border-left: 3px solid var(--cyan); background: rgba(56, 189, 248, 0.05);
-      padding: 13px 16px; color: #cbd5e1; font-size: 14px;
+      background: var(--gray-bg); border-left: 4px solid var(--accent);
+      padding: 15px 18px; color: var(--ink-2); font-size: 14.5px; line-height: 1.6;
     }
-    .sub-label {
-      font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
-      color: var(--cyan); margin: 18px 0 10px;
-    }
-    .sub-label:first-child { margin-top: 4px; }
 
-    /* CHIPS DE DATA CON VISOR EXCEL / BLOC DE NOTAS */
-    .data-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    /* CHIPS DE DATA (EXCEL / BLOC DE NOTAS / PDF) EN ALTO CONTRASTE */
+    .data-list { display: flex; flex-wrap: wrap; gap: 9px; }
     .data-pill {
       display: inline-flex; align-items: stretch;
-      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
-      border-radius: 9px; overflow: hidden; transition: border-color 0.15s;
+      background: #fff; border: 1.5px solid #cbd5e1; border-radius: 5px;
+      overflow: hidden; transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .data-pill:hover { border-color: var(--cyan); }
+    .data-pill:hover { border-color: var(--accent-bright); box-shadow: 0 2px 8px rgba(11,61,145,0.08); }
     .dp-view {
-      background: transparent; border: none; color: #e2e8f0; text-decoration: none;
-      font-family: inherit; font-size: 12.5px; font-weight: 600;
-      padding: 8px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      background: transparent; border: none; color: var(--ink); text-decoration: none;
+      font-family: var(--sans); font-size: 13px; font-weight: 700;
+      padding: 9px 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
     }
-    .dp-view:hover { background: rgba(56,189,248,0.12); color: #fff; }
+    .dp-view:hover { background: #f0f6ff; color: var(--accent); }
     .dp-dl {
       display: inline-flex; align-items: center; justify-content: center;
-      padding: 0 11px; color: #94a3b8; text-decoration: none; font-size: 12.5px; font-weight: 700;
-      border-left: 1px solid var(--border);
+      padding: 0 12px; color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 800;
+      border-left: 1px solid #cbd5e1; background: var(--gray-bg);
     }
-    .dp-dl:hover { background: var(--blue); color: #fff; }
+    .dp-dl:hover { background: var(--accent); color: #fff; }
 
+    /* TARJETAS DE PLANOS Y PDFS (ESTILO EDITORIAL NASA: LIMPIAS, NÍTIDAS, SIN RUIDO) */
     .cards-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 18px;
     }
     .doc-card {
-      background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border); border-radius: 12px;
+      background: #fff; border: 1px solid var(--gray-line); border-radius: 6px;
       overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
-      transition: transform 0.18s, border-color 0.18s;
+      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
     }
-    .doc-card:hover { transform: translateY(-3px); border-color: var(--cyan); }
-    .doc-card.highlight-flash { box-shadow: 0 0 0 2px #38bdf8, 0 0 30px rgba(56,189,248,0.45); }
-    .doc-thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #fff; cursor: zoom-in; display: block; }
-    .doc-card-b { padding: 14px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 12px; }
-    .doc-card-b h4 { margin: 0 0 4px; font-size: 14px; font-weight: 700; color: #fff; line-height: 1.3; }
-    .doc-card-b span { font-size: 12px; color: var(--muted); }
+    .doc-card:hover { transform: translateY(-3px); border-color: var(--ink); box-shadow: 0 10px 26px rgba(11,14,20,0.08); }
+    .doc-card.highlight-flash { box-shadow: 0 0 0 3px var(--signal), 0 12px 30px rgba(224,60,49,0.22); }
+    .doc-thumb {
+      width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #f8fafc;
+      border-bottom: 1px solid var(--gray-line); cursor: zoom-in; display: block;
+    }
+    .doc-card-b { padding: 16px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 14px; }
+    .doc-card-b h4 { margin: 0 0 5px; font-size: 15.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+    .doc-card-b span { font-size: 12.5px; color: var(--muted); font-weight: 500; }
     .btns { display: flex; gap: 8px; }
     .btn {
-      flex: 1; text-align: center; text-decoration: none; padding: 8px 12px; border-radius: 8px;
-      font-size: 12.5px; font-weight: 700; cursor: pointer; border: none; transition: background 0.15s;
+      flex: 1; text-align: center; text-decoration: none; padding: 9px 12px; border-radius: 4px;
+      font-size: 13px; font-weight: 700; cursor: pointer; border: 1.5px solid transparent; transition: all 0.15s;
     }
-    .btn-v { background: rgba(255,255,255,0.08); color: #e2e8f0; }
-    .btn-v:hover { background: rgba(255,255,255,0.16); }
-    .btn-d { background: var(--blue); color: #fff; }
-    .btn-d:hover { background: #1d4ed8; }
+    .btn-v { background: var(--gray-bg); color: var(--ink); border-color: #cbd5e1; }
+    .btn-v:hover { background: #e2e8f0; border-color: var(--ink); }
+    .btn-d { background: var(--accent); color: #fff; }
+    .btn-d:hover { background: #082d6e; }
     .btn-jump {
-      display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
-      background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff;
-      border: none; padding: 9px 16px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
+      background: var(--ink); color: #fff; border: none;
+      padding: 10px 16px; border-radius: 4px; font-size: 13.5px; font-weight: 700; cursor: pointer;
     }
+    .btn-jump:hover { background: var(--accent); }
 
-    /* Drone photo gallery */
+    /* BANDA OSCURA PARA FOTOS AÉREAS DEL DRON (CONTRASTE TIPO GALERÍA NASA) */
+    .drone-band {
+      background: var(--dark); color: #fff; padding: 56px 3vw 68px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .drone-band-in { max-width: 1600px; margin: 0 auto; }
+    .drone-band .sec-kicker { color: #93c5fd; }
+    .drone-band h2 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 34px); font-weight: 900; letter-spacing: -0.6px; }
+    .drone-band p { margin: 0 0 24px; color: #94a3b8; font-size: 15px; max-width: 680px; }
     .drone-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 12px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px;
     }
-    .drone-img {
-      width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px;
-      border: 1px solid var(--border); cursor: zoom-in; transition: transform 0.2s, border-color 0.2s; display: block;
+    .drone-card {
+      background: var(--dark-soft); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px;
+      overflow: hidden; cursor: zoom-in; transition: transform 0.2s, border-color 0.2s;
     }
-    .drone-img:hover { transform: scale(1.02); border-color: var(--cyan); }
+    .drone-card:hover { transform: translateY(-3px); border-color: #60a5fa; }
+    .drone-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+    .drone-cap { padding: 10px 13px; font-size: 12.5px; font-weight: 600; color: #e2e8f0; }
 
-    /* MODAL COMPARTIDO (IMAGENES + VISOR EXCEL + VISOR BLOC DE NOTAS) */
+    /* MODAL UNIVERSAL (PLANOS / FOTOS / EXCEL CLARO / BLOC DE NOTAS) */
     .lb {
-      position: fixed; inset: 0; z-index: 3000; background: rgba(2,5,12,0.92);
-      display: none; align-items: center; justify-content: center; padding: 18px; backdrop-filter: blur(8px);
+      position: fixed; inset: 0; z-index: 3000; background: rgba(11,14,20,0.82);
+      display: none; align-items: center; justify-content: center; padding: 18px; backdrop-filter: blur(6px);
     }
     .lb.open { display: flex; }
     .lb-in {
-      background: #090e18; border: 1px solid rgba(56,189,248,0.35); border-radius: 14px;
+      background: #fff; color: var(--ink); border-radius: 8px;
       max-width: 1320px; width: 100%; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.45);
     }
-    .lb-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 18px; border-bottom: 1px solid var(--border); }
-    .lb-h h3 { margin: 0; font-size: 15px; color: #fff; }
-    .lb-x { background: rgba(255,255,255,0.1); color: #fff; border: none; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 16px; flex-shrink: 0; }
-    .lb-x:hover { background: #ef4444; }
-    .lb-m { flex: 1; overflow: auto; background: #050810; padding: 16px; }
-    .lb-m.img-mode { display: flex; align-items: center; justify-content: center; }
-    .lb-m img { max-width: 100%; max-height: 75vh; border-radius: 8px; }
-    .lb-f { padding: 12px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid var(--border); }
-    .lb-meta { font-size: 12.5px; color: var(--muted); }
+    .lb-h {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 20px; background: var(--dark); color: #fff;
+    }
+    .lb-h h3 { margin: 0; font-size: 15.5px; font-weight: 800; }
+    .lb-x { background: rgba(255,255,255,0.14); color: #fff; border: none; width: 32px; height: 32px; border-radius: 4px; cursor: pointer; font-size: 16px; }
+    .lb-x:hover { background: var(--signal); }
+    .lb-m { flex: 1; overflow: auto; background: #fff; padding: 18px; }
+    .lb-m.img-mode { background: #0b0e14; display: flex; align-items: center; justify-content: center; }
+    .lb-m img { max-width: 100%; max-height: 75vh; border-radius: 4px; }
+    .lb-f {
+      padding: 12px 20px; background: var(--gray-bg); border-top: 1px solid var(--gray-line);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .lb-meta { font-family: var(--mono); font-size: 12px; color: var(--muted); }
     .lb-f-btns { display: flex; gap: 8px; }
 
-    /* ESTILOS VISOR BLOC DE NOTAS (.TXT) */
+    /* VISOR BLOC DE NOTAS (.TXT) CLARO Y NÍTIDO */
     .txt-pre {
-      margin: 0; font-family: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
-      font-size: 13px; line-height: 1.55; color: #e2e8f0; white-space: pre;
-      counter-reset: line;
+      margin: 0; font-family: var(--mono); font-size: 13px; line-height: 1.6;
+      color: #0f172a; white-space: pre;
     }
-    .txt-line { display: block; padding: 0 8px; border-radius: 4px; }
-    .txt-line:hover { background: rgba(56,189,248,0.08); }
+    .txt-line { display: block; padding: 0 8px; }
+    .txt-line:hover { background: #eef4ff; }
     .txt-ln {
-      display: inline-block; width: 46px; color: #475569; user-select: none;
-      text-align: right; padding-right: 14px; border-right: 1px solid rgba(148,163,184,0.12); margin-right: 14px;
+      display: inline-block; width: 46px; color: #94a3b8; user-select: none;
+      text-align: right; padding-right: 12px; border-right: 1px solid var(--gray-line); margin-right: 14px;
     }
 
-    /* ESTILOS VISOR EXCEL (.XLSX) */
+    /* VISOR EXCEL (.XLSX) ESTILO HOJA DE CÁLCULO REAL */
     .xl-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
     .xl-tab {
-      background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: #cbd5e1;
-      padding: 6px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      background: var(--gray-bg); border: 1px solid #cbd5e1; color: var(--ink-2);
+      padding: 6px 14px; border-radius: 4px; font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
-    .xl-tab.active { background: var(--blue); border-color: var(--cyan); color: #fff; }
-    .xl-wrap { overflow: auto; border: 1px solid var(--border); border-radius: 8px; max-height: 64vh; }
-    .xl-table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+    .xl-tab.active { background: #107c41; border-color: #107c41; color: #fff; }
+    .xl-wrap { overflow: auto; border: 1px solid #cbd5e1; border-radius: 4px; max-height: 64vh; }
+    .xl-table { border-collapse: collapse; width: 100%; font-size: 13px; }
     .xl-table th, .xl-table td {
-      border: 1px solid rgba(148,163,184,0.14); padding: 7px 11px; text-align: left; white-space: nowrap;
+      border: 1px solid #e2e8f0; padding: 7px 11px; text-align: left; white-space: nowrap; color: var(--ink);
     }
     .xl-table tr:first-child td, .xl-table th {
-      background: #0f172a; color: #7dd3fc; font-weight: 700; position: sticky; top: 0; z-index: 2;
+      background: #f1f5f9; color: var(--ink); font-weight: 800; position: sticky; top: 0; z-index: 2;
+      border-bottom: 2px solid #94a3b8;
     }
-    .xl-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
-    .xl-table tr:hover td { background: rgba(56,189,248,0.09); }
+    .xl-table tr:nth-child(even) td { background: #fafbfc; }
+    .xl-table tr:hover td { background: #eef4ff; }
+
+    footer {
+      background: #000; color: #94a3b8; padding: 28px 3vw; font-size: 13px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    footer strong { color: #fff; }
   </style>
 </head>
 <body>
   <nav>
-    <a class="back-link" href="index.html#malla">← Volver a la Malla Curricular</a>
-    <a class="nav-wa" href="https://wa.me/Huarang_Acad?text=Hola%20Alejandro%2C%20vi%20tu%20curso%20de%20Geom%C3%A1tica%20y%20planos%20y%20quisiera%20consultar%20por%20una%20asesor%C3%ADa." target="_blank" rel="noopener">💬 Asesorías · @Huarang_Acad</a>
+    <div class="nav-left">
+      <a class="back-link" href="index.html#malla">← Malla Curricular</a>
+      <span class="nav-course">GEOMÁTICA · 100000CI05 · 5TO CICLO UTP</span>
+    </div>
+    <div class="nav-right">
+      <a class="nav-jump" href="#sec-labs">Laboratorios</a>
+      <a class="nav-jump" href="#sec-proy">Proyecto Final</a>
+      <a class="nav-jump" href="#sec-dron">Fotos Dron</a>
+      <a class="nav-wa" href="https://wa.me/Huarang_Acad?text=Hola%20Alejandro%2C%20vi%20tu%20curso%20de%20Geom%C3%A1tica%20y%20planos%20y%20quisiera%20consultar%20por%20una%20asesor%C3%ADa." target="_blank" rel="noopener">💬 Asesorías · @Huarang_Acad</a>
+    </div>
   </nav>
 
-  <header class="course-hero">
-    <div class="eyebrow">5to Ciclo · UTP Ingeniería Civil · Código 100000CI05</div>
-    <h1>Geomática — Curso Completo</h1>
-    <p>Sílabo oficial, Laboratorios 01 al 05 (con visor integrado de Excel y Bloc de Notas para la data topográfica) y Proyecto Final integral de levantamiento geodésico, topográfico y fotogramétrico en la Bocatoma Monsefú–Reque.</p>
+  <!-- HERO EDITORIAL OSCURO CON ACCESOS RÁPIDOS TIPO NASA.GOV -->
+  <header class="nasa-hero">
+    <div class="nasa-hero-bg"></div>
+    <div class="nasa-hero-grad"></div>
+    <div class="nasa-hero-in">
+      <div class="hero-kicker">INGENIERÍA CIVIL · UTP · CURSO COMPLETO GRATUITO</div>
+      <h1>Geomática</h1>
+      <p class="nasa-hero-lead">Sílabo oficial, Laboratorios 01 al 05 (con visor integrado de Excel y Bloc de Notas para la data topográfica) y Proyecto Final de levantamiento geodésico y fotogramétrico en la Bocatoma Monsefú–Reque.</p>
+
+      <div class="hero-strip">
+        <a class="hs-item" href="#sec-labs">
+          <div class="hs-kicker">01 · PRÁCTICAS DE CAMPO</div>
+          <div class="hs-title">Laboratorios 01 al 05 <span class="arrow-dot">→</span></div>
+          <div class="hs-sub">Data PENZD, Libreta Excel, KMZ y Planos A1/A2</div>
+        </a>
+        <a class="hs-item" href="#sec-proy">
+          <div class="hs-kicker">02 · ENTREGA INTEGRAL</div>
+          <div class="hs-title">Proyecto Final Bocatoma <span class="arrow-dot">→</span></div>
+          <div class="hs-sub">Portada, Memorias, 6 Planos A1/A2 y Data IGN</div>
+        </a>
+        <a class="hs-item" href="#sec-dron">
+          <div class="hs-kicker">03 · FOTOGRAMETRÍA RPAS</div>
+          <div class="hs-title">Capturas Aéreas con Dron <span class="arrow-dot">→</span></div>
+          <div class="hs-sub">4 fotografías aéreas DJI del área de estudio</div>
+        </a>
+      </div>
+    </div>
   </header>
 
-  <main class="layout">
-    <!-- IZQUIERDA: SÍLABO OFICIAL EN DARK MODE LIMPIO (SIN IFRAME) -->
-    <aside class="silabo-aside">
-      <div class="silabo-title">
-        <span>📄 Sílabo Oficial UTP</span>
-        <span style="font-size:11px;color:#94a3b8;">2026 - Ciclo 2</span>
+  <!-- BUSCADOR Y FILTROS INSTANTÁNEOS -->
+  <div class="finder-bar">
+    <div class="finder-in">
+      <input id="geoSearch" class="finder-search" type="search" placeholder="🔍 Buscar en Geomática (ej. BMs, Excel, DEM, QGIS, Ortofoto, IGN)..." />
+      <div class="finder-pills">
+        <button class="fpill active" data-filter="all">Todo</button>
+        <button class="fpill" data-filter="labs">Laboratorios</button>
+        <button class="fpill" data-filter="proy">Proyecto Final</button>
+        <button class="fpill" data-filter="planos">Solo Planos</button>
+        <button class="fpill" data-filter="data">Excel y Data</button>
       </div>
-      <div class="silabo-meta">
-        <div><span>Código</span><strong>100000CI05</strong></div>
-        <div><span>Créditos</span><strong>3 créditos (4 h/sem)</strong></div>
-        <div><span>Carrera</span><strong>Ingeniería Civil</strong></div>
-        <div><span>Modalidad</span><strong>Presencial</strong></div>
-      </div>
-      <div class="silabo-eval">
-        <strong>Fórmula de evaluación:</strong><br />
-        15% APF1 + 15% APF2 + 15% APF3 + 30% LC + 25% PROY
-      </div>
-      <ul class="silabo-units">
-        <li>
-          <div class="u-tag">UNIDAD 1 · SEM 1–5</div>
-          <div class="u-name">Principios básicos de geodesia satelital</div>
-          <div class="u-desc">Coordenadas UTM, PSAD56 / WGS84, señales GPS, estación total y levantamiento desde BM.</div>
-        </li>
-        <li>
-          <div class="u-tag">UNIDAD 2 · SEM 6–9</div>
-          <div class="u-name">Sistemas de Información Geográfica (SIG)</div>
-          <div class="u-desc">GNSS estático/RTK, Red Permanente IGN, modelos vectorial/ráster y mapas en QGIS.</div>
-        </li>
-        <li>
-          <div class="u-tag">UNIDAD 3 · SEM 10–13</div>
-          <div class="u-name">Teledetección y levantamiento con RPAS</div>
-          <div class="u-desc">Salida de campo con dron, espectro electromagnético e imágenes satelitales para obras civiles.</div>
-        </li>
-        <li>
-          <div class="u-tag">UNIDAD 4 · SEM 14–18</div>
-          <div class="u-name">Fotogrametría, DEM y Proyecto Final</div>
-          <div class="u-desc">Procesamiento en Agisoft Metashape, ortomosaicos, modelos digitales de elevación y entrega final.</div>
-        </li>
-      </ul>
-      <div class="silabo-actions">
-        <a class="btn btn-v" href="geomatica_assets/Silabo_Geomatica_UTP.pdf" target="_blank" rel="noopener">Abrir Sílabo PDF</a>
-        <a class="btn btn-d" href="geomatica_assets/Silabo_Geomatica_UTP.pdf" download>Descargar PDF</a>
-      </div>
-    </aside>
+    </div>
+  </div>
 
-    <!-- DERECHA: DESPLEGABLES DE LABORATORIOS Y PROYECTO FINAL -->
-    <section>
-      <h2 class="block-title">🧪 LABORATORIOS (Lab 01 → Lab 05)</h2>
-
-      <!-- LAB 01 -->
-      <details class="acc" open id="acc-lab1">
-        <summary>
-          <span>Laboratorio 01 — Red de BMs Geodésicos y Plano de Ubicación (Monterrico) <span class="acc-tag">Excel + TXT + 2 Planos</span></span>
-        </summary>
-        <div class="acc-body">
-          <div class="sub-label">1. Data Topográfica, Libreta Excel (.xlsx) y Google Earth (.kmz)</div>
-          <div class="data-list">
-            <span class="data-pill"><button type="button" class="dp-view" onclick="openTxtViewer('geomatica_assets/data/Lab01_Data_Topografica_Monterrico.txt', 'Lab01_Data_Topografica_Monterrico.txt')">📝 Ver Bloc de Notas · Lab01_Data_Topografica_Monterrico.txt</button><a class="dp-dl" href="geomatica_assets/data/Lab01_Data_Topografica_Monterrico.txt" download title="Descargar (1 KB)">⬇</a></span>
-            <span class="data-pill"><button type="button" class="dp-view" onclick="openExcelViewer('geomatica_assets/data/Lab01_Libreta_Topografica_Monterrico.xlsx', 'Lab01_Libreta_Topografica_Monterrico.xlsx')">📊 Ver Excel · Lab01_Libreta_Topografica_Monterrico.xlsx</button><a class="dp-dl" href="geomatica_assets/data/Lab01_Libreta_Topografica_Monterrico.xlsx" download title="Descargar (10 KB)">⬇</a></span>
-            <span class="data-pill"><button type="button" class="dp-view" onclick="openTxtViewer('geomatica_assets/data/Lab01_Puntos_BMs.txt', 'Lab01_Puntos_BMs.txt')">📝 Ver Bloc de Notas · Lab01_Puntos_BMs.txt</button><a class="dp-dl" href="geomatica_assets/data/Lab01_Puntos_BMs.txt" download title="Descargar (1 KB)">⬇</a></span>
-            <span class="data-pill"><a class="dp-view" href="geomatica_assets/data/Lab01_Ubicacion_Monterrico.kmz" download>🌍 Lab01_Ubicacion_Monterrico.kmz (9 KB)</a></span>
-          </div>
-
-          <div class="sub-label">2. Planos en PDF (A1 / A2)</div>
-          <div class="cards-grid">
-            <article class="doc-card">
-              <img class="doc-thumb" src="previews/GEOMATICA_-_Plano_A1_BMs_Monterrico_1-500_-_Alejandro_Huaranga.jpg" alt="Plano BMs Monterrico" onclick="openLb('Lab 01 — Plano A1 de BMs Geodésicos', this.src, 'pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_BMs_Monterrico_1-500_-_Alejandro_Huaranga.pdf')" />
-              <div class="doc-card-b">
-                <div><h4>1. Plano A1 de BMs Geodésicos — Monterrico (Esc. 1:500)</h4><span>PDF · Formato A1 · Red de control</span></div>
-                <div class="btns">
-                  <a class="btn btn-v" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_BMs_Monterrico_1-500_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
-                  <a class="btn btn-d" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_BMs_Monterrico_1-500_-_Alejandro_Huaranga.pdf" download>Descargar</a>
-                </div>
-              </div>
-            </article>
-            <article class="doc-card">
-              <img class="doc-thumb" src="previews/GEOMATICA_-_Plano_A2_Ubicacion_Monterrico_1-500_-_Alejandro_Huaranga.jpg" alt="Plano Ubicación Monterrico" onclick="openLb('Lab 01 — Plano A2 de Ubicación', this.src, 'pdfs/GEOMATICA/GEOMATICA_-_Plano_A2_Ubicacion_Monterrico_1-500_-_Alejandro_Huaranga.pdf')" />
-              <div class="doc-card-b">
-                <div><h4>2. Plano A2 de Ubicación y Localización — Monterrico</h4><span>PDF · Formato A2 · Esc. 1:500</span></div>
-                <div class="btns">
-                  <a class="btn btn-v" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A2_Ubicacion_Monterrico_1-500_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
-                  <a class="btn btn-d" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A2_Ubicacion_Monterrico_1-500_-_Alejandro_Huaranga.pdf" download>Descargar</a>
-                </div>
-              </div>
-            </article>
-          </div>
+  <!-- CONTENIDO EDITORIAL CLARO (ULTRA LEGIBLE) -->
+  <main class="main-wrap">
+    <div class="layout">
+      <!-- IZQUIERDA: SÍLABO OFICIAL DE REFERENCIA -->
+      <aside class="silabo-aside">
+        <div class="s-kicker">REFERENCIA OFICIAL UTP · 2026</div>
+        <h2 class="s-h2">Sílabo de Geomática</h2>
+        <div class="s-meta">
+          <div><span>Código</span><strong>100000CI05</strong></div>
+          <div><span>Créditos</span><strong>3 (4 h/sem)</strong></div>
+          <div><span>Ciclo</span><strong>5to Ciclo</strong></div>
+          <div><span>Modalidad</span><strong>Presencial</strong></div>
         </div>
-      </details>
-
-      <!-- LAB 02 -->
-      <details class="acc" id="acc-lab2">
-        <summary>
-          <span>Laboratorio 02 — Levantamiento Topográfico y Curvas de Nivel (Monterrico) <span class="acc-tag">Data TXT + Plano A1</span></span>
-        </summary>
-        <div class="acc-body">
-          <div class="sub-label">1. Data Topográfica (.txt) y Google Earth (.kmz)</div>
-          <div class="data-list">
-            <span class="data-pill"><button type="button" class="dp-view" onclick="openTxtViewer('geomatica_assets/data/Lab02_Data_Topografica_Monterrico.txt', 'Lab02_Data_Topografica_Monterrico.txt')">📝 Ver Bloc de Notas · Lab02_Data_Topografica_Monterrico.txt</button><a class="dp-dl" href="geomatica_assets/data/Lab02_Data_Topografica_Monterrico.txt" download title="Descargar (1 KB)">⬇</a></span>
-            <span class="data-pill"><button type="button" class="dp-view" onclick="openTxtViewer('geomatica_assets/data/Lab02_Puntos_BMs.txt', 'Lab02_Puntos_BMs.txt')">📝 Ver Bloc de Notas · Lab02_Puntos_BMs.txt</button><a class="dp-dl" href="geomatica_assets/data/Lab02_Puntos_BMs.txt" download title="Descargar (1 KB)">⬇</a></span>
-            <span class="data-pill"><a class="dp-view" href="geomatica_assets/data/Lab02_Monterrico_GoogleEarth.kmz" download>🌍 Lab02_Monterrico_GoogleEarth.kmz (91 KB)</a></span>
-          </div>
-
-          <div class="sub-label">2. Plano Topográfico Final en PDF</div>
-          <div class="cards-grid">
-            <article class="doc-card">
-              <img class="doc-thumb" src="previews/GEOMATICA_-_Plano_Topografico_Monterrico_Final_-_Alejandro_Huaranga.jpg" alt="Plano Topográfico Monterrico" onclick="openLb('Lab 02 — Plano Topográfico Monterrico Final', this.src, 'pdfs/GEOMATICA/GEOMATICA_-_Plano_Topografico_Monterrico_Final_-_Alejandro_Huaranga.pdf')" />
-              <div class="doc-card-b">
-                <div><h4>Plano Topográfico Final — Sector Monterrico (A1)</h4><span>PDF · Curvas de nivel, perfiles y poligonal</span></div>
-                <div class="btns">
-                  <a class="btn btn-v" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_Topografico_Monterrico_Final_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
-                  <a class="btn btn-d" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_Topografico_Monterrico_Final_-_Alejandro_Huaranga.pdf" download>Descargar</a>
-                </div>
-              </div>
-            </article>
-          </div>
+        <div class="s-eval">
+          <strong>Evaluación:</strong> 15% APF1 + 15% APF2 + 15% APF3 + 30% LC + 25% PROY
         </div>
-      </details>
-
-      <!-- LAB 03 -->
-      <details class="acc">
-        <summary>
-          <span>Laboratorio 03 — Plano de Ubicación y Localización en QGIS <span class="acc-tag">Integrado en Proyecto</span></span>
-        </summary>
-        <div class="acc-body">
-          <div class="note-box">
-            En el <strong>Laboratorio 03</strong> se elaboró el <strong>Plano de Localización y Ubicación del proyecto final utilizando QGIS</strong> (mapas departamental, provincial, distrital, accesibilidad y cuadro de coordenadas UTM). El plano terminado se encuentra integrado en la sección de Planos del Proyecto Final.
-            <br />
-            <button class="btn-jump" onclick="jumpToPlan('plan-41')">📍 Ir al Plano 4.1 Localización y Ubicación →</button>
-          </div>
+        <ul class="s-units">
+          <li>
+            <div class="u-tag">UNIDAD 1 · SEM 1–5</div>
+            <div class="u-name">Geodesia satelital y BMs</div>
+            <div class="u-desc">Coordenadas UTM, PSAD56/WGS84, estación total y levantamiento desde BM.</div>
+          </li>
+          <li>
+            <div class="u-tag">UNIDAD 2 · SEM 6–9</div>
+            <div class="u-name">Sistemas de Información Geográfica</div>
+            <div class="u-desc">GNSS estático/RTK, Red Permanente IGN, modelos vectorial/ráster y QGIS.</div>
+          </li>
+          <li>
+            <div class="u-tag">UNIDAD 3 · SEM 10–13</div>
+            <div class="u-name">Teledetección y vuelo RPAS</div>
+            <div class="u-desc">Salida de campo con dron e imágenes satelitales para obras civiles.</div>
+          </li>
+          <li>
+            <div class="u-tag">UNIDAD 4 · SEM 14–18</div>
+            <div class="u-name">Fotogrametría, DEM y Proyecto</div>
+            <div class="u-desc">Agisoft Metashape, ortomosaicos, modelos digitales de elevación y entrega final.</div>
+          </li>
+        </ul>
+        <div class="s-btns">
+          <a class="btn btn-v" href="geomatica_assets/Silabo_Geomatica_UTP.pdf" target="_blank" rel="noopener">Ver PDF</a>
+          <a class="btn btn-d" href="geomatica_assets/Silabo_Geomatica_UTP.pdf" download>Descargar Sílabo</a>
         </div>
-      </details>
+      </aside>
 
-      <!-- LAB 04 -->
-      <details class="acc">
-        <summary>
-          <span>Laboratorio 04 — Levantamiento Fotogramétrico con Dron y Agisoft Metashape <span class="acc-tag">Práctica de Campo</span></span>
-        </summary>
-        <div class="acc-body">
-          <div class="note-box">
-            En el <strong>Laboratorio 04</strong> se realizó la práctica de manejo de dron en campo y los fundamentos de planificación de vuelo y procesamiento fotogramétrico en <strong>Agisoft Metashape</strong> (al no contar con dron fotogramétrico propio en esa sesión, la data aérea final fue recolectada para el Proyecto Final).
+      <!-- DERECHA: LABORATORIOS + PROYECTO FINAL -->
+      <section>
+        <div id="sec-labs" class="sec-head" data-sec-head="labs">
+          <div>
+            <span class="sec-kicker">BLOQUE 01 · PRÁCTICAS CALIFICADAS</span>
+            <h2 class="sec-h2">Laboratorios</h2>
           </div>
+          <span class="sec-count">5 LABORATORIOS (LAB 01 → LAB 05)</span>
         </div>
-      </details>
 
-      <!-- LAB 05 -->
-      <details class="acc">
-        <summary>
-          <span>Laboratorio 05 — Plano de Modelos Digitales de Elevación (DEM) <span class="acc-tag">Integrado en Proyecto</span></span>
-        </summary>
-        <div class="acc-body">
-          <div class="note-box">
-            En el <strong>Laboratorio 05</strong> se generó el <strong>Plano A1 de Modelos Digitales de Elevación (DEM)</strong> del área de estudio del proyecto final (ortomosaico, modelo topográfico y clasificación hipsométrica en Agisoft Metashape / QGIS).
-            <br />
-            <button class="btn-jump" onclick="jumpToPlan('plan-43')">🏔️ Ir al Plano 4.3 Modelos Digitales (DEM) →</button>
+        <!-- LAB 01 -->
+        <details class="acc" open id="acc-lab1" data-cat="labs planos data">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">LAB 01</span>
+              <span class="sum-title">Red de BMs Geodésicos y Plano de Ubicación (Monterrico)</span>
+            </div>
+            <span class="sum-meta">Excel · TXT · KMZ · 2 Planos <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="sub-label">1. Data Topográfica (.txt), Libreta Excel (.xlsx) y Google Earth (.kmz)</div>
+            <div class="data-list">
+              <span class="data-pill"><button type="button" class="dp-view" onclick="openTxtViewer('geomatica_assets/data/Lab01_Data_Topografica_Monterrico.txt', 'Lab01_Data_Topografica_Monterrico.txt')">📝 Ver Bloc de Notas · Lab01_Data_Topografica_Monterrico.txt</button><a class="dp-dl" href="geomatica_assets/data/Lab01_Data_Topografica_Monterrico.txt" download title="Descargar (1 KB)">⬇</a></span>
+              <span class="data-pill"><button type="button" class="dp-view" onclick="openExcelViewer('geomatica_assets/data/Lab01_Libreta_Topografica_Monterrico.xlsx', 'Lab01_Libreta_Topografica_Monterrico.xlsx')">📊 Ver Excel · Lab01_Libreta_Topografica_Monterrico.xlsx</button><a class="dp-dl" href="geomatica_assets/data/Lab01_Libreta_Topografica_Monterrico.xlsx" download title="Descargar (10 KB)">⬇</a></span>
+              <span class="data-pill"><button type="button" class="dp-view" onclick="openTxtViewer('geomatica_assets/data/Lab01_Puntos_BMs.txt', 'Lab01_Puntos_BMs.txt')">📝 Ver Bloc de Notas · Lab01_Puntos_BMs.txt</button><a class="dp-dl" href="geomatica_assets/data/Lab01_Puntos_BMs.txt" download title="Descargar (1 KB)">⬇</a></span>
+              <span class="data-pill"><a class="dp-view" href="geomatica_assets/data/Lab01_Ubicacion_Monterrico.kmz" download>🌍 Lab01_Ubicacion_Monterrico.kmz (9 KB)</a></span>
+            </div>
+
+            <div class="sub-label">2. Planos en PDF (A1 / A2)</div>
+            <div class="cards-grid">
+              <article class="doc-card">
+                <img class="doc-thumb" src="previews/GEOMATICA_-_Plano_A1_BMs_Monterrico_1-500_-_Alejandro_Huaranga.jpg" alt="Plano BMs Monterrico" onclick="openLb('Lab 01 — Plano A1 de BMs Geodésicos', this.src, 'pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_BMs_Monterrico_1-500_-_Alejandro_Huaranga.pdf')" />
+                <div class="doc-card-b">
+                  <div><h4>1. Plano A1 de BMs Geodésicos — Monterrico (Esc. 1:500)</h4><span>PDF · Formato A1 · Red de control</span></div>
+                  <div class="btns">
+                    <a class="btn btn-v" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_BMs_Monterrico_1-500_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                    <a class="btn btn-d" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_BMs_Monterrico_1-500_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                  </div>
+                </div>
+              </article>
+              <article class="doc-card">
+                <img class="doc-thumb" src="previews/GEOMATICA_-_Plano_A2_Ubicacion_Monterrico_1-500_-_Alejandro_Huaranga.jpg" alt="Plano Ubicación Monterrico" onclick="openLb('Lab 01 — Plano A2 de Ubicación', this.src, 'pdfs/GEOMATICA/GEOMATICA_-_Plano_A2_Ubicacion_Monterrico_1-500_-_Alejandro_Huaranga.pdf')" />
+                <div class="doc-card-b">
+                  <div><h4>2. Plano A2 de Ubicación y Localización — Monterrico</h4><span>PDF · Formato A2 · Esc. 1:500</span></div>
+                  <div class="btns">
+                    <a class="btn btn-v" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A2_Ubicacion_Monterrico_1-500_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                    <a class="btn btn-d" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A2_Ubicacion_Monterrico_1-500_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                  </div>
+                </div>
+              </article>
+            </div>
           </div>
+        </details>
+
+        <!-- LAB 02 -->
+        <details class="acc" id="acc-lab2" data-cat="labs planos data">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">LAB 02</span>
+              <span class="sum-title">Levantamiento Topográfico y Curvas de Nivel (Monterrico)</span>
+            </div>
+            <span class="sum-meta">TXT · KMZ · Plano A1 <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="sub-label">1. Data Topográfica (.txt) y Google Earth (.kmz)</div>
+            <div class="data-list">
+              <span class="data-pill"><button type="button" class="dp-view" onclick="openTxtViewer('geomatica_assets/data/Lab02_Data_Topografica_Monterrico.txt', 'Lab02_Data_Topografica_Monterrico.txt')">📝 Ver Bloc de Notas · Lab02_Data_Topografica_Monterrico.txt</button><a class="dp-dl" href="geomatica_assets/data/Lab02_Data_Topografica_Monterrico.txt" download title="Descargar (1 KB)">⬇</a></span>
+              <span class="data-pill"><button type="button" class="dp-view" onclick="openTxtViewer('geomatica_assets/data/Lab02_Puntos_BMs.txt', 'Lab02_Puntos_BMs.txt')">📝 Ver Bloc de Notas · Lab02_Puntos_BMs.txt</button><a class="dp-dl" href="geomatica_assets/data/Lab02_Puntos_BMs.txt" download title="Descargar (1 KB)">⬇</a></span>
+              <span class="data-pill"><a class="dp-view" href="geomatica_assets/data/Lab02_Monterrico_GoogleEarth.kmz" download>🌍 Lab02_Monterrico_GoogleEarth.kmz (91 KB)</a></span>
+            </div>
+
+            <div class="sub-label">2. Plano Topográfico Final en PDF</div>
+            <div class="cards-grid">
+              <article class="doc-card">
+                <img class="doc-thumb" src="previews/GEOMATICA_-_Plano_Topografico_Monterrico_Final_-_Alejandro_Huaranga.jpg" alt="Plano Topográfico Monterrico" onclick="openLb('Lab 02 — Plano Topográfico Monterrico Final', this.src, 'pdfs/GEOMATICA/GEOMATICA_-_Plano_Topografico_Monterrico_Final_-_Alejandro_Huaranga.pdf')" />
+                <div class="doc-card-b">
+                  <div><h4>Plano Topográfico Final — Sector Monterrico (A1)</h4><span>PDF · Curvas de nivel, perfiles y poligonal</span></div>
+                  <div class="btns">
+                    <a class="btn btn-v" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_Topografico_Monterrico_Final_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                    <a class="btn btn-d" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_Topografico_Monterrico_Final_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </details>
+
+        <!-- LAB 03 -->
+        <details class="acc" data-cat="labs">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">LAB 03</span>
+              <span class="sum-title">Plano de Ubicación y Localización en QGIS</span>
+            </div>
+            <span class="sum-meta">Integrado en Proyecto <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="note-box">
+              En el <strong>Laboratorio 03</strong> se elaboró el <strong>Plano de Localización y Ubicación del proyecto final en QGIS</strong> (mapas departamental, provincial, distrital, accesibilidad y cuadro de coordenadas UTM). El plano final se encuentra en el Proyecto Final.
+              <br />
+              <button class="btn-jump" onclick="jumpToPlan('plan-41')">Ir al Plano 4.1 Localización y Ubicación →</button>
+            </div>
+          </div>
+        </details>
+
+        <!-- LAB 04 -->
+        <details class="acc" data-cat="labs">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">LAB 04</span>
+              <span class="sum-title">Levantamiento con Dron y Procesamiento en Agisoft Metashape</span>
+            </div>
+            <span class="sum-meta">Práctica de Campo <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="note-box">
+              En el <strong>Laboratorio 04</strong> se realizó la práctica de manejo de dron en campo y los fundamentos de planificación de vuelo y procesamiento en <strong>Agisoft Metashape</strong> (no se contó con dron fotogramétrico en esa sesión; las capturas aéreas finales se realizaron para el Proyecto Final).
+            </div>
+          </div>
+        </details>
+
+        <!-- LAB 05 -->
+        <details class="acc" data-cat="labs">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">LAB 05</span>
+              <span class="sum-title">Plano de Modelos Digitales de Elevación (DEM)</span>
+            </div>
+            <span class="sum-meta">Integrado en Proyecto <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="note-box">
+              En el <strong>Laboratorio 05</strong> se generó el <strong>Plano A1 de Modelos Digitales de Elevación (DEM)</strong> del área de estudio del proyecto final (ortomosaico, modelo topográfico y clasificación hipsométrica en Agisoft Metashape / QGIS).
+              <br />
+              <button class="btn-jump" onclick="jumpToPlan('plan-43')">Ir al Plano 4.3 Modelos Digitales (DEM) →</button>
+            </div>
+          </div>
+        </details>
+
+        <!-- ==================== PROYECTO FINAL ==================== -->
+        <div id="sec-proy" class="sec-head sec-spacer" data-sec-head="proy">
+          <div>
+            <span class="sec-kicker">BLOQUE 02 · ENTREGA FINAL</span>
+            <h2 class="sec-h2">Proyecto Final — Bocatoma Monsefú–Reque</h2>
+          </div>
+          <span class="sec-count">CAPÍTULOS 00 → 05</span>
         </div>
-      </details>
 
-      <!-- ==================== PROYECTO FINAL ==================== -->
-      <h2 class="block-title block-spacer">🏗️ PROYECTO FINAL — Bocatoma Monsefú–Reque</h2>
-
-      <!-- 0. PAGINAS PRELIMINARES -->
-      <details class="acc">
-        <summary><span>0. Páginas Preliminares <span class="acc-tag">Portada Técnica</span></span></summary>
-        <div class="acc-body">
-          <div class="cards-grid">
-            <article class="doc-card">
-              <div class="doc-card-b">
-                <div><h4>1.3 Portada Técnica Final — Proyecto Geomática</h4><span>PDF · Anonimizado</span></div>
-                <div class="btns">
-                  <a class="btn btn-v" href="geomatica_assets/Portada_Tecnica_Proyecto_Final_Geomatica.pdf" target="_blank">Ver PDF</a>
-                  <a class="btn btn-d" href="geomatica_assets/Portada_Tecnica_Proyecto_Final_Geomatica.pdf" download>Descargar</a>
+        <!-- 0. PAGINAS PRELIMINARES -->
+        <details class="acc" data-cat="proy">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">CAP 00</span>
+              <span class="sum-title">Páginas Preliminares</span>
+            </div>
+            <span class="sum-meta">Portada Técnica <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="cards-grid">
+              <article class="doc-card">
+                <div class="doc-card-b">
+                  <div><h4>1.3 Portada Técnica Final — Proyecto Geomática</h4><span>PDF · Anonimizado</span></div>
+                  <div class="btns">
+                    <a class="btn btn-v" href="geomatica_assets/Portada_Tecnica_Proyecto_Final_Geomatica.pdf" target="_blank">Ver PDF</a>
+                    <a class="btn btn-d" href="geomatica_assets/Portada_Tecnica_Proyecto_Final_Geomatica.pdf" download>Descargar</a>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
+            </div>
           </div>
-        </div>
-      </details>
+        </details>
 
-      <!-- 1. RESUMEN EJECUTIVO -->
-      <details class="acc">
-        <summary><span>1. Resumen Ejecutivo <span class="acc-tag">PDF</span></span></summary>
-        <div class="acc-body">
-          <div class="cards-grid">
-            <article class="doc-card">
-              <div class="doc-card-b">
-                <div><h4>Resumen Ejecutivo — Estudio Geomático Bocatoma Monsefú-Reque</h4><span>PDF · Alcance, objetivos y resultados</span></div>
-                <div class="btns">
-                  <a class="btn btn-v" href="pdfs/GEOMATICA/GEOMATICA_-_Proyecto_Final_Resumen_Ejecutivo_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
-                  <a class="btn btn-d" href="pdfs/GEOMATICA/GEOMATICA_-_Proyecto_Final_Resumen_Ejecutivo_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+        <!-- 1. RESUMEN EJECUTIVO -->
+        <details class="acc" data-cat="proy">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">CAP 01</span>
+              <span class="sum-title">Resumen Ejecutivo</span>
+            </div>
+            <span class="sum-meta">PDF <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="cards-grid">
+              <article class="doc-card">
+                <div class="doc-card-b">
+                  <div><h4>Resumen Ejecutivo — Estudio Geomático Bocatoma Monsefú-Reque</h4><span>PDF · Alcance, objetivos y resultados</span></div>
+                  <div class="btns">
+                    <a class="btn btn-v" href="pdfs/GEOMATICA/GEOMATICA_-_Proyecto_Final_Resumen_Ejecutivo_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                    <a class="btn btn-d" href="pdfs/GEOMATICA/GEOMATICA_-_Proyecto_Final_Resumen_Ejecutivo_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
+            </div>
           </div>
-        </div>
-      </details>
+        </details>
 
-      <!-- 2. MEMORIA DESCRIPTIVA -->
-      <details class="acc">
-        <summary><span>2. Memoria Descriptiva <span class="acc-tag">PDF Completo</span></span></summary>
-        <div class="acc-body">
-          <div class="cards-grid">
-            <article class="doc-card">
-              <div class="doc-card-b">
-                <div><h4>Memoria Descriptiva Completa — Proyecto Final de Geomática</h4><span>PDF · 5.91 MB · Generalidades, metodología y resultados</span></div>
-                <div class="btns">
-                  <a class="btn btn-v" href="pdfs/GEOMATICA/GEOMATICA_-_Proyecto_Final_Memoria_Descriptiva_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
-                  <a class="btn btn-d" href="pdfs/GEOMATICA/GEOMATICA_-_Proyecto_Final_Memoria_Descriptiva_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+        <!-- 2. MEMORIA DESCRIPTIVA -->
+        <details class="acc" data-cat="proy">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">CAP 02</span>
+              <span class="sum-title">Memoria Descriptiva</span>
+            </div>
+            <span class="sum-meta">PDF Completo · 5.91 MB <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="cards-grid">
+              <article class="doc-card">
+                <div class="doc-card-b">
+                  <div><h4>Memoria Descriptiva Completa — Proyecto Final de Geomática</h4><span>PDF · 5.91 MB · Generalidades, metodología y resultados</span></div>
+                  <div class="btns">
+                    <a class="btn btn-v" href="pdfs/GEOMATICA/GEOMATICA_-_Proyecto_Final_Memoria_Descriptiva_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                    <a class="btn btn-d" href="pdfs/GEOMATICA/GEOMATICA_-_Proyecto_Final_Memoria_Descriptiva_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
+            </div>
           </div>
-        </div>
-      </details>
+        </details>
 
-      <!-- 3. MEMORIA DE CÁLCULO -->
-      <details class="acc">
-        <summary><span>3. Memoria de Cálculo (Procesamiento Agisoft Metashape) <span class="acc-tag">Próximamente</span></span></summary>
-        <div class="acc-body">
-          <div class="note-box">
-            Espacio reservado para el <strong>Informe de Procesamiento Fotogramétrico en Agisoft Metashape</strong> (errores de ajuste, nube de puntos densa, calibración de cámara y precisión de puntos de fotocontrol). Se subirá próximamente.
+        <!-- 3. MEMORIA DE CÁLCULO -->
+        <details class="acc" data-cat="proy">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">CAP 03</span>
+              <span class="sum-title">Memoria de Cálculo — Informe Agisoft Metashape</span>
+            </div>
+            <span class="sum-meta">Próximamente <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="note-box">
+              Espacio reservado para el <strong>Informe de Procesamiento Fotogramétrico en Agisoft Metashape</strong> (errores de ajuste, nube de puntos densa, calibración de cámara y precisión de fotocontrol). Se subirá próximamente.
+            </div>
           </div>
-        </div>
-      </details>
+        </details>
 
-      <!-- 4. PLANOS EN PDF -->
-      <details class="acc" open id="acc-planos">
-        <summary><span>4. Planos en PDF — Completos y Ordenados <span class="acc-tag">6 Láminas A1 / A2</span></span></summary>
-        <div class="acc-body">
-          <div class="cards-grid">
-            <article class="doc-card" id="plan-41">
-              <img class="doc-thumb" src="previews/GEOMATICA_-_Plano_A2_Localizacion_y_Ubicacion_-_Alejandro_Huaranga.jpg" alt="4.1 Localización y Ubicación" onclick="openLb('4.1 Plano A2 — Localización y Ubicación (QGIS)', this.src, 'pdfs/GEOMATICA/GEOMATICA_-_Plano_A2_Localizacion_y_Ubicacion_-_Alejandro_Huaranga.pdf')" />
-              <div class="doc-card-b">
-                <div><h4>4.1 Plano A2 — Localización y Ubicación (Lab 03 · QGIS)</h4><span>PDF · Formato A2 · Mapas y accesibilidad</span></div>
-                <div class="btns">
-                  <a class="btn btn-v" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A2_Localizacion_y_Ubicacion_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
-                  <a class="btn btn-d" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A2_Localizacion_y_Ubicacion_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+        <!-- 4. PLANOS EN PDF -->
+        <details class="acc" open id="acc-planos" data-cat="proy planos">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">CAP 04</span>
+              <span class="sum-title">Planos en PDF — Completos y Ordenados</span>
+            </div>
+            <span class="sum-meta">6 Láminas A1 / A2 <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="cards-grid">
+              <article class="doc-card" id="plan-41">
+                <img class="doc-thumb" src="previews/GEOMATICA_-_Plano_A2_Localizacion_y_Ubicacion_-_Alejandro_Huaranga.jpg" alt="4.1 Localización y Ubicación" onclick="openLb('4.1 Plano A2 — Localización y Ubicación (QGIS)', this.src, 'pdfs/GEOMATICA/GEOMATICA_-_Plano_A2_Localizacion_y_Ubicacion_-_Alejandro_Huaranga.pdf')" />
+                <div class="doc-card-b">
+                  <div><h4>4.1 Plano A2 — Localización y Ubicación (Lab 03 · QGIS)</h4><span>PDF · Formato A2 · Mapas y accesibilidad</span></div>
+                  <div class="btns">
+                    <a class="btn btn-v" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A2_Localizacion_y_Ubicacion_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                    <a class="btn btn-d" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A2_Localizacion_y_Ubicacion_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
 
-            <article class="doc-card" id="plan-42">
-              <img class="doc-thumb" src="previews/GEOMATICA_-_Plano_A1_Clave_Proyecto_Final_-_Alejandro_Huaranga.jpg" alt="4.2 Plano Clave A1" onclick="openLb('4.2 Plano Clave A1', this.src, 'pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Clave_Proyecto_Final_-_Alejandro_Huaranga.pdf')" />
-              <div class="doc-card-b">
-                <div><h4>4.2 Plano Clave A1 — Distribución de Láminas</h4><span>PDF · Formato A1 · Zonificación general</span></div>
-                <div class="btns">
-                  <a class="btn btn-v" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Clave_Proyecto_Final_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
-                  <a class="btn btn-d" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Clave_Proyecto_Final_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+              <article class="doc-card" id="plan-42">
+                <img class="doc-thumb" src="previews/GEOMATICA_-_Plano_A1_Clave_Proyecto_Final_-_Alejandro_Huaranga.jpg" alt="4.2 Plano Clave A1" onclick="openLb('4.2 Plano Clave A1', this.src, 'pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Clave_Proyecto_Final_-_Alejandro_Huaranga.pdf')" />
+                <div class="doc-card-b">
+                  <div><h4>4.2 Plano Clave A1 — Distribución de Láminas</h4><span>PDF · Formato A1 · Zonificación general</span></div>
+                  <div class="btns">
+                    <a class="btn btn-v" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Clave_Proyecto_Final_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                    <a class="btn btn-d" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Clave_Proyecto_Final_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
 
-            <article class="doc-card" id="plan-43">
-              <img class="doc-thumb" src="previews/GEOMATICA_-_Plano_A1_Modelos_Digitales_Elevacion_DEM_-_Alejandro_Huaranga.jpg" alt="4.3 Modelos Digitales DEM" onclick="openLb('4.3 Plano A1 — Modelos Digitales de Elevación (DEM)', this.src, 'pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Modelos_Digitales_Elevacion_DEM_-_Alejandro_Huaranga.pdf')" />
-              <div class="doc-card-b">
-                <div><h4>4.3 Plano A1 — Modelos Digitales de Elevación DEM (Lab 05)</h4><span>PDF · Formato A1 · Agisoft / QGIS</span></div>
-                <div class="btns">
-                  <a class="btn btn-v" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Modelos_Digitales_Elevacion_DEM_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
-                  <a class="btn btn-d" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Modelos_Digitales_Elevacion_DEM_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+              <article class="doc-card" id="plan-43">
+                <img class="doc-thumb" src="previews/GEOMATICA_-_Plano_A1_Modelos_Digitales_Elevacion_DEM_-_Alejandro_Huaranga.jpg" alt="4.3 Modelos Digitales DEM" onclick="openLb('4.3 Plano A1 — Modelos Digitales de Elevación (DEM)', this.src, 'pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Modelos_Digitales_Elevacion_DEM_-_Alejandro_Huaranga.pdf')" />
+                <div class="doc-card-b">
+                  <div><h4>4.3 Plano A1 — Modelos Digitales de Elevación DEM (Lab 05)</h4><span>PDF · Formato A1 · Agisoft / QGIS</span></div>
+                  <div class="btns">
+                    <a class="btn btn-v" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Modelos_Digitales_Elevacion_DEM_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                    <a class="btn btn-d" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Modelos_Digitales_Elevacion_DEM_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
 
-            <article class="doc-card" id="plan-44">
-              <img class="doc-thumb" src="previews/GEOMATICA_-_Plano_A1_Planimetria_Proyecto_Final_-_Alejandro_Huaranga.jpg" alt="4.4 Planimetría A1" onclick="openLb('4.4 Plano A1 — Planimetría con Ortofoto', this.src, 'pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Planimetria_Proyecto_Final_-_Alejandro_Huaranga.pdf')" />
-              <div class="doc-card-b">
-                <div><h4>4.4 Plano A1 — Planimetría General con Ortofoto</h4><span>PDF · Formato A1 · 10 ha georreferenciadas</span></div>
-                <div class="btns">
-                  <a class="btn btn-v" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Planimetria_Proyecto_Final_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
-                  <a class="btn btn-d" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Planimetria_Proyecto_Final_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+              <article class="doc-card" id="plan-44">
+                <img class="doc-thumb" src="previews/GEOMATICA_-_Plano_A1_Planimetria_Proyecto_Final_-_Alejandro_Huaranga.jpg" alt="4.4 Planimetría A1" onclick="openLb('4.4 Plano A1 — Planimetría con Ortofoto', this.src, 'pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Planimetria_Proyecto_Final_-_Alejandro_Huaranga.pdf')" />
+                <div class="doc-card-b">
+                  <div><h4>4.4 Plano A1 — Planimetría General con Ortofoto</h4><span>PDF · Formato A1 · 10 ha georreferenciadas</span></div>
+                  <div class="btns">
+                    <a class="btn btn-v" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Planimetria_Proyecto_Final_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                    <a class="btn btn-d" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Planimetria_Proyecto_Final_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
 
-            <article class="doc-card" id="plan-45">
-              <img class="doc-thumb" src="previews/GEOMATICA_-_Plano_A1_Topografia_Proyecto_Final_-_Alejandro_Huaranga.jpg" alt="4.5 Topografía A1" onclick="openLb('4.5 Plano A1 — Topografía y Perfil Longitudinal', this.src, 'pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Topografia_Proyecto_Final_-_Alejandro_Huaranga.pdf')" />
-              <div class="doc-card-b">
-                <div><h4>4.5 Plano A1 — Topografía y Perfil Longitudinal</h4><span>PDF · Formato A1 · Curvas de nivel y secciones</span></div>
-                <div class="btns">
-                  <a class="btn btn-v" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Topografia_Proyecto_Final_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
-                  <a class="btn btn-d" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Topografia_Proyecto_Final_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+              <article class="doc-card" id="plan-45">
+                <img class="doc-thumb" src="previews/GEOMATICA_-_Plano_A1_Topografia_Proyecto_Final_-_Alejandro_Huaranga.jpg" alt="4.5 Topografía A1" onclick="openLb('4.5 Plano A1 — Topografía y Perfil Longitudinal', this.src, 'pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Topografia_Proyecto_Final_-_Alejandro_Huaranga.pdf')" />
+                <div class="doc-card-b">
+                  <div><h4>4.5 Plano A1 — Topografía y Perfil Longitudinal</h4><span>PDF · Formato A1 · Curvas de nivel y secciones</span></div>
+                  <div class="btns">
+                    <a class="btn btn-v" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Topografia_Proyecto_Final_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                    <a class="btn btn-d" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Topografia_Proyecto_Final_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
 
-            <article class="doc-card" id="plan-pg02">
-              <img class="doc-thumb" src="previews/GEOMATICA_-_Plano_PG-02_Bocatoma_Reque_Monsefu_-_Alejandro_Huaranga.jpg" alt="PG-02" onclick="openLb('Ficha de Punto Geodésico PG-02', this.src, 'pdfs/GEOMATICA/GEOMATICA_-_Plano_PG-02_Bocatoma_Reque_Monsefu_-_Alejandro_Huaranga.pdf')" />
-              <div class="doc-card-b">
-                <div><h4>Ficha de Punto Geodésico PG-02 — Reque Monsefú</h4><span>PDF · Coordenadas WGS-84 / UTM 17S</span></div>
-                <div class="btns">
-                  <a class="btn btn-v" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_PG-02_Bocatoma_Reque_Monsefu_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
-                  <a class="btn btn-d" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_PG-02_Bocatoma_Reque_Monsefu_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+              <article class="doc-card" id="plan-pg02">
+                <img class="doc-thumb" src="previews/GEOMATICA_-_Plano_PG-02_Bocatoma_Reque_Monsefu_-_Alejandro_Huaranga.jpg" alt="PG-02" onclick="openLb('Ficha de Punto Geodésico PG-02', this.src, 'pdfs/GEOMATICA/GEOMATICA_-_Plano_PG-02_Bocatoma_Reque_Monsefu_-_Alejandro_Huaranga.pdf')" />
+                <div class="doc-card-b">
+                  <div><h4>Ficha de Punto Geodésico PG-02 — Reque Monsefú</h4><span>PDF · Coordenadas WGS-84 / UTM 17S</span></div>
+                  <div class="btns">
+                    <a class="btn btn-v" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_PG-02_Bocatoma_Reque_Monsefu_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                    <a class="btn btn-d" href="pdfs/GEOMATICA/GEOMATICA_-_Plano_PG-02_Bocatoma_Reque_Monsefu_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
+            </div>
           </div>
-        </div>
-      </details>
+        </details>
 
-      <!-- 5. RECOLECCIÓN DE DATA DE CAMPO + FOTOS DEL DRON -->
-      <details class="acc">
-        <summary><span>5. Recolección de Data de Campo &amp; Fotos Aéreas del Dron <span class="acc-tag">9 archivos + 4 fotos DJI</span></span></summary>
-        <div class="acc-body">
-          <div class="sub-label">1. Data Topográfica (.txt), Fichas IGN y Certificados de Equipos</div>
-          <div class="data-list">
-            <span class="data-pill"><button type="button" class="dp-view" onclick="openTxtViewer('geomatica_assets/data/Proyecto_Data_Topografica_PENZD.txt', 'Proyecto_Data_Topografica_PENZD.txt')">📝 Ver Bloc de Notas · Proyecto_Data_Topografica_PENZD.txt</button><a class="dp-dl" href="geomatica_assets/data/Proyecto_Data_Topografica_PENZD.txt" download title="Descargar (54 KB)">⬇</a></span>
-            <span class="data-pill"><a class="dp-view" href="geomatica_assets/data/CapIV_DESCRIPCION_MONOGRAFICA_LB01_-_CHICLAYO_V3.2.0.pdf" target="_blank" rel="noopener">📄 DESCRIPCION MONOGRAFICA_LB01 - CHICLAYO V3.2.0 (726 KB)</a><a class="dp-dl" href="geomatica_assets/data/CapIV_DESCRIPCION_MONOGRAFICA_LB01_-_CHICLAYO_V3.2.0.pdf" download title="Descargar">⬇</a></span>
-            <span class="data-pill"><a class="dp-view" href="geomatica_assets/data/CapIV_Informe_de_procesamiento_de_lineas_base.pdf" target="_blank" rel="noopener">📄 Informe de procesamiento de líneas base (4339 KB)</a><a class="dp-dl" href="geomatica_assets/data/CapIV_Informe_de_procesamiento_de_lineas_base.pdf" download title="Descargar">⬇</a></span>
-            <span class="data-pill"><a class="dp-view" href="geomatica_assets/data/CapIV_PG-01.pdf" target="_blank" rel="noopener">📄 PG-01 (1001 KB)</a><a class="dp-dl" href="geomatica_assets/data/CapIV_PG-01.pdf" download title="Descargar">⬇</a></span>
-            <span class="data-pill"><a class="dp-view" href="geomatica_assets/data/CapIV_PG-02.pdf" target="_blank" rel="noopener">📄 PG-02 (1025 KB)</a><a class="dp-dl" href="geomatica_assets/data/CapIV_PG-02.pdf" download title="Descargar">⬇</a></span>
-            <span class="data-pill"><a class="dp-view" href="geomatica_assets/data/CapIV_CERTIFICADO_DRONE.pdf" target="_blank" rel="noopener">📄 CERTIFICADO DRONE (312 KB)</a><a class="dp-dl" href="geomatica_assets/data/CapIV_CERTIFICADO_DRONE.pdf" download title="Descargar">⬇</a></span>
-            <span class="data-pill"><a class="dp-view" href="geomatica_assets/data/CapIV_CERTIFICADO_ESTACION_SOUTH.pdf" target="_blank" rel="noopener">📄 CERTIFICADO ESTACION SOUTH (224 KB)</a><a class="dp-dl" href="geomatica_assets/data/CapIV_CERTIFICADO_ESTACION_SOUTH.pdf" download title="Descargar">⬇</a></span>
-            <span class="data-pill"><a class="dp-view" href="geomatica_assets/data/CapIV_CERTIFICADO_OPERATIVIDAD_CG_12820326_1_.pdf" target="_blank" rel="noopener">📄 CERTIFICADO OPERATIVIDAD  CG 12820326 (1) (364 KB)</a><a class="dp-dl" href="geomatica_assets/data/CapIV_CERTIFICADO_OPERATIVIDAD_CG_12820326_1_.pdf" download title="Descargar">⬇</a></span>
-            <span class="data-pill"><a class="dp-view" href="geomatica_assets/data/CapIV_BT_South_G2_1_.pdf" target="_blank" rel="noopener">📄 BT_South_G2 (1) (1987 KB)</a><a class="dp-dl" href="geomatica_assets/data/CapIV_BT_South_G2_1_.pdf" download title="Descargar">⬇</a></span>
+        <!-- 5. RECOLECCIÓN DE DATA DE CAMPO -->
+        <details class="acc" data-cat="proy data">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">CAP 05</span>
+              <span class="sum-title">Recolección de Data de Campo (PENZD, Fichas IGN y Certificados)</span>
+            </div>
+            <span class="sum-meta">9 archivos <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="sub-label">Data Topográfica (.txt), Fichas Geodésicas IGN y Certificados de Equipos</div>
+            <div class="data-list">
+              <span class="data-pill"><button type="button" class="dp-view" onclick="openTxtViewer('geomatica_assets/data/Proyecto_Data_Topografica_PENZD.txt', 'Proyecto_Data_Topografica_PENZD.txt')">📝 Ver Bloc de Notas · Proyecto_Data_Topografica_PENZD.txt</button><a class="dp-dl" href="geomatica_assets/data/Proyecto_Data_Topografica_PENZD.txt" download title="Descargar (54 KB)">⬇</a></span>
+              <span class="data-pill"><a class="dp-view" href="geomatica_assets/data/CapIV_DESCRIPCION_MONOGRAFICA_LB01_-_CHICLAYO_V3.2.0.pdf" target="_blank" rel="noopener">📄 DESCRIPCION MONOGRAFICA_LB01 - CHICLAYO V3.2.0 (726 KB)</a><a class="dp-dl" href="geomatica_assets/data/CapIV_DESCRIPCION_MONOGRAFICA_LB01_-_CHICLAYO_V3.2.0.pdf" download title="Descargar">⬇</a></span>
+              <span class="data-pill"><a class="dp-view" href="geomatica_assets/data/CapIV_Informe_de_procesamiento_de_lineas_base.pdf" target="_blank" rel="noopener">📄 Informe de procesamiento de líneas base (4339 KB)</a><a class="dp-dl" href="geomatica_assets/data/CapIV_Informe_de_procesamiento_de_lineas_base.pdf" download title="Descargar">⬇</a></span>
+              <span class="data-pill"><a class="dp-view" href="geomatica_assets/data/CapIV_PG-01.pdf" target="_blank" rel="noopener">📄 PG-01 (1001 KB)</a><a class="dp-dl" href="geomatica_assets/data/CapIV_PG-01.pdf" download title="Descargar">⬇</a></span>
+              <span class="data-pill"><a class="dp-view" href="geomatica_assets/data/CapIV_PG-02.pdf" target="_blank" rel="noopener">📄 PG-02 (1025 KB)</a><a class="dp-dl" href="geomatica_assets/data/CapIV_PG-02.pdf" download title="Descargar">⬇</a></span>
+              <span class="data-pill"><a class="dp-view" href="geomatica_assets/data/CapIV_CERTIFICADO_DRONE.pdf" target="_blank" rel="noopener">📄 CERTIFICADO DRONE (312 KB)</a><a class="dp-dl" href="geomatica_assets/data/CapIV_CERTIFICADO_DRONE.pdf" download title="Descargar">⬇</a></span>
+              <span class="data-pill"><a class="dp-view" href="geomatica_assets/data/CapIV_CERTIFICADO_ESTACION_SOUTH.pdf" target="_blank" rel="noopener">📄 CERTIFICADO ESTACION SOUTH (224 KB)</a><a class="dp-dl" href="geomatica_assets/data/CapIV_CERTIFICADO_ESTACION_SOUTH.pdf" download title="Descargar">⬇</a></span>
+              <span class="data-pill"><a class="dp-view" href="geomatica_assets/data/CapIV_CERTIFICADO_OPERATIVIDAD_CG_12820326_1_.pdf" target="_blank" rel="noopener">📄 CERTIFICADO OPERATIVIDAD  CG 12820326 (1) (364 KB)</a><a class="dp-dl" href="geomatica_assets/data/CapIV_CERTIFICADO_OPERATIVIDAD_CG_12820326_1_.pdf" download title="Descargar">⬇</a></span>
+              <span class="data-pill"><a class="dp-view" href="geomatica_assets/data/CapIV_BT_South_G2_1_.pdf" target="_blank" rel="noopener">📄 BT_South_G2 (1) (1987 KB)</a><a class="dp-dl" href="geomatica_assets/data/CapIV_BT_South_G2_1_.pdf" download title="Descargar">⬇</a></span>
+            </div>
           </div>
-
-          <div class="sub-label">2. Fotos Aéreas del Levantamiento con Dron (DJI)</div>
-          <div class="drone-grid">
-            <img class="drone-img" src="geomatica_assets/dron/foto_dron_1.jpg" alt="Captura Aérea con Dron #1 — Canal Monsefú-Reque" loading="lazy" onclick="openLb('Captura Aérea con Dron #1 — Canal Monsefú-Reque', this.src, this.src)" />
-            <img class="drone-img" src="geomatica_assets/dron/foto_dron_2.jpg" alt="Captura Aérea con Dron #2 — Canal Monsefú-Reque" loading="lazy" onclick="openLb('Captura Aérea con Dron #2 — Canal Monsefú-Reque', this.src, this.src)" />
-            <img class="drone-img" src="geomatica_assets/dron/foto_dron_3.jpg" alt="Captura Aérea con Dron #3 — Canal Monsefú-Reque" loading="lazy" onclick="openLb('Captura Aérea con Dron #3 — Canal Monsefú-Reque', this.src, this.src)" />
-            <img class="drone-img" src="geomatica_assets/dron/foto_dron_4.jpg" alt="Captura Aérea con Dron #4 — Canal Monsefú-Reque" loading="lazy" onclick="openLb('Captura Aérea con Dron #4 — Canal Monsefú-Reque', this.src, this.src)" />
-          </div>
-        </div>
-      </details>
-    </section>
+        </details>
+      </section>
+    </div>
   </main>
+
+  <!-- BANDA OSCURA PARA GALERÍA DE FOTOS DEL DRON (ESTILO NASA) -->
+  <section id="sec-dron" class="drone-band">
+    <div class="drone-band-in">
+      <span class="sec-kicker">CAPTURA AÉREA RPAS · PROYECTO FINAL</span>
+      <h2>Fotografías Aéreas con Dron (DJI)</h2>
+      <p>Imágenes reales capturadas en campo sobre el canal y zona agrícola de la Bocatoma Monsefú–Reque para el procesamiento fotogramétrico. Haz clic en cualquiera para ampliarla.</p>
+      <div class="drone-grid">
+        
+        <div class="drone-card" onclick="openLb('Captura Aérea con Dron #1 — Canal Monsefú-Reque', 'geomatica_assets/dron/foto_dron_1.jpg', 'geomatica_assets/dron/foto_dron_1.jpg')">
+          <img src="geomatica_assets/dron/foto_dron_1.jpg" alt="Captura Aérea con Dron #1 — Canal Monsefú-Reque" loading="lazy" />
+          <div class="drone-cap">Captura Aérea con Dron #1 — Canal Monsefú-Reque</div>
+        </div>
+        <div class="drone-card" onclick="openLb('Captura Aérea con Dron #2 — Canal Monsefú-Reque', 'geomatica_assets/dron/foto_dron_2.jpg', 'geomatica_assets/dron/foto_dron_2.jpg')">
+          <img src="geomatica_assets/dron/foto_dron_2.jpg" alt="Captura Aérea con Dron #2 — Canal Monsefú-Reque" loading="lazy" />
+          <div class="drone-cap">Captura Aérea con Dron #2 — Canal Monsefú-Reque</div>
+        </div>
+        <div class="drone-card" onclick="openLb('Captura Aérea con Dron #3 — Canal Monsefú-Reque', 'geomatica_assets/dron/foto_dron_3.jpg', 'geomatica_assets/dron/foto_dron_3.jpg')">
+          <img src="geomatica_assets/dron/foto_dron_3.jpg" alt="Captura Aérea con Dron #3 — Canal Monsefú-Reque" loading="lazy" />
+          <div class="drone-cap">Captura Aérea con Dron #3 — Canal Monsefú-Reque</div>
+        </div>
+        <div class="drone-card" onclick="openLb('Captura Aérea con Dron #4 — Canal Monsefú-Reque', 'geomatica_assets/dron/foto_dron_4.jpg', 'geomatica_assets/dron/foto_dron_4.jpg')">
+          <img src="geomatica_assets/dron/foto_dron_4.jpg" alt="Captura Aérea con Dron #4 — Canal Monsefú-Reque" loading="lazy" />
+          <div class="drone-cap">Captura Aérea con Dron #4 — Canal Monsefú-Reque</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div><strong>Alejandro José Felipe Huaranga Alan</strong> · Ingeniería Civil (UTP)</div>
+    <div>Material 100% gratuito para estudiantes · <a href="index.html#malla" style="color:#93c5fd;text-decoration:none;">Volver a la Malla Curricular →</a></div>
+  </footer>
 
   <!-- MODAL UNIVERSAL (PLANOS / FOTOS / VISOR EXCEL / VISOR BLOC DE NOTAS) -->
   <div class="lb" id="lb" onclick="if(event.target===this) closeLb()">
@@ -610,7 +886,37 @@
     let lastRawTxt = '';
     function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
+    // Filtro y búsqueda instantánea dentro de Geomática
+    const accItems = [...document.querySelectorAll('details.acc')];
+    const searchInput = document.getElementById('geoSearch');
+    const filterBtns = [...document.querySelectorAll('.fpill')];
+    let activeFilter = 'all';
+
+    function applyFilter() {
+      const q = (searchInput.value || '').trim().toLowerCase();
+      for (const el of accItems) {
+        const cats = (el.dataset.cat || '').split(' ');
+        const matchCat = activeFilter === 'all' || cats.includes(activeFilter);
+        const matchQ = !q || el.textContent.toLowerCase().includes(q);
+        el.classList.toggle('hidden-by-filter', !(matchCat && matchQ));
+        if (q && matchCat && matchQ) el.open = true;
+      }
+    }
+    searchInput.addEventListener('input', applyFilter);
+    filterBtns.forEach(b => {
+      b.onclick = () => {
+        filterBtns.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        activeFilter = b.dataset.filter;
+        applyFilter();
+      };
+    });
+
     function jumpToPlan(cardId) {
+      activeFilter = 'all';
+      filterBtns.forEach(x => x.classList.toggle('active', x.dataset.filter === 'all'));
+      searchInput.value = '';
+      applyFilter();
       const acc = document.getElementById('acc-planos');
       acc.open = true;
       const card = document.getElementById(cardId);
@@ -644,19 +950,19 @@
     async function openTxtViewer(fileUrl, title) {
       const body = document.getElementById('lbBody');
       body.className = 'lb-m';
-      body.innerHTML = '<p style="color:#94a3b8;">Cargando archivo de texto...</p>';
+      body.innerHTML = '<p style="color:#5a6370;">Cargando archivo de texto...</p>';
       openModalBase('📝 Bloc de Notas — ' + title, fileUrl, 'Cargando...', true, true);
       try {
         const res = await fetch(fileUrl);
         const text = await res.text();
         lastRawTxt = text;
         const lines = text.replace(/\r\n/g, '\n').split('\n');
-        document.getElementById('lbMeta').textContent = lines.length + ' líneas · Formato texto plano (.txt)';
+        document.getElementById('lbMeta').textContent = lines.length + ' líneas · Archivo de texto (.txt)';
         body.innerHTML = '<pre class="txt-pre">' + lines.map((l, idx) =>
           '<span class="txt-line"><span class="txt-ln">' + (idx + 1) + '</span>' + esc(l) + '</span>'
         ).join('') + '</pre>';
       } catch (e) {
-        body.innerHTML = '<p style="color:#f87171;">No se pudo previsualizar en modo local. Descarga el archivo o ábrelo desde la web publicada.</p>';
+        body.innerHTML = '<p style="color:#e03c31;">No se pudo previsualizar en modo local. Descarga el archivo o ábrelo desde la web publicada.</p>';
       }
     }
 
@@ -672,7 +978,7 @@
     async function openExcelViewer(fileUrl, title) {
       const body = document.getElementById('lbBody');
       body.className = 'lb-m';
-      body.innerHTML = '<p style="color:#94a3b8;">Cargando hoja de cálculo Excel...</p>';
+      body.innerHTML = '<p style="color:#5a6370;">Cargando hoja de cálculo Excel...</p>';
       openModalBase('📊 Visor de Excel — ' + title, fileUrl, 'Cargando...', false, false);
       try {
         if (typeof XLSX === 'undefined') throw new Error('SheetJS no cargó');
@@ -680,7 +986,7 @@
         const buf = await res.arrayBuffer();
         const wb = XLSX.read(buf, { type: 'array' });
         const names = wb.SheetNames;
-        document.getElementById('lbMeta').textContent = names.length + ' hoja' + (names.length === 1 ? '' : 's') + ' · Archivo Excel (.xlsx)';
+        document.getElementById('lbMeta').textContent = names.length + ' hoja' + (names.length === 1 ? '' : 's') + ' · Hoja de cálculo Excel (.xlsx)';
 
         function renderSheet(sheetName) {
           const ws = wb.Sheets[sheetName];
@@ -698,7 +1004,7 @@
         }
         renderSheet(names[0]);
       } catch (e) {
-        body.innerHTML = '<p style="color:#f87171;">No se pudo cargar la vista previa de Excel. Puedes descargar el archivo .xlsx directamente abajo.</p>';
+        body.innerHTML = '<p style="color:#e03c31;">No se pudo cargar la vista previa de Excel. Puedes descargar el archivo .xlsx directamente abajo.</p>';
       }
     }
 
