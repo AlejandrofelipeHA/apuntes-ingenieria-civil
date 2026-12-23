@@ -1145,6 +1145,7 @@
       const c = byCode.get(code);
       if (!c) return;
       if (c.normName === 'GEOMATICA') { window.location.href = 'geomatica.html'; return; }
+      if (c.normName === 'LABORATORIO DE ELASTICIDAD Y RESISTENCIA DE MATERIALES') { window.location.href = 'elasticidad.html'; return; }
       window.location.hash = 'curso=' + encodeURIComponent(code);
       const custom = CONTENIDO[code];
       const videos = custom?.videosYoutube || [];

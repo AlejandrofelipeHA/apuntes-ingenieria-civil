@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratorio de Elasticidad y Resistencia de Materiales (10000003TM) | Alejandro José Felipe Huaranga Alan</title>
+  <meta name="description" content="Curso completo de Laboratorio de Elasticidad y Resistencia de Materiales (UTP - Ingeniería Civil): Sílabo oficial, Guías UTP, hojas Excel interactivas e informes de Tracción, Torsión y Deformación de Vigas por Alejandro José Felipe Huaranga Alan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+  <style>
+    :root {
+      --dark: #0b0e14;
+      --white: #ffffff;
+      --gray-bg: #f6f7f9;
+      --gray-line: #dde2e8;
+      --ink: #0b0e14;
+      --ink-2: #2d3440;
+      --muted: #5a6370;
+      --accent: #0b3d91;
+      --accent-bright: #1a66ff;
+      --signal: #e03c31;
+      --emerald: #059669;
+      --mono: 'DM Mono', Consolas, monospace;
+      --sans: 'Public Sans', 'Inter', 'Segoe UI', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    section[id], div[id] { scroll-margin-top: 74px; }
+    body {
+      margin: 0; font-family: var(--sans);
+      background: var(--white); color: var(--ink); line-height: 1.55;
+      -webkit-font-smoothing: antialiased; overflow-x: clip;
+    }
+
+    nav {
+      position: sticky; top: 0; z-index: 200;
+      background: #000; color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      padding: 0 3vw; height: 60px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .nav-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .back-link {
+      color: #fff; text-decoration: none; font-weight: 700; font-size: 13.5px;
+      display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+      padding: 6px 12px; border: 1px solid rgba(255,255,255,0.22); border-radius: 4px;
+    }
+    .back-link:hover { background: rgba(255,255,255,0.12); border-color: #fff; }
+    .nav-course { font-family: var(--mono); font-size: 12px; letter-spacing: 0.8px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-right { display: flex; align-items: center; gap: 18px; }
+    .nav-jump { color: #e2e8f0; text-decoration: none; font-size: 13.5px; font-weight: 600; }
+    .nav-jump:hover { color: #fff; text-decoration: underline; }
+    .nav-wa { background: var(--emerald); color: #fff; text-decoration: none; font-weight: 700; font-size: 13px; padding: 7px 14px; border-radius: 4px; white-space: nowrap; }
+    @media (max-width: 820px) { .nav-jump, .nav-course { display: none; } }
+
+    .nasa-hero {
+      position: relative; background: #0b0e14; color: #fff; overflow: hidden;
+      padding: 58px 3vw 0;
+    }
+    .hero-aurora {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden;
+    }
+    .hero-aurora::before, .hero-aurora::after {
+      content: ''; position: absolute; border-radius: 50%; filter: blur(75px);
+    }
+    .hero-aurora::before {
+      width: 500px; height: 500px; right: 5%; top: -80px;
+      background: radial-gradient(circle, rgba(26,102,255,0.45) 0%, rgba(56,189,248,0.2) 50%, transparent 72%);
+      animation: a1 8s ease-in-out infinite alternate;
+    }
+    .hero-aurora::after {
+      width: 420px; height: 420px; left: 25%; bottom: -120px;
+      background: radial-gradient(circle, rgba(224,60,49,0.28) 0%, rgba(168,85,247,0.18) 50%, transparent 72%);
+      animation: a2 9.5s ease-in-out infinite alternate;
+    }
+    @keyframes a1 { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-80px, 50px, 0) scale(1.15); } }
+    @keyframes a2 { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(90px, -40px, 0) scale(1.1); } }
+    .nasa-hero-in { position: relative; z-index: 2; max-width: 1600px; margin: 0 auto; }
+    .hero-kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #93c5fd; margin-bottom: 12px; }
+    .nasa-hero h1 { margin: 0 0 14px; font-size: clamp(32px, 4.4vw, 54px); font-weight: 900; letter-spacing: -1.4px; line-height: 1.06; }
+    .nasa-hero-lead { margin: 0 0 34px; max-width: 760px; font-size: 16px; color: #e2e8f0; }
+
+    .hero-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+      border-top: 1px solid rgba(255,255,255,0.22); padding: 20px 0 26px;
+    }
+    @media (max-width: 820px) { .hero-strip { grid-template-columns: 1fr; gap: 14px; } }
+    .hs-item { text-decoration: none; color: #fff; display: block; transition: transform 0.15s; }
+    .hs-item:hover { transform: translateY(-2px); }
+    .hs-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: #94a3b8; margin-bottom: 5px; }
+    .hs-title { font-size: 17px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 9px; }
+    .arrow-dot { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--signal); color: #fff; font-size: 12px; font-weight: 900; flex-shrink: 0; }
+    .hs-sub { font-size: 13px; color: #cbd5e1; margin-top: 3px; }
+
+    .finder-bar { background: var(--gray-bg); border-bottom: 1px solid var(--gray-line); padding: 14px 3vw; }
+    .finder-in { max-width: 1600px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .finder-search { flex: 1; min-width: 260px; max-width: 480px; padding: 10px 14px; font-size: 14.5px; font-family: var(--sans); background: #fff; color: var(--ink); border: 1.5px solid #cbd5e1; border-radius: 6px; outline: none; }
+    .finder-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fpill { background: #fff; border: 1px solid #cbd5e1; color: var(--ink-2); padding: 8px 14px; border-radius: 4px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .fpill.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+    .main-wrap { max-width: 1600px; margin: 0 auto; padding: 36px 3vw 90px; }
+    .layout { display: grid; grid-template-columns: 1fr; gap: 44px; align-items: start; }
+    @media (min-width: 1080px) { .layout { grid-template-columns: 330px 1fr; } }
+
+    .silabo-aside { background: transparent; border: none; border-right: 1px solid var(--gray-line); padding: 4px 28px 16px 0; }
+    @media (min-width: 1080px) { .silabo-aside { position: sticky; top: 78px; } }
+    @media (max-width: 1079px) { .silabo-aside { border-right: none; border-bottom: 1px solid var(--gray-line); padding: 0 0 24px 0; } }
+    .s-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+    .s-h2 { margin: 0 0 14px; font-size: 20px; font-weight: 900; color: var(--ink); }
+    .s-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; padding: 12px 0; border-top: 1px solid var(--gray-line); border-bottom: 1px solid var(--gray-line); margin-bottom: 14px; }
+    .s-meta span { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-transform: uppercase; }
+    .s-meta strong { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .s-eval { font-size: 12.5px; color: var(--ink-2); background: var(--gray-bg); border-left: 3px solid var(--accent); padding: 10px 12px; margin-bottom: 16px; }
+    .s-units { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-direction: column; gap: 11px; }
+    .s-units li { padding-bottom: 10px; border-bottom: 1px solid var(--gray-line); }
+    .s-units li:last-child { border-bottom: none; padding-bottom: 0; }
+    .u-tag { font-family: var(--mono); font-size: 10.5px; color: var(--accent); }
+    .u-name { font-size: 13.5px; font-weight: 600; color: var(--ink); margin: 2px 0; }
+    .u-desc { font-size: 12px; color: var(--muted); }
+    .s-btns { display: flex; flex-direction: column; gap: 8px; }
+    .s-btns-row { display: flex; gap: 8px; }
+
+    .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 2px solid var(--ink); padding-bottom: 12px; margin-bottom: 8px; }
+    .sec-kicker { font-family: var(--mono); font-size: 11.5px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 4px; }
+    .sec-h2 { margin: 0; font-size: clamp(24px, 3vw, 34px); font-weight: 900; letter-spacing: -0.7px; }
+    .sec-count { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+    details.acc { border-bottom: 1px solid var(--gray-line); background: #fff; }
+    details.acc.hidden-by-filter { display: none; }
+    details.acc summary { list-style: none; cursor: pointer; padding: 18px 4px; display: flex; align-items: center; justify-content: space-between; gap: 14px; user-select: none; }
+    details.acc summary::-webkit-details-marker { display: none; }
+    .sum-left { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+    .sum-num { font-family: var(--mono); font-size: 12px; color: var(--accent); background: #eef4ff; padding: 3px 8px; border-radius: 3px; white-space: nowrap; }
+    .sum-title { font-size: 16.5px; font-weight: 500; color: #1e293b; }
+    details.acc summary:hover .sum-title { color: var(--accent-bright); }
+    .sum-meta { font-size: 12.5px; font-weight: 600; color: var(--muted); display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .sum-chev { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--gray-bg); color: var(--ink); font-size: 13px; transition: transform 0.2s; }
+    details.acc[open] .sum-chev { transform: rotate(180deg); background: var(--ink); color: #fff; }
+    .acc-body { padding: 4px 4px 28px 4px; }
+
+    .sub-label { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 18px 0 10px; }
+    .sub-label:first-child { margin-top: 2px; }
+    .note-box { background: var(--gray-bg); border-left: 4px solid var(--accent); padding: 14px 16px; color: var(--ink-2); font-size: 14px; }
+
+    .data-list { display: flex; flex-wrap: wrap; gap: 9px; }
+    .data-pill { display: inline-flex; align-items: stretch; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 5px; overflow: hidden; }
+    .data-pill:hover { border-color: var(--accent-bright); }
+    .dp-view { background: transparent; border: none; color: var(--ink); text-decoration: none; font-family: var(--sans); font-size: 13px; font-weight: 700; padding: 9px 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+    .dp-view:hover { background: #f0f6ff; color: var(--accent); }
+    .dp-dl { display: inline-flex; align-items: center; justify-content: center; padding: 0 12px; color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 800; border-left: 1px solid #cbd5e1; background: var(--gray-bg); }
+    .dp-dl:hover { background: var(--accent); color: #fff; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 16px; }
+    .doc-card { background: #fff; border: 1px solid var(--gray-line); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: border-color 0.15s, transform 0.15s; }
+    .doc-card:hover { border-color: var(--ink); transform: translateY(-2px); }
+    .doc-card h4 { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+    .doc-card span { font-size: 12.5px; color: var(--muted); }
+    .btns { display: flex; gap: 8px; }
+    .btn { flex: 1; text-align: center; text-decoration: none; padding: 9px 12px; border-radius: 4px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1.5px solid transparent; }
+    .btn-v { background: var(--gray-bg); color: var(--ink); border-color: #cbd5e1; }
+    .btn-v:hover { background: #e2e8f0; border-color: var(--ink); }
+    .btn-d { background: var(--accent); color: #fff; }
+    .btn-d:hover { background: #082d6e; }
+
+    /* MODAL VISOR EXCEL */
+    .lb { position: fixed; inset: 0; z-index: 3000; background: rgba(11,14,20,0.82); display: none; align-items: center; justify-content: center; padding: 18px; backdrop-filter: blur(6px); }
+    .lb.open { display: flex; }
+    .lb-in { background: #fff; color: var(--ink); border-radius: 8px; max-width: 1320px; width: 100%; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; }
+    .lb-h { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; background: var(--dark); color: #fff; }
+    .lb-h h3 { margin: 0; font-size: 15.5px; }
+    .lb-x { background: rgba(255,255,255,0.14); color: #fff; border: none; width: 32px; height: 32px; border-radius: 4px; cursor: pointer; font-size: 16px; }
+    .lb-m { flex: 1; overflow: auto; background: #fff; padding: 18px; }
+    .lb-f { padding: 12px 20px; background: var(--gray-bg); border-top: 1px solid var(--gray-line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .xl-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .xl-tab { background: var(--gray-bg); border: 1px solid #cbd5e1; color: var(--ink-2); padding: 6px 14px; border-radius: 4px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .xl-tab.active { background: #107c41; border-color: #107c41; color: #fff; }
+    .xl-wrap { overflow: auto; border: 1px solid #cbd5e1; border-radius: 4px; max-height: 64vh; }
+    .xl-table { border-collapse: collapse; width: 100%; font-size: 13px; }
+    .xl-table td { border: 1px solid #e2e8f0; padding: 7px 11px; text-align: left; white-space: nowrap; }
+    .xl-table tr:first-child td { background: #f1f5f9; font-weight: 800; position: sticky; top: 0; border-bottom: 2px solid #94a3b8; }
+    .xl-table tr:nth-child(even) td { background: #fafbfc; }
+
+    footer { background: #000; color: #94a3b8; padding: 28px 3vw 96px; font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    footer strong { color: #fff; }
+
+    .wa-assistant { position: fixed; right: 20px; bottom: 20px; z-index: 999; display: inline-flex; align-items: center; gap: 10px; background: #0b0e14; color: #fff; text-decoration: none; padding: 10px 18px 10px 12px; border-radius: 999px; border: 1.5px solid rgba(16,185,129,0.7); box-shadow: 0 14px 34px rgba(0,0,0,0.32); }
+    .wa-avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); display: inline-flex; align-items: center; justify-content: center; font-size: 17px; position: relative; }
+    .wa-avatar::after { content: ''; position: absolute; right: 0; bottom: 0; width: 9px; height: 9px; border-radius: 50%; background: #4ade80; border: 2px solid #0b0e14; }
+    .wa-txt { display: flex; flex-direction: column; line-height: 1.2; }
+    .wa-txt strong { font-size: 13px; font-weight: 700; }
+    .wa-txt span { font-size: 11px; color: #6ee7b7; }
+
+    @media (max-width: 680px) {
+      nav { padding: 0 14px; height: 56px; }
+      .nav-malla-m { display: none !important; }
+      .nav-wa { padding: 6px 11px; font-size: 12px; }
+      .nasa-hero { padding: 34px 16px 0; }
+      .nasa-hero h1 { font-size: 28px; }
+      .finder-bar { padding: 12px 16px; }
+      .finder-search { min-width: 100%; }
+      .main-wrap { padding: 24px 16px 60px; }
+      .sum-title { font-size: 15px; }
+      .wa-assistant { padding: 8px; right: 14px; bottom: 14px; }
+      .wa-txt { display: none; }
+      .wa-avatar { width: 40px; height: 40px; font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-left">
+      <a class="back-link" href="index.html">⌂ Inicio</a>
+      <a class="back-link nav-malla-m" href="index.html#malla" style="border-color:transparent;background:transparent;">Malla Curricular</a>
+      <span class="nav-course">LAB. ELASTICIDAD Y RESISTENCIA · 10000003TM</span>
+    </div>
+    <div class="nav-right">
+      <a class="nav-jump" href="#lab1">Lab 01 Tracción</a>
+      <a class="nav-jump" href="#lab2">Lab 02 Torsión</a>
+      <a class="nav-jump" href="#lab3">Lab 03 Vigas</a>
+      <a class="nav-wa" href="https://wa.me/Huarang_Acad?text=Hola%20Alejandro%2C%20vi%20tu%20curso%20de%20Laboratorio%20de%20Elasticidad%20y%20Resistencia%20de%20Materiales%20y%20quisiera%20consultar%20por%20una%20asesor%C3%ADa." target="_blank" rel="noopener">💬 @Huarang_Acad</a>
+    </div>
+  </nav>
+
+  <header class="nasa-hero">
+    <div class="hero-aurora"></div>
+    <div class="nasa-hero-in">
+      <div class="hero-kicker">6TO CICLO · UTP INGENIERÍA CIVIL · CÓDIGO 10000003TM</div>
+      <h1>Laboratorio de Elasticidad y Resistencia de Materiales</h1>
+      <p class="nasa-hero-lead">Sílabo oficial, Guías de Laboratorio UTP, hojas de cálculo en Excel con visor interactivo e informes técnicos resueltos de los ensayos experimentales de tracción, torsión y flexión en vigas.</p>
+
+      <div class="hero-strip">
+        <a class="hs-item" href="#lab1">
+          <div class="hs-kicker">UNIDAD 1 · SEM 1–4</div>
+          <div class="hs-title">Lab 01 · Ensayo de Tracción <span class="arrow-dot">→</span></div>
+          <div class="hs-sub">Guía UTP, Excel de Esfuerzo–Deformación e Informe PDF</div>
+        </a>
+        <a class="hs-item" href="#lab2">
+          <div class="hs-kicker">UNIDAD 3 · SEM 10</div>
+          <div class="hs-title">Lab 02 · Ensayo de Torsión <span class="arrow-dot">→</span></div>
+          <div class="hs-sub">Guía oficial de laboratorio y referencia experimental</div>
+        </a>
+        <a class="hs-item" href="#lab3">
+          <div class="hs-kicker">UNIDAD 4 · SEM 14–15</div>
+          <div class="hs-title">Lab 03 · Deformación de Vigas <span class="arrow-dot">→</span></div>
+          <div class="hs-sub">Guía UTP, Excel de Deflexión/Rigidez e Informe PDF</div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="finder-bar">
+    <div class="finder-in">
+      <input id="elSearch" class="finder-search" type="search" placeholder="🔍 Buscar (ej. Tracción, Torsión, Vigas, Excel, Guía, Informe)..." />
+      <div class="finder-pills">
+        <button class="fpill active" data-filter="all">Todo</button>
+        <button class="fpill" data-filter="informes">Con Informe</button>
+        <button class="fpill" data-filter="excel">Con Excel</button>
+        <button class="fpill" data-filter="guias">Guías UTP</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-wrap">
+    <div class="layout">
+      <!-- IZQUIERDA: SÍLABO OFICIAL SIN RECUADRO -->
+      <aside class="silabo-aside">
+        <div class="s-kicker">REFERENCIA OFICIAL UTP · 2026</div>
+        <h2 class="s-h2">Sílabo del Curso</h2>
+        <div class="s-meta">
+          <div><span>Código</span><strong>10000003TM</strong></div>
+          <div><span>Créditos</span><strong>0.33 (0.67 h/sem)</strong></div>
+          <div><span>Ciclo</span><strong>6to Ciclo</strong></div>
+          <div><span>Modalidad</span><strong>Presencial</strong></div>
+        </div>
+        <div class="s-eval">
+          <strong>Evaluación integrada (Teoría + Lab):</strong><br />
+          15% PC1 + 15% PC2 + 15% PC3 + <strong>25% LC</strong> + 30% EXFN
+        </div>
+        <ul class="s-units">
+          <li>
+            <div class="u-tag">UNIDAD 1 · SEM 1–5</div>
+            <div class="u-name">Análisis de tracción y compresión</div>
+            <div class="u-desc">Esfuerzos y deformaciones bajo carga axial · <strong>Lab N° 01: Ensayo de Tracción</strong>.</div>
+          </li>
+          <li>
+            <div class="u-tag">UNIDAD 2 · SEM 6–9</div>
+            <div class="u-name">Estructuras sometidas a torsión</div>
+            <div class="u-desc">Esfuerzos cortantes y ángulos de torsión (curso teórico).</div>
+          </li>
+          <li>
+            <div class="u-tag">UNIDAD 3 · SEM 10–13</div>
+            <div class="u-name">Estructuras sometidas a flexión</div>
+            <div class="u-desc">Diagramas V y M en vigas · <strong>Lab N° 02: Ensayo de Torsión</strong>.</div>
+          </li>
+          <li>
+            <div class="u-tag">UNIDAD 4 · SEM 14–15</div>
+            <div class="u-name">Esfuerzos combinados</div>
+            <div class="u-desc">Análisis combinado · <strong>Lab N° 03: Deformación de Vigas</strong>.</div>
+          </li>
+          <li>
+            <div class="u-tag">UNIDAD 5 · SEM 16–18</div>
+            <div class="u-name">Deflexión de vigas</div>
+            <div class="u-desc">Cálculo de deflexiones y evaluación final (LC + EXFN).</div>
+          </li>
+        </ul>
+        <div class="s-btns">
+          <div class="s-btns-row">
+            <a class="btn btn-v" href="elasticidad_assets/Silabo_Lab_Elasticidad_UTP.pdf" target="_blank">Ver Sílabo</a><a class="btn btn-d" href="elasticidad_assets/Silabo_Lab_Elasticidad_UTP.pdf" download>Descargar</a>
+          </div>
+          <a class="btn btn-v" href="elasticidad_assets/Protocolo_Seguridad_Laboratorios_Civil.pdf" target="_blank">🦺 Protocolo de Seguridad UTP</a>
+        </div>
+      </aside>
+
+      <!-- DERECHA: LOS 3 LABORATORIOS DEL SÍLABO -->
+      <section>
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">LABORATORIOS CALIFICADOS (25% LC)</span>
+            <h2 class="sec-h2">Experiencias de Laboratorio</h2>
+          </div>
+          <span class="sec-count">3 LABORATORIOS OFICIALES</span>
+        </div>
+
+        <!-- LAB 01 -->
+        <details class="acc" open id="lab1" data-cat="informes excel guias">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">LAB 01</span>
+              <span class="sum-title">Ensayo de Tracción (Esfuerzo–Deformación)</span>
+            </div>
+            <span class="sum-meta">Excel · Guía · Informe PDF <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            
+            <div class="sub-label">1. Hoja de Cálculo Excel — Análisis de Datos Experimentales</div>
+            <div class="data-list">
+              <span class="data-pill">
+                <button type="button" class="dp-view" onclick="openExcelViewer('elasticidad_assets/Lab01_Ensayo_Traccion_Calculos.xlsx', 'Lab 01 — Análisis de Tracción')">📊 Ver Excel · Lab01_Ensayo_Traccion_Calculos.xlsx (115 KB)</button>
+                <a class="dp-dl" href="elasticidad_assets/Lab01_Ensayo_Traccion_Calculos.xlsx" download title="Descargar Excel">⬇</a>
+              </span>
+            </div>
+
+            <div class="sub-label">2. Informe Técnico Resuelto y Guía Oficial UTP</div>
+            <div class="cards-grid">
+              <article class="doc-card">
+                <div>
+                  <h4>Informe Laboratorio N° 01 — Ensayo de Tracción</h4>
+                  <span>PDF · 1.94 MB · Curva esfuerzo–deformación, límite elástico y análisis de probeta</span>
+                </div>
+                <div class="btns">
+                  <a class="btn btn-v" href="pdfs/ELASTICIDAD_Y_RESISTENCIA_DE_MATERIALES/ELASTICIDAD_Y_RESISTENCIA_-_Laboratorio_01_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                  <a class="btn btn-d" href="pdfs/ELASTICIDAD_Y_RESISTENCIA_DE_MATERIALES/ELASTICIDAD_Y_RESISTENCIA_-_Laboratorio_01_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                </div>
+              </article>
+              
+              <article class="doc-card">
+                <div>
+                  <h4>Guía Oficial UTP N° 01 — Ensayo de Tracción</h4>
+                  <span>PDF · 1.59 MB · Procedimiento de laboratorio y equipos (SM1000D)</span>
+                </div>
+                <div class="btns">
+                  <a class="btn btn-v" href="elasticidad_assets/Guia_Lab01_Ensayo_de_Traccion.pdf" target="_blank">Ver Guía</a>
+                  <a class="btn btn-d" href="elasticidad_assets/Guia_Lab01_Ensayo_de_Traccion.pdf" download>Descargar</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </details>
+
+        <!-- LAB 02 -->
+        <details class="acc" id="lab2" data-cat="guias">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">LAB 02</span>
+              <span class="sum-title">Ensayo de Torsión</span>
+            </div>
+            <span class="sum-meta">Guía Oficial UTP <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="note-box" style="margin-bottom:14px;">
+              Correspondiente a la <strong>Unidad 3 (Semana 10)</strong> del sílabo: ensayo experimental de torsión para determinar el módulo de rigidez (G), esfuerzo cortante máximo y ángulo de giro en barras cilíndricas.
+            </div>
+            <div class="cards-grid">
+              
+              <article class="doc-card">
+                <div>
+                  <h4>Guía Oficial UTP N° 02 — Ensayo de Torsión</h4>
+                  <span>PDF · 1.32 MB · Marco teórico, procedimiento y formato de toma de datos</span>
+                </div>
+                <div class="btns">
+                  <a class="btn btn-v" href="elasticidad_assets/Guia_Lab02_Ensayo_de_Torsion.pdf" target="_blank">Ver Guía</a>
+                  <a class="btn btn-d" href="elasticidad_assets/Guia_Lab02_Ensayo_de_Torsion.pdf" download>Descargar</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </details>
+
+        <!-- LAB 03 -->
+        <details class="acc" open id="lab3" data-cat="informes excel guias">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">LAB 03</span>
+              <span class="sum-title">Ensayo de Deformación de Vigas (Flexión y Deflexión)</span>
+            </div>
+            <span class="sum-meta">Excel · Guía · Informe PDF <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            
+            <div class="sub-label">1. Hoja de Cálculo Excel — Deflexiones, Rigidez y Comparación Acero / Latón / Aluminio</div>
+            <div class="data-list">
+              <span class="data-pill">
+                <button type="button" class="dp-view" onclick="openExcelViewer('elasticidad_assets/Lab03_Deformacion_Vigas_Calculos.xlsx', 'Lab 03 — Cálculos de Deformación de Vigas')">📊 Ver Excel · Lab03_Deformacion_Vigas_Calculos.xlsx (220 KB)</button>
+                <a class="dp-dl" href="elasticidad_assets/Lab03_Deformacion_Vigas_Calculos.xlsx" download title="Descargar Excel">⬇</a>
+              </span>
+            </div>
+
+            <div class="sub-label">2. Informe Técnico Resuelto y Guía Oficial UTP</div>
+            <div class="cards-grid">
+              <article class="doc-card">
+                <div>
+                  <h4>Informe Laboratorio N° 03 — Ensayo de Deformación de Vigas</h4>
+                  <span>PDF · 0.50 MB · Análisis experimental de flechas, reacciones y módulo elástico</span>
+                </div>
+                <div class="btns">
+                  <a class="btn btn-v" href="pdfs/ELASTICIDAD_Y_RESISTENCIA_DE_MATERIALES/ELASTICIDAD_Y_RESISTENCIA_-_Laboratorio_03_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                  <a class="btn btn-d" href="pdfs/ELASTICIDAD_Y_RESISTENCIA_DE_MATERIALES/ELASTICIDAD_Y_RESISTENCIA_-_Laboratorio_03_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                </div>
+              </article>
+              
+              <article class="doc-card">
+                <div>
+                  <h4>Guía Oficial UTP N° 03 — Ensayo de Deformación de Vigas</h4>
+                  <span>PDF · 1.29 MB · Procedimiento experimental y montaje de cargas</span>
+                </div>
+                <div class="btns">
+                  <a class="btn btn-v" href="elasticidad_assets/Guia_Lab03_Deformacion_de_Vigas.pdf" target="_blank">Ver Guía</a>
+                  <a class="btn btn-d" href="elasticidad_assets/Guia_Lab03_Deformacion_de_Vigas.pdf" download>Descargar</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div><strong>Alejandro José Felipe Huaranga Alan</strong> · Ingeniería Civil (UTP)</div>
+    <div>Material 100% gratuito · <a href="index.html#malla" style="color:#93c5fd;text-decoration:none;">Volver a la Malla Curricular →</a></div>
+  </footer>
+
+  <!-- MODAL VISOR EXCEL -->
+  <div class="lb" id="lb" onclick="if(event.target===this) closeLb()">
+    <div class="lb-in">
+      <div class="lb-h">
+        <h3 id="lbT"></h3>
+        <button class="lb-x" onclick="closeLb()">✕</button>
+      </div>
+      <div class="lb-m" id="lbBody"></div>
+      <div class="lb-f">
+        <span style="font-family:var(--mono);font-size:12px;color:var(--muted);" id="lbMeta"></span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-d" style="flex:0 0 auto;" id="lbDl" href="#" download>Descargar Excel (.xlsx)</a>
+          <a class="btn" style="flex:0 0 auto;background:#059669;color:#fff;" href="https://wa.me/Huarang_Acad?text=Hola%20Alejandro%2C%20vi%20tu%20curso%20de%20Laboratorio%20de%20Elasticidad%20y%20Resistencia%20de%20Materiales%20y%20quisiera%20consultar%20por%20una%20asesor%C3%ADa." target="_blank">💬 Asesoría WSP</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a class="wa-assistant" href="https://wa.me/Huarang_Acad?text=Hola%20Alejandro%2C%20vi%20tu%20curso%20de%20Laboratorio%20de%20Elasticidad%20y%20Resistencia%20de%20Materiales%20y%20quisiera%20consultar%20por%20una%20asesor%C3%ADa." target="_blank" rel="noopener">
+    <span class="wa-avatar">💬</span>
+    <span class="wa-txt">
+      <strong>¿Necesitas ayuda con tus labs?</strong>
+      <span>WhatsApp · @Huarang_Acad</span>
+    </span>
+  </a>
+
+  <script>
+    function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    const accItems = [...document.querySelectorAll('details.acc')];
+    const searchInput = document.getElementById('elSearch');
+    const filterBtns = [...document.querySelectorAll('.fpill')];
+    let activeFilter = 'all';
+
+    function applyFilter() {
+      const q = (searchInput.value || '').trim().toLowerCase();
+      for (const el of accItems) {
+        const cats = (el.dataset.cat || '').split(' ');
+        const matchCat = activeFilter === 'all' || cats.includes(activeFilter);
+        const matchQ = !q || el.textContent.toLowerCase().includes(q);
+        el.classList.toggle('hidden-by-filter', !(matchCat && matchQ));
+        if (q && matchCat && matchQ) el.open = true;
+      }
+    }
+    searchInput.addEventListener('input', applyFilter);
+    filterBtns.forEach(b => {
+      b.onclick = () => {
+        filterBtns.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        activeFilter = b.dataset.filter;
+        applyFilter();
+      };
+    });
+
+    async function openExcelViewer(fileUrl, title) {
+      document.getElementById('lbT').textContent = '📊 Visor de Excel — ' + title;
+      document.getElementById('lbMeta').textContent = 'Cargando hoja de cálculo...';
+      document.getElementById('lbDl').href = fileUrl;
+      const body = document.getElementById('lbBody');
+      body.innerHTML = '<p style="color:#5a6370;">Cargando Excel...</p>';
+      document.getElementById('lb').classList.add('open');
+      try {
+        if (typeof XLSX === 'undefined') throw new Error('SheetJS no cargó');
+        const res = await fetch(fileUrl);
+        const wb = XLSX.read(await res.arrayBuffer(), { type: 'array' });
+        const names = wb.SheetNames;
+        document.getElementById('lbMeta').textContent = names.length + ' hoja' + (names.length===1?'':'s') + ' · Excel (.xlsx)';
+        function renderSheet(sh) {
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[sh], { header: 1, defval: '' });
+          const tabs = names.map(n => '<button class="xl-tab ' + (n===sh?'active':'') + '" data-sh="' + esc(n) + '">' + esc(n) + '</button>').join('');
+          const tbl = '<div class="xl-wrap"><table class="xl-table">' + rows.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</table></div>';
+          body.innerHTML = '<div class="xl-tabs">' + tabs + '</div>' + tbl;
+          body.querySelectorAll('.xl-tab').forEach(b => { b.onclick = () => renderSheet(b.dataset.sh); });
+        }
+        renderSheet(names[0]);
+      } catch (e) {
+        body.innerHTML = '<p style="color:#e03c31;">No se pudo previsualizar. Descarga el archivo Excel abajo.</p>';
+      }
+    }
+    function closeLb() { document.getElementById('lb').classList.remove('open'); }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+  </script>
+</body>
+</html>
