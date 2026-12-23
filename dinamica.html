@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundamentos de Dinámica (100000A02E) — Sílabo y Actividades | Alejandro José Felipe Huaranga Alan</title>
+  <meta name="description" content="Curso de Fundamentos de Dinámica (UTP - Ingeniería Civil): Sílabo oficial y actividades resueltas por unidad (S03, S04, S08, S10, S17) por Alejandro José Felipe Huaranga Alan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --dark: #0b0e14; --white: #ffffff; --gray-bg: #f6f7f9; --gray-line: #dde2e8;
+      --ink: #0b0e14; --ink-2: #2d3440; --muted: #5a6370; --accent: #0b3d91;
+      --accent-bright: #1a66ff; --signal: #e03c31; --emerald: #059669;
+      --mono: 'DM Mono', Consolas, monospace; --sans: 'Public Sans', 'Inter', 'Segoe UI', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    section[id], div[id] { scroll-margin-top: 74px; }
+    body { margin: 0; font-family: var(--sans); background: var(--white); color: var(--ink); line-height: 1.55; overflow-x: clip; }
+
+    nav { position: sticky; top: 0; z-index: 200; background: #000; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.14); padding: 0 3vw; height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .back-link { color: #fff; text-decoration: none; font-weight: 700; font-size: 13.5px; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; padding: 6px 12px; border: 1px solid rgba(255,255,255,0.22); border-radius: 4px; }
+    .back-link:hover { background: rgba(255,255,255,0.12); border-color: #fff; }
+    .nav-course { font-family: var(--mono); font-size: 12px; letter-spacing: 0.8px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-right { display: flex; align-items: center; gap: 18px; }
+    .nav-jump { color: #e2e8f0; text-decoration: none; font-size: 13.5px; font-weight: 600; }
+    .nav-wa { background: var(--emerald); color: #fff; text-decoration: none; font-weight: 700; font-size: 13px; padding: 7px 14px; border-radius: 4px; white-space: nowrap; }
+    @media (max-width: 820px) { .nav-jump, .nav-course { display: none; } }
+
+    .nasa-hero { position: relative; background: #0b0e14; color: #fff; overflow: hidden; padding: 58px 3vw 0; }
+    .nasa-hero-bg { position: absolute; top: -10%; left: 0; right: 0; bottom: -10%; background: url('dinamica_assets/hero_dinamica.jpg') center/cover no-repeat; opacity: 0.8; }
+    .nasa-hero-grad { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(8,12,20,0.88) 0%, rgba(8,12,20,0.56) 54%, rgba(8,12,20,0.16) 100%), linear-gradient(180deg, rgba(8,12,20,0.12) 0%, rgba(8,12,20,0.82) 100%); }
+    .nasa-hero-in { position: relative; z-index: 2; max-width: 1600px; margin: 0 auto; }
+    .hero-kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #93c5fd; margin-bottom: 12px; }
+    .nasa-hero h1 { margin: 0 0 14px; font-size: clamp(32px, 4.5vw, 54px); font-weight: 900; letter-spacing: -1.4px; line-height: 1.06; }
+    .nasa-hero-lead { margin: 0 0 34px; max-width: 760px; font-size: 16px; color: #e2e8f0; }
+
+    .hero-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; border-top: 1px solid rgba(255,255,255,0.22); padding: 20px 0 26px; }
+    @media (max-width: 900px) { .hero-strip { grid-template-columns: 1fr 1fr; gap: 14px; } }
+    @media (max-width: 600px) { .hero-strip { grid-template-columns: 1fr; } }
+    .hs-item { text-decoration: none; color: #fff; display: block; }
+    .hs-kicker { font-family: var(--mono); font-size: 10.5px; letter-spacing: 1.2px; text-transform: uppercase; color: #94a3b8; margin-bottom: 4px; }
+    .hs-title { font-size: 15.5px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .arrow-dot { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--signal); color: #fff; font-size: 11px; font-weight: 900; flex-shrink: 0; }
+    .hs-sub { font-size: 12.5px; color: #cbd5e1; margin-top: 3px; }
+
+    .main-wrap { max-width: 1600px; margin: 0 auto; padding: 36px 3vw 90px; }
+    .layout { display: grid; grid-template-columns: 1fr; gap: 44px; align-items: start; }
+    @media (min-width: 1080px) { .layout { grid-template-columns: 330px 1fr; } }
+
+    .silabo-aside { background: transparent; border: none; border-right: 1px solid var(--gray-line); padding: 4px 28px 16px 0; }
+    @media (min-width: 1080px) { .silabo-aside { position: sticky; top: 78px; } }
+    @media (max-width: 1079px) { .silabo-aside { border-right: none; border-bottom: 1px solid var(--gray-line); padding: 0 0 24px 0; } }
+    .s-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+    .s-h2 { margin: 0 0 14px; font-size: 20px; font-weight: 900; color: var(--ink); }
+    .s-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; padding: 12px 0; border-top: 1px solid var(--gray-line); border-bottom: 1px solid var(--gray-line); margin-bottom: 14px; }
+    .s-meta span { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-transform: uppercase; }
+    .s-meta strong { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .s-units { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-direction: column; gap: 11px; }
+    .s-units li { padding-bottom: 10px; border-bottom: 1px solid var(--gray-line); }
+    .s-units li:last-child { border-bottom: none; padding-bottom: 0; }
+    .u-tag { font-family: var(--mono); font-size: 10.5px; color: var(--accent); }
+    .u-name { font-size: 13.5px; font-weight: 600; color: var(--ink); margin: 2px 0; }
+    .u-desc { font-size: 12px; color: var(--muted); }
+
+    .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 2px solid var(--ink); padding-bottom: 12px; margin-bottom: 8px; }
+    .sec-kicker { font-family: var(--mono); font-size: 11.5px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 4px; }
+    .sec-h2 { margin: 0; font-size: clamp(24px, 3vw, 34px); font-weight: 900; letter-spacing: -0.7px; }
+
+    details.acc { border-bottom: 1px solid var(--gray-line); background: #fff; }
+    details.acc summary { list-style: none; cursor: pointer; padding: 18px 4px; display: flex; align-items: center; justify-content: space-between; gap: 14px; user-select: none; }
+    details.acc summary::-webkit-details-marker { display: none; }
+    .sum-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .sum-num { font-family: var(--mono); font-size: 12px; color: var(--accent); background: #eef4ff; padding: 3px 8px; border-radius: 3px; white-space: nowrap; }
+    .sum-title { font-size: 16.5px; font-weight: 500; color: #1e293b; }
+    details.acc summary:hover .sum-title { color: var(--accent-bright); }
+    .sum-meta { font-size: 12.5px; font-weight: 600; color: var(--muted); display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .sum-chev { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--gray-bg); color: var(--ink); font-size: 13px; transition: transform 0.2s; }
+    details.acc[open] .sum-chev { transform: rotate(180deg); background: var(--ink); color: #fff; }
+    .acc-body { padding: 4px 4px 28px 4px; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 16px; }
+    .doc-card { background: #fff; border: 1px solid var(--gray-line); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .doc-card:hover { border-color: var(--ink); }
+    .doc-card h4 { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: var(--ink); }
+    .doc-card span { font-size: 12px; color: var(--muted); }
+    .btns { display: flex; gap: 8px; }
+    .btn { flex: 1; text-align: center; text-decoration: none; padding: 9px 12px; border-radius: 4px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1.5px solid transparent; }
+    .btn-v { background: var(--gray-bg); color: var(--ink); border-color: #cbd5e1; }
+    .btn-d { background: var(--accent); color: #fff; }
+
+    footer { background: #000; color: #94a3b8; padding: 28px 3vw 96px; font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    footer strong { color: #fff; }
+
+    .wa-assistant { position: fixed; right: 20px; bottom: 20px; z-index: 999; display: inline-flex; align-items: center; gap: 10px; background: #0b0e14; color: #fff; text-decoration: none; padding: 10px 18px 10px 12px; border-radius: 999px; border: 1.5px solid rgba(16,185,129,0.7); box-shadow: 0 14px 34px rgba(0,0,0,0.32); }
+    .wa-avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); display: inline-flex; align-items: center; justify-content: center; font-size: 17px; position: relative; }
+    .wa-avatar::after { content: ''; position: absolute; right: 0; bottom: 0; width: 9px; height: 9px; border-radius: 50%; background: #4ade80; border: 2px solid #0b0e14; }
+    .wa-txt { display: flex; flex-direction: column; line-height: 1.2; }
+    .wa-txt strong { font-size: 13px; font-weight: 700; }
+    .wa-txt span { font-size: 11px; color: #6ee7b7; }
+    @media (max-width: 680px) {
+      nav { padding: 0 14px; height: 56px; }
+      .nav-malla-m { display: none !important; }
+      .nasa-hero { padding: 34px 16px 0; }
+      .nasa-hero h1 { font-size: 28px; }
+      .main-wrap { padding: 24px 16px 60px; }
+      .wa-assistant { padding: 8px; right: 14px; bottom: 14px; }
+      .wa-txt { display: none; }
+      .wa-avatar { width: 40px; height: 40px; font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-left">
+      <a class="back-link" href="index.html">⌂ Inicio</a>
+      <a class="back-link nav-malla-m" href="index.html#malla" style="border-color:transparent;background:transparent;">Malla Curricular</a>
+      <span class="nav-course">FUNDAMENTOS DE DINÁMICA · 100000A02E</span>
+    </div>
+    <div class="nav-right">
+      <a class="nav-jump" href="#acc-U1">U1 Partículas</a>
+      <a class="nav-jump" href="#acc-U2">U2 Sólido Rígido</a>
+      <a class="nav-jump" href="#acc-U3">U3 Energía</a>
+      <a class="nav-wa" href="https://wa.me/Huarang_Acad?text=Hola%20Alejandro%2C%20vi%20tu%20curso%20de%20Fundamentos%20de%20Din%C3%A1mica%20y%20quisiera%20consultar%20por%20una%20asesor%C3%ADa." target="_blank" rel="noopener">💬 @Huarang_Acad</a>
+    </div>
+  </nav>
+
+  <header class="nasa-hero">
+    <div class="nasa-hero-bg"></div>
+    <div class="nasa-hero-grad"></div>
+    <div class="nasa-hero-in">
+      <div class="hero-kicker">5TO CICLO · UTP INGENIERÍA CIVIL · CÓDIGO 100000A02E</div>
+      <h1>Fundamentos de Dinámica</h1>
+      <p class="nasa-hero-lead">Sílabo oficial y entregas resueltas de cinemática, cinética de partículas, sólido rígido, trabajo, energía y vibraciones ordenadas por las 4 unidades del curso.</p>
+
+      <div class="hero-strip">
+        
+        <a class="hs-item" href="#acc-U1" onclick="openAcc('acc-U1')">
+          <div class="hs-kicker">UNIDAD U1</div>
+          <div class="hs-title">Cinemática y Cinética de Partículas <span class="arrow-dot">→</span></div>
+          <div class="hs-sub">2 entregas en PDF</div>
+        </a>
+        <a class="hs-item" href="#acc-U2" onclick="openAcc('acc-U2')">
+          <div class="hs-kicker">UNIDAD U2</div>
+          <div class="hs-title">Cinemática del Sólido Rígido <span class="arrow-dot">→</span></div>
+          <div class="hs-sub">1 entrega en PDF</div>
+        </a>
+        <a class="hs-item" href="#acc-U3" onclick="openAcc('acc-U3')">
+          <div class="hs-kicker">UNIDAD U3</div>
+          <div class="hs-title">Movimiento Plano: Fuerzas, Trabajo y Energía <span class="arrow-dot">→</span></div>
+          <div class="hs-sub">1 entrega en PDF</div>
+        </a>
+        <a class="hs-item" href="#acc-U4" onclick="openAcc('acc-U4')">
+          <div class="hs-kicker">UNIDAD U4</div>
+          <div class="hs-title">Vibraciones Mecánicas y Evaluación Final <span class="arrow-dot">→</span></div>
+          <div class="hs-sub">1 entrega en PDF</div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <div class="layout">
+      <aside class="silabo-aside">
+        <div class="s-kicker">REFERENCIA OFICIAL UTP · 2026</div>
+        <h2 class="s-h2">Sílabo del Curso</h2>
+        <div class="s-meta">
+          <div><span>Código</span><strong>100000A02E</strong></div>
+          <div><span>Créditos</span><strong>4 (4 h/sem)</strong></div>
+          <div><span>Ciclo</span><strong>5to Ciclo</strong></div>
+          <div><span>Modalidad</span><strong>Virtual en vivo</strong></div>
+        </div>
+        <ul class="s-units">
+          <li><div class="u-tag">UNIDAD 1 · SEM 1–6</div><div class="u-name">Cinemática y Cinética de Partículas</div><div class="u-desc">Componentes tangencial/normal, Leyes de Newton y sistemas de partículas.</div></li>
+          <li><div class="u-tag">UNIDAD 2 · SEM 7–9</div><div class="u-name">Cinemática del Sólido Rígido</div><div class="u-desc">Traslación, rotación, movimiento plano y centro instantáneo.</div></li>
+          <li><div class="u-tag">UNIDAD 3 · SEM 10–14</div><div class="u-name">Fuerzas, Trabajo y Energía</div><div class="u-desc">Cinética del cuerpo rígido, conservación de energía y momento lineal.</div></li>
+          <li><div class="u-tag">UNIDAD 4 · SEM 15–18</div><div class="u-name">Vibraciones y Aplicaciones</div><div class="u-desc">Vibraciones libres, forzadas y problemas integradores.</div></li>
+        </ul>
+        <div style="display:flex;gap:8px;">
+          <a class="btn btn-v" href="dinamica_assets/Silabo_Fundamentos_Dinamica_UTP.pdf" target="_blank">Ver Sílabo</a>
+          <a class="btn btn-d" href="dinamica_assets/Silabo_Fundamentos_Dinamica_UTP.pdf" download>Descargar</a>
+        </div>
+      </aside>
+
+      <section>
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">ENTREGAS Y EJERCICIOS RESUELTOS</span>
+            <h2 class="sec-h2">Actividades por Unidad</h2>
+          </div>
+          <span style="font-family:var(--mono);font-size:12px;color:var(--muted);">4 UNIDADES · 5 PDFS</span>
+        </div>
+
+        
+        <details class="acc" open id="acc-U1">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">U1</span>
+              <span class="sum-title">Cinemática y Cinética de Partículas (Sem 1–6)</span>
+            </div>
+            <span class="sum-meta">2 archivos <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="cards-grid">
+              
+              <article class="doc-card">
+                <div>
+                  <div style="font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-bottom:3px;">SEMANA 03</div>
+                  <h4>Actividad Semana 03 — Cinemática y Dinámica de Partículas</h4>
+                  <span>PDF · 0.73 MB</span>
+                </div>
+                <div class="btns">
+                  <a class="btn btn-v" href="pdfs/FUNDAMENTOS_DE_DINAMICA/FUNDAMENTOS_DE_DINAMICA_-_Actividad_semana_3_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                  <a class="btn btn-d" href="pdfs/FUNDAMENTOS_DE_DINAMICA/FUNDAMENTOS_DE_DINAMICA_-_Actividad_semana_3_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                </div>
+              </article>
+              <article class="doc-card">
+                <div>
+                  <div style="font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-bottom:3px;">SEMANA 04</div>
+                  <h4>Actividad Semana 04 — Ecuaciones del Movimiento y Sistemas</h4>
+                  <span>PDF · 0.95 MB</span>
+                </div>
+                <div class="btns">
+                  <a class="btn btn-v" href="pdfs/FUNDAMENTOS_DE_DINAMICA/FUNDAMENTOS_DE_DINAMICA_-_Actividad_semana_4_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                  <a class="btn btn-d" href="pdfs/FUNDAMENTOS_DE_DINAMICA/FUNDAMENTOS_DE_DINAMICA_-_Actividad_semana_4_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </details>
+        <details class="acc"  id="acc-U2">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">U2</span>
+              <span class="sum-title">Cinemática del Sólido Rígido (Sem 7–9)</span>
+            </div>
+            <span class="sum-meta">1 archivo <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="cards-grid">
+              
+              <article class="doc-card">
+                <div>
+                  <div style="font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-bottom:3px;">SEMANA 08</div>
+                  <h4>Actividad Semana 08 — Movimiento Plano y Centro Instantáneo</h4>
+                  <span>PDF · 0.81 MB</span>
+                </div>
+                <div class="btns">
+                  <a class="btn btn-v" href="pdfs/FUNDAMENTOS_DE_DINAMICA/FUNDAMENTOS_DE_DINAMICA_-_ACTIVIDAD_SEMANA_8_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                  <a class="btn btn-d" href="pdfs/FUNDAMENTOS_DE_DINAMICA/FUNDAMENTOS_DE_DINAMICA_-_ACTIVIDAD_SEMANA_8_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </details>
+        <details class="acc"  id="acc-U3">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">U3</span>
+              <span class="sum-title">Movimiento Plano: Fuerzas, Trabajo y Energía (Sem 10–14)</span>
+            </div>
+            <span class="sum-meta">1 archivo <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="cards-grid">
+              
+              <article class="doc-card">
+                <div>
+                  <div style="font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-bottom:3px;">SEMANA 10</div>
+                  <h4>Ejercicios Semana 10 — Cinética del Cuerpo Rígido</h4>
+                  <span>PDF · 2.12 MB</span>
+                </div>
+                <div class="btns">
+                  <a class="btn btn-v" href="pdfs/FUNDAMENTOS_DE_DINAMICA/FUNDAMENTOS_DE_DINAMICA_-_ejercicios_10_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                  <a class="btn btn-d" href="pdfs/FUNDAMENTOS_DE_DINAMICA/FUNDAMENTOS_DE_DINAMICA_-_ejercicios_10_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </details>
+        <details class="acc"  id="acc-U4">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">U4</span>
+              <span class="sum-title">Vibraciones Mecánicas y Evaluación Final (Sem 15–18)</span>
+            </div>
+            <span class="sum-meta">1 archivo <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="cards-grid">
+              
+              <article class="doc-card">
+                <div>
+                  <div style="font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-bottom:3px;">SEMANA 17</div>
+                  <h4>Actividad Semana 17 — Integración de Dinámica Estructural</h4>
+                  <span>PDF · 1.78 MB</span>
+                </div>
+                <div class="btns">
+                  <a class="btn btn-v" href="pdfs/FUNDAMENTOS_DE_DINAMICA/FUNDAMENTOS_DE_DINAMICA_-_ACTIVIDAD_SEMANA_17_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                  <a class="btn btn-d" href="pdfs/FUNDAMENTOS_DE_DINAMICA/FUNDAMENTOS_DE_DINAMICA_-_ACTIVIDAD_SEMANA_17_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div><strong>Alejandro José Felipe Huaranga Alan</strong> · Ingeniería Civil (UTP)</div>
+    <div>Material 100% gratuito · <a href="index.html#malla" style="color:#93c5fd;text-decoration:none;">Volver a la Malla Curricular →</a></div>
+  </footer>
+
+  <a class="wa-assistant" href="https://wa.me/Huarang_Acad?text=Hola%20Alejandro%2C%20vi%20tu%20curso%20de%20Fundamentos%20de%20Din%C3%A1mica%20y%20quisiera%20consultar%20por%20una%20asesor%C3%ADa." target="_blank" rel="noopener">
+    <span class="wa-avatar">💬</span>
+    <span class="wa-txt"><strong>¿Necesitas ayuda en Dinámica?</strong><span>WhatsApp · @Huarang_Acad</span></span>
+  </a>
+
+  <script>
+    const accItems = [...document.querySelectorAll('details.acc')];
+    accItems.forEach(d => {
+      d.addEventListener('toggle', () => {
+        if (d.open) accItems.forEach(other => { if (other !== d && other.open) other.open = false; });
+      });
+    });
+    function openAcc(id) { const el = document.getElementById(id); if (el) el.open = true; }
+  </script>
+</body>
+</html>
