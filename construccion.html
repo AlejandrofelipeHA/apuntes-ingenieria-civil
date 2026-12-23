@@ -92,13 +92,41 @@
     .acc-body { padding: 4px 4px 28px 4px; }
 
     .note-box { background: var(--gray-bg); border-left: 4px solid var(--accent); padding: 14px 16px; color: var(--ink-2); font-size: 14px; margin-bottom: 16px; }
-    .data-list { display: flex; flex-wrap: wrap; gap: 9px; }
-    .data-pill { display: inline-flex; align-items: stretch; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 5px; overflow: hidden; }
-    .data-pill:hover { border-color: var(--accent-bright); }
-    .dp-view { background: transparent; border: none; color: var(--ink); text-decoration: none; font-family: var(--sans); font-size: 13px; font-weight: 700; padding: 9px 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
-    .dp-view:hover { background: #f0f6ff; color: var(--accent); }
-    .dp-dl { display: inline-flex; align-items: center; justify-content: center; padding: 0 12px; color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 800; border-left: 1px solid #cbd5e1; background: var(--gray-bg); }
-    .dp-dl:hover { background: var(--accent); color: #fff; }
+    .et-group { margin-bottom: 22px; }
+    .et-group:last-child { margin-bottom: 0; }
+    .et-g-title {
+      font-family: var(--mono); font-size: 11.5px; font-weight: 500; text-transform: uppercase;
+      letter-spacing: 1px; color: var(--accent); margin: 0 0 8px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .et-list { border-top: 1px solid var(--gray-line); }
+    .et-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 11px 6px; border-bottom: 1px solid var(--gray-line); transition: background 0.12s;
+    }
+    .et-row:hover { background: var(--gray-bg); }
+    .et-row-l { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; }
+    .et-badge {
+      font-family: var(--mono); font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 3px; flex-shrink: 0;
+    }
+    .et-badge.pdf { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .et-badge.xl { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .et-name { font-size: 14px; font-weight: 500; color: var(--ink); }
+    .et-sz { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+    .et-row-r { display: flex; gap: 6px; flex-shrink: 0; }
+    .et-btn {
+      text-decoration: none; font-family: var(--sans); font-size: 12.5px; font-weight: 700;
+      padding: 6px 12px; border-radius: 4px; cursor: pointer; border: 1px solid transparent; white-space: nowrap;
+    }
+    .et-btn-v { background: #fff; color: var(--ink); border-color: #cbd5e1; }
+    .et-btn-v:hover { border-color: var(--ink); background: var(--gray-bg); }
+    .et-btn-d { background: var(--accent); color: #fff; }
+    .et-btn-d:hover { background: #082d6e; }
+    @media (max-width: 680px) {
+      .et-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .et-row-r { width: 100%; }
+      .et-btn { flex: 1; text-align: center; }
+    }
 
     .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
     .doc-card { background: #fff; border: 1px solid var(--gray-line); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.15s, transform 0.15s; }
@@ -276,21 +304,86 @@
             <div class="note-box">
               Expediente Técnico real usado como base en las tareas semanales del curso (<strong>IE N° 40205 Manuel Benito Linares Arenas — Arequipa</strong>). Aquí tienes los documentos técnicos principales con <strong>visor de Excel integrado</strong>. Si necesitas el expediente completo en Drive (planos DWG, metrados completos y cotizaciones, ~550 MB), pídelo por WhatsApp.
             </div>
-            <div class="data-list">
-              <span class="data-pill"><a class="dp-view" href="construccion_assets/expediente/01_Costo_Total_Inversion.pdf" target="_blank">📄 Costo Total de Inversión (Directos + Indirectos) (52 KB)</a><a class="dp-dl" href="construccion_assets/expediente/01_Costo_Total_Inversion.pdf" download title="Descargar">⬇</a></span>
-              <span class="data-pill"><button type="button" class="dp-view" onclick="openExcelViewer('construccion_assets/expediente/02_Gastos_Generales_Obra.xlsx', 'Gastos Generales de Obra (Excel)')">📊 Ver Excel · Gastos Generales de Obra (Excel)</button><a class="dp-dl" href="construccion_assets/expediente/02_Gastos_Generales_Obra.xlsx" download title="Descargar (85 KB)">⬇</a></span>
-              <span class="data-pill"><a class="dp-view" href="construccion_assets/expediente/03_Resumen_Presupuesto_Comp1.pdf" target="_blank">📄 Resumen de Presupuesto — Infraestructura Educativa (41 KB)</a><a class="dp-dl" href="construccion_assets/expediente/03_Resumen_Presupuesto_Comp1.pdf" download title="Descargar">⬇</a></span>
-              <span class="data-pill"><a class="dp-view" href="construccion_assets/expediente/04_Presupuesto_Detallado_Comp1.pdf" target="_blank">📄 Presupuesto Detallado por Partidas (134 KB)</a><a class="dp-dl" href="construccion_assets/expediente/04_Presupuesto_Detallado_Comp1.pdf" download title="Descargar">⬇</a></span>
-              <span class="data-pill"><button type="button" class="dp-view" onclick="openExcelViewer('construccion_assets/expediente/05_Relacion_Insumos_Obra.xlsx', 'Relación de Insumos de Obra (Excel)')">📊 Ver Excel · Relación de Insumos de Obra (Excel)</button><a class="dp-dl" href="construccion_assets/expediente/05_Relacion_Insumos_Obra.xlsx" download title="Descargar (49 KB)">⬇</a></span>
-              <span class="data-pill"><a class="dp-view" href="construccion_assets/expediente/06_Relacion_Equipo_Minimo.pdf" target="_blank">📄 Relación de Equipo Mínimo (47 KB)</a><a class="dp-dl" href="construccion_assets/expediente/06_Relacion_Equipo_Minimo.pdf" download title="Descargar">⬇</a></span>
-              <span class="data-pill"><a class="dp-view" href="construccion_assets/expediente/07_Formula_Polinomica_Arquitectura.pdf" target="_blank">📄 Fórmula Polinómica — Arquitectura (15 KB)</a><a class="dp-dl" href="construccion_assets/expediente/07_Formula_Polinomica_Arquitectura.pdf" download title="Descargar">⬇</a></span>
-              <span class="data-pill"><a class="dp-view" href="construccion_assets/expediente/08_Formula_Polinomica_Estructuras.pdf" target="_blank">📄 Fórmula Polinómica — Estructuras (15 KB)</a><a class="dp-dl" href="construccion_assets/expediente/08_Formula_Polinomica_Estructuras.pdf" download title="Descargar">⬇</a></span>
-              <span class="data-pill"><a class="dp-view" href="construccion_assets/expediente/09_Cronograma_Valorizado_A3.pdf" target="_blank">📄 Cronograma Valorizado de Obra (A3) (245 KB)</a><a class="dp-dl" href="construccion_assets/expediente/09_Cronograma_Valorizado_A3.pdf" download title="Descargar">⬇</a></span>
-              <span class="data-pill"><a class="dp-view" href="construccion_assets/expediente/10_Curva_S_Avance_Obra.pdf" target="_blank">📄 Curva S de Avance Programado (67 KB)</a><a class="dp-dl" href="construccion_assets/expediente/10_Curva_S_Avance_Obra.pdf" download title="Descargar">⬇</a></span>
-              <span class="data-pill"><a class="dp-view" href="construccion_assets/expediente/11_Diagrama_Gantt_Ejecucion.pdf" target="_blank">📄 Cronograma de Ejecución de Obra (Gantt) (495 KB)</a><a class="dp-dl" href="construccion_assets/expediente/11_Diagrama_Gantt_Ejecucion.pdf" download title="Descargar">⬇</a></span>
-              <span class="data-pill"><a class="dp-view" href="construccion_assets/expediente/12_Tiempos_de_Programacion.pdf" target="_blank">📄 Tiempos de Programación (134 KB)</a><a class="dp-dl" href="construccion_assets/expediente/12_Tiempos_de_Programacion.pdf" download title="Descargar">⬇</a></span>
-              <span class="data-pill"><button type="button" class="dp-view" onclick="openExcelViewer('construccion_assets/expediente/13_Metrado_Estructuras_Losa_Cobertura.xlsx', 'Metrado Estructuras — Losa y Cobertura (Excel)')">📊 Ver Excel · Metrado Estructuras — Losa y Cobertura (Excel)</button><a class="dp-dl" href="construccion_assets/expediente/13_Metrado_Estructuras_Losa_Cobertura.xlsx" download title="Descargar (99 KB)">⬇</a></span>
-              <span class="data-pill"><button type="button" class="dp-view" onclick="openExcelViewer('construccion_assets/expediente/14_Metrado_Estructuras_Obras_Exteriores.xlsx', 'Metrado Estructuras — Obras Exteriores (Excel)')">📊 Ver Excel · Metrado Estructuras — Obras Exteriores (Excel)</button><a class="dp-dl" href="construccion_assets/expediente/14_Metrado_Estructuras_Obras_Exteriores.xlsx" download title="Descargar (855 KB)">⬇</a></span>
+            
+            <div class="et-group">
+              <h4 class="et-g-title">A. Costos, Presupuesto e Insumos</h4>
+              <div class="et-list">
+                
+    <div class="et-row">
+      <div class="et-row-l"><span class="et-badge pdf">PDF</span><span class="et-name">Costo Total de Inversión (Costos Directos + Indirectos)</span><span class="et-sz">52 KB</span></div>
+      <div class="et-row-r"><a class="et-btn et-btn-v" href="construccion_assets/expediente/01_Costo_Total_Inversion.pdf" target="_blank">Ver PDF</a><a class="et-btn et-btn-d" href="construccion_assets/expediente/01_Costo_Total_Inversion.pdf" download>Descargar</a></div>
+    </div>
+    <div class="et-row">
+      <div class="et-row-l"><span class="et-badge xl">EXCEL</span><span class="et-name">Gastos Generales de Obra</span><span class="et-sz">85 KB</span></div>
+      <div class="et-row-r"><button type="button" class="et-btn et-btn-v" onclick="openExcelViewer('construccion_assets/expediente/02_Gastos_Generales_Obra.xlsx', 'Gastos Generales de Obra')">Ver Excel</button><a class="et-btn et-btn-d" href="construccion_assets/expediente/02_Gastos_Generales_Obra.xlsx" download>Descargar</a></div>
+    </div>
+    <div class="et-row">
+      <div class="et-row-l"><span class="et-badge pdf">PDF</span><span class="et-name">Resumen de Presupuesto — Infraestructura Educativa</span><span class="et-sz">41 KB</span></div>
+      <div class="et-row-r"><a class="et-btn et-btn-v" href="construccion_assets/expediente/03_Resumen_Presupuesto_Comp1.pdf" target="_blank">Ver PDF</a><a class="et-btn et-btn-d" href="construccion_assets/expediente/03_Resumen_Presupuesto_Comp1.pdf" download>Descargar</a></div>
+    </div>
+    <div class="et-row">
+      <div class="et-row-l"><span class="et-badge pdf">PDF</span><span class="et-name">Presupuesto Detallado por Partidas</span><span class="et-sz">134 KB</span></div>
+      <div class="et-row-r"><a class="et-btn et-btn-v" href="construccion_assets/expediente/04_Presupuesto_Detallado_Comp1.pdf" target="_blank">Ver PDF</a><a class="et-btn et-btn-d" href="construccion_assets/expediente/04_Presupuesto_Detallado_Comp1.pdf" download>Descargar</a></div>
+    </div>
+    <div class="et-row">
+      <div class="et-row-l"><span class="et-badge xl">EXCEL</span><span class="et-name">Relación de Insumos de Obra</span><span class="et-sz">49 KB</span></div>
+      <div class="et-row-r"><button type="button" class="et-btn et-btn-v" onclick="openExcelViewer('construccion_assets/expediente/05_Relacion_Insumos_Obra.xlsx', 'Relación de Insumos de Obra')">Ver Excel</button><a class="et-btn et-btn-d" href="construccion_assets/expediente/05_Relacion_Insumos_Obra.xlsx" download>Descargar</a></div>
+    </div>
+              </div>
+            </div>
+            <div class="et-group">
+              <h4 class="et-g-title">B. Fórmulas Polinómicas y Equipo Mínimo</h4>
+              <div class="et-list">
+                
+    <div class="et-row">
+      <div class="et-row-l"><span class="et-badge pdf">PDF</span><span class="et-name">Fórmula Polinómica — Arquitectura</span><span class="et-sz">15 KB</span></div>
+      <div class="et-row-r"><a class="et-btn et-btn-v" href="construccion_assets/expediente/07_Formula_Polinomica_Arquitectura.pdf" target="_blank">Ver PDF</a><a class="et-btn et-btn-d" href="construccion_assets/expediente/07_Formula_Polinomica_Arquitectura.pdf" download>Descargar</a></div>
+    </div>
+    <div class="et-row">
+      <div class="et-row-l"><span class="et-badge pdf">PDF</span><span class="et-name">Fórmula Polinómica — Estructuras</span><span class="et-sz">15 KB</span></div>
+      <div class="et-row-r"><a class="et-btn et-btn-v" href="construccion_assets/expediente/08_Formula_Polinomica_Estructuras.pdf" target="_blank">Ver PDF</a><a class="et-btn et-btn-d" href="construccion_assets/expediente/08_Formula_Polinomica_Estructuras.pdf" download>Descargar</a></div>
+    </div>
+    <div class="et-row">
+      <div class="et-row-l"><span class="et-badge pdf">PDF</span><span class="et-name">Relación de Equipo Mínimo</span><span class="et-sz">47 KB</span></div>
+      <div class="et-row-r"><a class="et-btn et-btn-v" href="construccion_assets/expediente/06_Relacion_Equipo_Minimo.pdf" target="_blank">Ver PDF</a><a class="et-btn et-btn-d" href="construccion_assets/expediente/06_Relacion_Equipo_Minimo.pdf" download>Descargar</a></div>
+    </div>
+              </div>
+            </div>
+            <div class="et-group">
+              <h4 class="et-g-title">C. Programación y Cronogramas de Obra</h4>
+              <div class="et-list">
+                
+    <div class="et-row">
+      <div class="et-row-l"><span class="et-badge pdf">PDF</span><span class="et-name">Cronograma de Ejecución de Obra (Gantt)</span><span class="et-sz">495 KB</span></div>
+      <div class="et-row-r"><a class="et-btn et-btn-v" href="construccion_assets/expediente/11_Diagrama_Gantt_Ejecucion.pdf" target="_blank">Ver PDF</a><a class="et-btn et-btn-d" href="construccion_assets/expediente/11_Diagrama_Gantt_Ejecucion.pdf" download>Descargar</a></div>
+    </div>
+    <div class="et-row">
+      <div class="et-row-l"><span class="et-badge pdf">PDF</span><span class="et-name">Tiempos de Programación</span><span class="et-sz">134 KB</span></div>
+      <div class="et-row-r"><a class="et-btn et-btn-v" href="construccion_assets/expediente/12_Tiempos_de_Programacion.pdf" target="_blank">Ver PDF</a><a class="et-btn et-btn-d" href="construccion_assets/expediente/12_Tiempos_de_Programacion.pdf" download>Descargar</a></div>
+    </div>
+    <div class="et-row">
+      <div class="et-row-l"><span class="et-badge pdf">PDF</span><span class="et-name">Cronograma Valorizado de Obra (A3)</span><span class="et-sz">245 KB</span></div>
+      <div class="et-row-r"><a class="et-btn et-btn-v" href="construccion_assets/expediente/09_Cronograma_Valorizado_A3.pdf" target="_blank">Ver PDF</a><a class="et-btn et-btn-d" href="construccion_assets/expediente/09_Cronograma_Valorizado_A3.pdf" download>Descargar</a></div>
+    </div>
+    <div class="et-row">
+      <div class="et-row-l"><span class="et-badge pdf">PDF</span><span class="et-name">Curva S de Avance Programado</span><span class="et-sz">67 KB</span></div>
+      <div class="et-row-r"><a class="et-btn et-btn-v" href="construccion_assets/expediente/10_Curva_S_Avance_Obra.pdf" target="_blank">Ver PDF</a><a class="et-btn et-btn-d" href="construccion_assets/expediente/10_Curva_S_Avance_Obra.pdf" download>Descargar</a></div>
+    </div>
+              </div>
+            </div>
+            <div class="et-group">
+              <h4 class="et-g-title">D. Metrados de Estructuras (Excel)</h4>
+              <div class="et-list">
+                
+    <div class="et-row">
+      <div class="et-row-l"><span class="et-badge xl">EXCEL</span><span class="et-name">Metrado Estructuras — Losa y Cobertura</span><span class="et-sz">99 KB</span></div>
+      <div class="et-row-r"><button type="button" class="et-btn et-btn-v" onclick="openExcelViewer('construccion_assets/expediente/13_Metrado_Estructuras_Losa_Cobertura.xlsx', 'Metrado Estructuras — Losa y Cobertura')">Ver Excel</button><a class="et-btn et-btn-d" href="construccion_assets/expediente/13_Metrado_Estructuras_Losa_Cobertura.xlsx" download>Descargar</a></div>
+    </div>
+    <div class="et-row">
+      <div class="et-row-l"><span class="et-badge xl">EXCEL</span><span class="et-name">Metrado Estructuras — Obras Exteriores</span><span class="et-sz">855 KB</span></div>
+      <div class="et-row-r"><button type="button" class="et-btn et-btn-v" onclick="openExcelViewer('construccion_assets/expediente/14_Metrado_Estructuras_Obras_Exteriores.xlsx', 'Metrado Estructuras — Obras Exteriores')">Ver Excel</button><a class="et-btn et-btn-d" href="construccion_assets/expediente/14_Metrado_Estructuras_Obras_Exteriores.xlsx" download>Descargar</a></div>
+    </div>
+              </div>
             </div>
           </div>
         </details>
