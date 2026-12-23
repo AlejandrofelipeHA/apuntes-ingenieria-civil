@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Construcción (100000A01E) — PCs, Examen Final, Expediente Técnico y Tareas | Alejandro José Felipe Huaranga Alan</title>
+  <meta name="description" content="Curso completo de Construcción (UTP - Ingeniería Civil): Sílabo oficial, PC01, PC02, PC03, Examen Final, Expediente Técnico de obra educativa en Arequipa, Plano A2 y Tareas S01–S15 por Alejandro José Felipe Huaranga Alan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+  <style>
+    :root {
+      --dark: #0b0e14; --white: #ffffff; --gray-bg: #f6f7f9; --gray-line: #dde2e8;
+      --ink: #0b0e14; --ink-2: #2d3440; --muted: #5a6370; --accent: #0b3d91;
+      --accent-bright: #1a66ff; --signal: #e03c31; --emerald: #059669;
+      --mono: 'DM Mono', Consolas, monospace; --sans: 'Public Sans', 'Inter', 'Segoe UI', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    section[id], div[id] { scroll-margin-top: 74px; }
+    body { margin: 0; font-family: var(--sans); background: var(--white); color: var(--ink); line-height: 1.55; overflow-x: clip; }
+
+    nav { position: sticky; top: 0; z-index: 200; background: #000; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.14); padding: 0 3vw; height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .back-link { color: #fff; text-decoration: none; font-weight: 700; font-size: 13.5px; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; padding: 6px 12px; border: 1px solid rgba(255,255,255,0.22); border-radius: 4px; }
+    .back-link:hover { background: rgba(255,255,255,0.12); border-color: #fff; }
+    .nav-course { font-family: var(--mono); font-size: 12px; letter-spacing: 0.8px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-right { display: flex; align-items: center; gap: 18px; }
+    .nav-jump { color: #e2e8f0; text-decoration: none; font-size: 13.5px; font-weight: 600; }
+    .nav-wa { background: var(--emerald); color: #fff; text-decoration: none; font-weight: 700; font-size: 13px; padding: 7px 14px; border-radius: 4px; white-space: nowrap; }
+    @media (max-width: 820px) { .nav-jump, .nav-course { display: none; } }
+
+    .nasa-hero { position: relative; background: #0b0e14; color: #fff; overflow: hidden; padding: 58px 3vw 0; }
+    .nasa-hero-bg { position: absolute; top: -10%; left: 0; right: 0; bottom: -10%; background: url('construccion_assets/hero_construccion.jpg') center/cover no-repeat; opacity: 0.8; }
+    .nasa-hero-grad { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(8,12,20,0.88) 0%, rgba(8,12,20,0.56) 54%, rgba(8,12,20,0.16) 100%), linear-gradient(180deg, rgba(8,12,20,0.12) 0%, rgba(8,12,20,0.82) 100%); }
+    .nasa-hero-in { position: relative; z-index: 2; max-width: 1600px; margin: 0 auto; }
+    .hero-kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #93c5fd; margin-bottom: 12px; }
+    .nasa-hero h1 { margin: 0 0 14px; font-size: clamp(32px, 4.5vw, 54px); font-weight: 900; letter-spacing: -1.4px; line-height: 1.06; }
+    .nasa-hero-lead { margin: 0 0 34px; max-width: 780px; font-size: 16px; color: #e2e8f0; }
+
+    .hero-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; border-top: 1px solid rgba(255,255,255,0.22); padding: 20px 0 26px; }
+    @media (max-width: 820px) { .hero-strip { grid-template-columns: 1fr; gap: 14px; } }
+    .hs-item { text-decoration: none; color: #fff; display: block; }
+    .hs-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: #94a3b8; margin-bottom: 5px; }
+    .hs-title { font-size: 17px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 9px; }
+    .arrow-dot { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--signal); color: #fff; font-size: 12px; font-weight: 900; flex-shrink: 0; }
+    .hs-sub { font-size: 13px; color: #cbd5e1; margin-top: 3px; }
+
+    .finder-bar { background: var(--gray-bg); border-bottom: 1px solid var(--gray-line); padding: 14px 3vw; }
+    .finder-in { max-width: 1600px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .finder-search { flex: 1; min-width: 240px; max-width: 460px; padding: 10px 14px; font-size: 14px; font-family: var(--sans); background: #fff; color: var(--ink); border: 1.5px solid #cbd5e1; border-radius: 6px; outline: none; }
+    .finder-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fpill { background: #fff; border: 1px solid #cbd5e1; color: var(--ink-2); padding: 8px 13px; border-radius: 4px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .fpill.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+    .main-wrap { max-width: 1600px; margin: 0 auto; padding: 36px 3vw 90px; }
+    .layout { display: grid; grid-template-columns: 1fr; gap: 44px; align-items: start; }
+    @media (min-width: 1080px) { .layout { grid-template-columns: 330px 1fr; } }
+
+    .silabo-aside { background: transparent; border: none; border-right: 1px solid var(--gray-line); padding: 4px 28px 16px 0; }
+    @media (min-width: 1080px) { .silabo-aside { position: sticky; top: 78px; } }
+    @media (max-width: 1079px) { .silabo-aside { border-right: none; border-bottom: 1px solid var(--gray-line); padding: 0 0 24px 0; } }
+    .s-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+    .s-h2 { margin: 0 0 14px; font-size: 20px; font-weight: 900; color: var(--ink); }
+    .s-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; padding: 12px 0; border-top: 1px solid var(--gray-line); border-bottom: 1px solid var(--gray-line); margin-bottom: 14px; }
+    .s-meta span { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-transform: uppercase; }
+    .s-meta strong { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .s-eval { font-size: 12.5px; color: var(--ink-2); background: var(--gray-bg); border-left: 3px solid var(--accent); padding: 10px 12px; margin-bottom: 16px; }
+    .s-units { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-direction: column; gap: 11px; }
+    .s-units li { padding-bottom: 10px; border-bottom: 1px solid var(--gray-line); }
+    .s-units li:last-child { border-bottom: none; padding-bottom: 0; }
+    .u-tag { font-family: var(--mono); font-size: 10.5px; color: var(--accent); }
+    .u-name { font-size: 13.5px; font-weight: 600; color: var(--ink); margin: 2px 0; }
+    .u-desc { font-size: 12px; color: var(--muted); }
+
+    .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 2px solid var(--ink); padding-bottom: 12px; margin-bottom: 8px; }
+    .sec-kicker { font-family: var(--mono); font-size: 11.5px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 4px; }
+    .sec-h2 { margin: 0; font-size: clamp(24px, 3vw, 34px); font-weight: 900; letter-spacing: -0.7px; }
+
+    details.acc { border-bottom: 1px solid var(--gray-line); background: #fff; }
+    details.acc.hidden-by-filter { display: none; }
+    details.acc summary { list-style: none; cursor: pointer; padding: 18px 4px; display: flex; align-items: center; justify-content: space-between; gap: 14px; user-select: none; }
+    details.acc summary::-webkit-details-marker { display: none; }
+    .sum-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .sum-num { font-family: var(--mono); font-size: 12px; color: var(--accent); background: #eef4ff; padding: 3px 8px; border-radius: 3px; white-space: nowrap; }
+    .sum-title { font-size: 16.5px; font-weight: 500; color: #1e293b; }
+    details.acc summary:hover .sum-title { color: var(--accent-bright); }
+    .sum-meta { font-size: 12.5px; font-weight: 600; color: var(--muted); display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .sum-chev { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--gray-bg); color: var(--ink); font-size: 13px; transition: transform 0.2s; }
+    details.acc[open] .sum-chev { transform: rotate(180deg); background: var(--ink); color: #fff; }
+    .acc-body { padding: 4px 4px 28px 4px; }
+
+    .note-box { background: var(--gray-bg); border-left: 4px solid var(--accent); padding: 14px 16px; color: var(--ink-2); font-size: 14px; margin-bottom: 16px; }
+    .data-list { display: flex; flex-wrap: wrap; gap: 9px; }
+    .data-pill { display: inline-flex; align-items: stretch; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 5px; overflow: hidden; }
+    .data-pill:hover { border-color: var(--accent-bright); }
+    .dp-view { background: transparent; border: none; color: var(--ink); text-decoration: none; font-family: var(--sans); font-size: 13px; font-weight: 700; padding: 9px 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+    .dp-view:hover { background: #f0f6ff; color: var(--accent); }
+    .dp-dl { display: inline-flex; align-items: center; justify-content: center; padding: 0 12px; color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 800; border-left: 1px solid #cbd5e1; background: var(--gray-bg); }
+    .dp-dl:hover { background: var(--accent); color: #fff; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+    .doc-card { background: #fff; border: 1px solid var(--gray-line); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.15s, transform 0.15s; }
+    .doc-card:hover { border-color: var(--ink); transform: translateY(-2px); }
+    .doc-thumb { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-bottom: 1px solid var(--gray-line); cursor: zoom-in; }
+    .doc-card-b { padding: 15px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 12px; }
+    .doc-card h4 { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+    .doc-card span { font-size: 12px; color: var(--muted); }
+    .btns { display: flex; gap: 8px; }
+    .btn { flex: 1; text-align: center; text-decoration: none; padding: 9px 12px; border-radius: 4px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1.5px solid transparent; }
+    .btn-v { background: var(--gray-bg); color: var(--ink); border-color: #cbd5e1; }
+    .btn-d { background: var(--accent); color: #fff; }
+
+    .lb { position: fixed; inset: 0; z-index: 3000; background: rgba(11,14,20,0.85); display: none; align-items: center; justify-content: center; padding: 18px; backdrop-filter: blur(6px); }
+    .lb.open { display: flex; }
+    .lb-in { background: #fff; color: var(--ink); border-radius: 8px; max-width: 1320px; width: 100%; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; }
+    .lb-h { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; background: var(--dark); color: #fff; }
+    .lb-h h3 { margin: 0; font-size: 15.5px; }
+    .lb-x { background: rgba(255,255,255,0.14); color: #fff; border: none; width: 32px; height: 32px; border-radius: 4px; cursor: pointer; }
+    .lb-m { flex: 1; overflow: auto; background: #fff; padding: 18px; }
+    .lb-m.img-mode { background: #0b0e14; display: flex; align-items: center; justify-content: center; }
+    .lb-m img { max-width: 100%; max-height: 75vh; }
+    .lb-f { padding: 12px 20px; background: var(--gray-bg); border-top: 1px solid var(--gray-line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .xl-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .xl-tab { background: var(--gray-bg); border: 1px solid #cbd5e1; color: var(--ink-2); padding: 6px 14px; border-radius: 4px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .xl-tab.active { background: #107c41; border-color: #107c41; color: #fff; }
+    .xl-wrap { overflow: auto; border: 1px solid #cbd5e1; border-radius: 4px; max-height: 64vh; }
+    .xl-table { border-collapse: collapse; width: 100%; font-size: 13px; }
+    .xl-table td { border: 1px solid #e2e8f0; padding: 7px 11px; text-align: left; white-space: nowrap; }
+    .xl-table tr:first-child td { background: #f1f5f9; font-weight: 800; position: sticky; top: 0; border-bottom: 2px solid #94a3b8; }
+
+    footer { background: #000; color: #94a3b8; padding: 28px 3vw 96px; font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    footer strong { color: #fff; }
+
+    .wa-assistant { position: fixed; right: 20px; bottom: 20px; z-index: 999; display: inline-flex; align-items: center; gap: 10px; background: #0b0e14; color: #fff; text-decoration: none; padding: 10px 18px 10px 12px; border-radius: 999px; border: 1.5px solid rgba(16,185,129,0.7); box-shadow: 0 14px 34px rgba(0,0,0,0.32); }
+    .wa-avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); display: inline-flex; align-items: center; justify-content: center; font-size: 17px; position: relative; }
+    .wa-avatar::after { content: ''; position: absolute; right: 0; bottom: 0; width: 9px; height: 9px; border-radius: 50%; background: #4ade80; border: 2px solid #0b0e14; }
+    .wa-txt { display: flex; flex-direction: column; line-height: 1.2; }
+    .wa-txt strong { font-size: 13px; font-weight: 700; }
+    .wa-txt span { font-size: 11px; color: #6ee7b7; }
+    @media (max-width: 680px) {
+      nav { padding: 0 14px; height: 56px; }
+      .nav-malla-m { display: none !important; }
+      .nasa-hero { padding: 34px 16px 0; }
+      .nasa-hero h1 { font-size: 28px; }
+      .finder-bar { padding: 12px 16px; }
+      .finder-search { min-width: 100%; }
+      .main-wrap { padding: 24px 16px 60px; }
+      .wa-assistant { padding: 8px; right: 14px; bottom: 14px; }
+      .wa-txt { display: none; }
+      .wa-avatar { width: 40px; height: 40px; font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-left">
+      <a class="back-link" href="index.html">⌂ Inicio</a>
+      <a class="back-link nav-malla-m" href="index.html#malla" style="border-color:transparent;background:transparent;">Malla Curricular</a>
+      <span class="nav-course">CONSTRUCCIÓN · 100000A01E</span>
+    </div>
+    <div class="nav-right">
+      <a class="nav-jump" href="#acc-ex">PCs y Final</a>
+      <a class="nav-jump" href="#acc-et">Expediente Técnico</a>
+      <a class="nav-jump" href="#acc-ta">Tareas S01–S15</a>
+      <a class="nav-wa" href="https://wa.me/Huarang_Acad?text=Hola%20Alejandro%2C%20vi%20tu%20curso%20de%20Construcci%C3%B3n%20(PCs%2C%20Examen%20Final%20y%20Expediente%20T%C3%A9cnico)%20y%20quisiera%20consultar%20por%20una%20asesor%C3%ADa." target="_blank" rel="noopener">💬 @Huarang_Acad</a>
+    </div>
+  </nav>
+
+  <header class="nasa-hero">
+    <div class="nasa-hero-bg"></div>
+    <div class="nasa-hero-grad"></div>
+    <div class="nasa-hero-in">
+      <div class="hero-kicker">5TO CICLO · UTP INGENIERÍA CIVIL · CÓDIGO 100000A01E</div>
+      <h1>Construcción</h1>
+      <p class="nasa-hero-lead">Sílabo oficial, Prácticas Calificadas (PC1, PC2, PC3) y Examen Final, documentos clave del Expediente Técnico de obra educativa (con visor Excel), Plano A2 y las 11 Tareas Académicas semanales.</p>
+
+      <div class="hero-strip">
+        <a class="hs-item" href="#acc-ex" onclick="openAcc('acc-ex')">
+          <div class="hs-kicker">EVALUACIONES UTP</div>
+          <div class="hs-title">PC1, PC2, PC3 y Final <span class="arrow-dot">→</span></div>
+          <div class="hs-sub">4 evaluaciones en PDF listas para practicar</div>
+        </a>
+        <a class="hs-item" href="#acc-et" onclick="openAcc('acc-et')">
+          <div class="hs-kicker">OBRA REAL DE REFERENCIA</div>
+          <div class="hs-title">Expediente Técnico (14) <span class="arrow-dot">→</span></div>
+          <div class="hs-sub">Presupuesto, Gantt, Curva S y Metrados Excel</div>
+        </a>
+        <a class="hs-item" href="#acc-ta" onclick="openAcc('acc-ta')">
+          <div class="hs-kicker">ENTREGABLES SEMANALES</div>
+          <div class="hs-title">Tareas S01 → S15 (11) <span class="arrow-dot">→</span></div>
+          <div class="hs-sub">Todas las tareas académicas + Plano de Vereda</div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="finder-bar">
+    <div class="finder-in">
+      <input id="cSearch" class="finder-search" type="search" placeholder="🔍 Buscar (ej. PC1, Examen Final, Gantt, Curva S, Metrado, Presupuesto, Tarea)..." />
+      <div class="finder-pills">
+        <button class="fpill active" data-filter="all">Todo</button>
+        <button class="fpill" data-filter="examenes">PCs y Final</button>
+        <button class="fpill" data-filter="expediente">Expediente Técnico</button>
+        <button class="fpill" data-filter="tareas">Tareas S01–S15</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-wrap">
+    <div class="layout">
+      <aside class="silabo-aside">
+        <div class="s-kicker">REFERENCIA OFICIAL UTP · 2026</div>
+        <h2 class="s-h2">Sílabo de Construcción</h2>
+        <div class="s-meta">
+          <div><span>Código</span><strong>100000A01E</strong></div>
+          <div><span>Créditos</span><strong>3 (3 h/sem)</strong></div>
+          <div><span>Ciclo</span><strong>5to Ciclo</strong></div>
+          <div><span>Modalidad</span><strong>Virtual en vivo</strong></div>
+        </div>
+        <div class="s-eval">
+          <strong>Evaluación:</strong><br />
+          15% PC1 + 15% PC2 + 15% PC3 + 15% PA + 40% EXFN
+        </div>
+        <ul class="s-units">
+          <li><div class="u-tag">UNIDAD 1 · SEM 1–4</div><div class="u-name">La Construcción y Edificaciones</div><div class="u-desc">Etapas de proyecto, participantes, RNE y PC1.</div></li>
+          <li><div class="u-tag">UNIDAD 2 · SEM 5–8</div><div class="u-name">Obras Provisionales y Tierras</div><div class="u-desc">Trazo, excavaciones, rellenos, entibados y PC2.</div></li>
+          <li><div class="u-tag">UNIDAD 3 · SEM 9–14</div><div class="u-name">Estructuras de Concreto</div><div class="u-desc">Concreto simple, armado, encofrados, columnas, vigas, losas y PC3.</div></li>
+          <li><div class="u-tag">UNIDAD 4 · SEM 15–18</div><div class="u-name">Arquitectura y Acabados</div><div class="u-desc">Albañilería confinada/armada, revoques, pisos, zócalos y EXFN.</div></li>
+        </ul>
+        <div style="display:flex;gap:8px;">
+          <a class="btn btn-v" href="construccion_assets/Silabo_Construccion_UTP.pdf" target="_blank">Ver Sílabo</a>
+          <a class="btn btn-d" href="construccion_assets/Silabo_Construccion_UTP.pdf" download>Descargar</a>
+        </div>
+      </aside>
+
+      <section>
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">CONTENIDO COMPLETO DEL CURSO</span>
+            <h2 class="sec-h2">Evaluaciones, Expediente y Tareas</h2>
+          </div>
+          <span style="font-family:var(--mono);font-size:12px;color:var(--muted);">4 BLOQUES ORDENADOS</span>
+        </div>
+
+        <!-- 1. EXÁMENES Y PRÁCTICAS CALIFICADAS -->
+        <details class="acc" open id="acc-ex" data-cat="examenes">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">01</span>
+              <span class="sum-title">Prácticas Calificadas (PC1, PC2, PC3) y Examen Final</span>
+            </div>
+            <span class="sum-meta">4 evaluaciones en PDF <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="cards-grid">
+              <article class="doc-card"><div class="doc-card-b"><div><h4>Primera Práctica Calificada (PC 01)</h4><span>PDF · 342 KB · Semana 4</span></div><div class="btns"><a class="btn btn-v" href="construccion_assets/examenes/PC01_Construccion_UTP.pdf" target="_blank">Ver PDF</a><a class="btn btn-d" href="construccion_assets/examenes/PC01_Construccion_UTP.pdf" download>Descargar</a></div></div></article>
+              <article class="doc-card"><div class="doc-card-b"><div><h4>Segunda Práctica Calificada (PC 02)</h4><span>PDF · 252 KB · Semana 8</span></div><div class="btns"><a class="btn btn-v" href="construccion_assets/examenes/PC02_Construccion_UTP.pdf" target="_blank">Ver PDF</a><a class="btn btn-d" href="construccion_assets/examenes/PC02_Construccion_UTP.pdf" download>Descargar</a></div></div></article>
+              <article class="doc-card"><div class="doc-card-b"><div><h4>Tercera Práctica Calificada (PC 03)</h4><span>PDF · 244 KB · Semana 14</span></div><div class="btns"><a class="btn btn-v" href="construccion_assets/examenes/PC03_Construccion_UTP.pdf" target="_blank">Ver PDF</a><a class="btn btn-d" href="construccion_assets/examenes/PC03_Construccion_UTP.pdf" download>Descargar</a></div></div></article>
+              <article class="doc-card"><div class="doc-card-b"><div><h4>Examen Final de Construcción (EXFN)</h4><span>PDF · 621 KB · Semana 18</span></div><div class="btns"><a class="btn btn-v" href="construccion_assets/examenes/Examen_Final_Construccion_UTP.pdf" target="_blank">Ver PDF</a><a class="btn btn-d" href="construccion_assets/examenes/Examen_Final_Construccion_UTP.pdf" download>Descargar</a></div></div></article>
+            </div>
+          </div>
+        </details>
+
+        <!-- 2. EXPEDIENTE TÉCNICO DE OBRA -->
+        <details class="acc" id="acc-et" data-cat="expediente">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">02</span>
+              <span class="sum-title">Expediente Técnico de Obra — IE N° 40205 Manuel Benito Linares (Arequipa)</span>
+            </div>
+            <span class="sum-meta">14 documentos clave + Excel <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="note-box">
+              Expediente Técnico real usado como base en las tareas semanales del curso (<strong>IE N° 40205 Manuel Benito Linares Arenas — Arequipa</strong>). Aquí tienes los documentos técnicos principales con <strong>visor de Excel integrado</strong>. Si necesitas el expediente completo en Drive (planos DWG, metrados completos y cotizaciones, ~550 MB), pídelo por WhatsApp.
+            </div>
+            <div class="data-list">
+              <span class="data-pill"><a class="dp-view" href="construccion_assets/expediente/01_Costo_Total_Inversion.pdf" target="_blank">📄 Costo Total de Inversión (Directos + Indirectos) (52 KB)</a><a class="dp-dl" href="construccion_assets/expediente/01_Costo_Total_Inversion.pdf" download title="Descargar">⬇</a></span>
+              <span class="data-pill"><button type="button" class="dp-view" onclick="openExcelViewer('construccion_assets/expediente/02_Gastos_Generales_Obra.xlsx', 'Gastos Generales de Obra (Excel)')">📊 Ver Excel · Gastos Generales de Obra (Excel)</button><a class="dp-dl" href="construccion_assets/expediente/02_Gastos_Generales_Obra.xlsx" download title="Descargar (85 KB)">⬇</a></span>
+              <span class="data-pill"><a class="dp-view" href="construccion_assets/expediente/03_Resumen_Presupuesto_Comp1.pdf" target="_blank">📄 Resumen de Presupuesto — Infraestructura Educativa (41 KB)</a><a class="dp-dl" href="construccion_assets/expediente/03_Resumen_Presupuesto_Comp1.pdf" download title="Descargar">⬇</a></span>
+              <span class="data-pill"><a class="dp-view" href="construccion_assets/expediente/04_Presupuesto_Detallado_Comp1.pdf" target="_blank">📄 Presupuesto Detallado por Partidas (134 KB)</a><a class="dp-dl" href="construccion_assets/expediente/04_Presupuesto_Detallado_Comp1.pdf" download title="Descargar">⬇</a></span>
+              <span class="data-pill"><button type="button" class="dp-view" onclick="openExcelViewer('construccion_assets/expediente/05_Relacion_Insumos_Obra.xlsx', 'Relación de Insumos de Obra (Excel)')">📊 Ver Excel · Relación de Insumos de Obra (Excel)</button><a class="dp-dl" href="construccion_assets/expediente/05_Relacion_Insumos_Obra.xlsx" download title="Descargar (49 KB)">⬇</a></span>
+              <span class="data-pill"><a class="dp-view" href="construccion_assets/expediente/06_Relacion_Equipo_Minimo.pdf" target="_blank">📄 Relación de Equipo Mínimo (47 KB)</a><a class="dp-dl" href="construccion_assets/expediente/06_Relacion_Equipo_Minimo.pdf" download title="Descargar">⬇</a></span>
+              <span class="data-pill"><a class="dp-view" href="construccion_assets/expediente/07_Formula_Polinomica_Arquitectura.pdf" target="_blank">📄 Fórmula Polinómica — Arquitectura (15 KB)</a><a class="dp-dl" href="construccion_assets/expediente/07_Formula_Polinomica_Arquitectura.pdf" download title="Descargar">⬇</a></span>
+              <span class="data-pill"><a class="dp-view" href="construccion_assets/expediente/08_Formula_Polinomica_Estructuras.pdf" target="_blank">📄 Fórmula Polinómica — Estructuras (15 KB)</a><a class="dp-dl" href="construccion_assets/expediente/08_Formula_Polinomica_Estructuras.pdf" download title="Descargar">⬇</a></span>
+              <span class="data-pill"><a class="dp-view" href="construccion_assets/expediente/09_Cronograma_Valorizado_A3.pdf" target="_blank">📄 Cronograma Valorizado de Obra (A3) (245 KB)</a><a class="dp-dl" href="construccion_assets/expediente/09_Cronograma_Valorizado_A3.pdf" download title="Descargar">⬇</a></span>
+              <span class="data-pill"><a class="dp-view" href="construccion_assets/expediente/10_Curva_S_Avance_Obra.pdf" target="_blank">📄 Curva S de Avance Programado (67 KB)</a><a class="dp-dl" href="construccion_assets/expediente/10_Curva_S_Avance_Obra.pdf" download title="Descargar">⬇</a></span>
+              <span class="data-pill"><a class="dp-view" href="construccion_assets/expediente/11_Diagrama_Gantt_Ejecucion.pdf" target="_blank">📄 Cronograma de Ejecución de Obra (Gantt) (495 KB)</a><a class="dp-dl" href="construccion_assets/expediente/11_Diagrama_Gantt_Ejecucion.pdf" download title="Descargar">⬇</a></span>
+              <span class="data-pill"><a class="dp-view" href="construccion_assets/expediente/12_Tiempos_de_Programacion.pdf" target="_blank">📄 Tiempos de Programación (134 KB)</a><a class="dp-dl" href="construccion_assets/expediente/12_Tiempos_de_Programacion.pdf" download title="Descargar">⬇</a></span>
+              <span class="data-pill"><button type="button" class="dp-view" onclick="openExcelViewer('construccion_assets/expediente/13_Metrado_Estructuras_Losa_Cobertura.xlsx', 'Metrado Estructuras — Losa y Cobertura (Excel)')">📊 Ver Excel · Metrado Estructuras — Losa y Cobertura (Excel)</button><a class="dp-dl" href="construccion_assets/expediente/13_Metrado_Estructuras_Losa_Cobertura.xlsx" download title="Descargar (99 KB)">⬇</a></span>
+              <span class="data-pill"><button type="button" class="dp-view" onclick="openExcelViewer('construccion_assets/expediente/14_Metrado_Estructuras_Obras_Exteriores.xlsx', 'Metrado Estructuras — Obras Exteriores (Excel)')">📊 Ver Excel · Metrado Estructuras — Obras Exteriores (Excel)</button><a class="dp-dl" href="construccion_assets/expediente/14_Metrado_Estructuras_Obras_Exteriores.xlsx" download title="Descargar (855 KB)">⬇</a></span>
+            </div>
+          </div>
+        </details>
+
+        <!-- 3. PLANO TÉCNICO -->
+        <details class="acc" id="acc-pl" data-cat="tareas">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">03</span>
+              <span class="sum-title">Plano Técnico — Ubicación, Localización y Corte de Vereda (Esc. 1/500 · 1/20)</span>
+            </div>
+            <span class="sum-meta">AutoCAD · PDF + Vista Previa <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="cards-grid">
+              <article class="doc-card">
+                <img class="doc-thumb" src="previews/CONSTRUCCION_-_Plano_Ubicacion_y_Corte_Vereda_-_Alejandro_Huaranga.jpg" alt="Plano Ubicación y Corte de Vereda" onclick="openImgLb('Plano de Ubicación, Localización y Corte de Vereda', this.src, 'pdfs/CONSTRUCCION/CONSTRUCCION_-_Plano_Ubicacion_y_Corte_Vereda_-_Alejandro_Huaranga.pdf')" />
+                <div class="doc-card-b">
+                  <div><h4>Plano de Ubicación, Localización y Corte de Vereda</h4><span>PDF · 0.46 MB · Rotura de pavimento, corte A-A y especificaciones</span></div>
+                  <div class="btns">
+                    <a class="btn btn-v" href="pdfs/CONSTRUCCION/CONSTRUCCION_-_Plano_Ubicacion_y_Corte_Vereda_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                    <a class="btn btn-d" href="pdfs/CONSTRUCCION/CONSTRUCCION_-_Plano_Ubicacion_y_Corte_Vereda_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </details>
+
+        <!-- 4. TAREAS ACADÉMICAS S01 -> S15 -->
+        <details class="acc" id="acc-ta" data-cat="tareas">
+          <summary>
+            <div class="sum-left">
+              <span class="sum-num">04</span>
+              <span class="sum-title">Tareas Académicas Semanales (S01 → S15)</span>
+            </div>
+            <span class="sum-meta">11 entregas en PDF <span class="sum-chev">▾</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="cards-grid">
+              
+              <article class="doc-card">
+                <div class="doc-card-b">
+                  <div>
+                    <div style="font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-bottom:3px;">S01</div>
+                    <h4>Tarea Académica N° 01 — La Construcción en el Perú y Edificaciones</h4>
+                    <span>PDF · 3.88 MB</span>
+                  </div>
+                  <div class="btns">
+                    <a class="btn btn-v" href="pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_01_-_SEMANA_01_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                    <a class="btn btn-d" href="pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_01_-_SEMANA_01_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                  </div>
+                </div>
+              </article>
+              <article class="doc-card">
+                <div class="doc-card-b">
+                  <div>
+                    <div style="font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-bottom:3px;">S02</div>
+                    <h4>Tarea Académica N° 02 — Licencias, RNE y Gestión de Obra</h4>
+                    <span>PDF · 5.72 MB</span>
+                  </div>
+                  <div class="btns">
+                    <a class="btn btn-v" href="pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_02_-_SEMANA_02_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                    <a class="btn btn-d" href="pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_02_-_SEMANA_02_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                  </div>
+                </div>
+              </article>
+              <article class="doc-card">
+                <div class="doc-card-b">
+                  <div>
+                    <div style="font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-bottom:3px;">S03</div>
+                    <h4>Tarea Académica N° 03 — Obras Provisionales y Preliminares</h4>
+                    <span>PDF · 0.73 MB</span>
+                  </div>
+                  <div class="btns">
+                    <a class="btn btn-v" href="pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_03_-_SEMANA_03_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                    <a class="btn btn-d" href="pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_03_-_SEMANA_03_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                  </div>
+                </div>
+              </article>
+              <article class="doc-card">
+                <div class="doc-card-b">
+                  <div>
+                    <div style="font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-bottom:3px;">S05</div>
+                    <h4>Tarea Académica N° 04 — Movimiento de Tierras y Excavaciones</h4>
+                    <span>PDF · 0.41 MB</span>
+                  </div>
+                  <div class="btns">
+                    <a class="btn btn-v" href="pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_4_-_SEMANA_05_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                    <a class="btn btn-d" href="pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_4_-_SEMANA_05_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                  </div>
+                </div>
+              </article>
+              <article class="doc-card">
+                <div class="doc-card-b">
+                  <div>
+                    <div style="font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-bottom:3px;">S06</div>
+                    <h4>Tarea Académica N° 05 — Obras de Concreto Simple</h4>
+                    <span>PDF · 0.88 MB</span>
+                  </div>
+                  <div class="btns">
+                    <a class="btn btn-v" href="pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_05_-_SEMANA_06_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                    <a class="btn btn-d" href="pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_05_-_SEMANA_06_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                  </div>
+                </div>
+              </article>
+              <article class="doc-card">
+                <div class="doc-card-b">
+                  <div>
+                    <div style="font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-bottom:3px;">S07</div>
+                    <h4>Tarea Académica N° 06 — Cimentaciones y Calzaduras</h4>
+                    <span>PDF · 1.18 MB</span>
+                  </div>
+                  <div class="btns">
+                    <a class="btn btn-v" href="pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_06_-_SEMANA_07_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                    <a class="btn btn-d" href="pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_06_-_SEMANA_07_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                  </div>
+                </div>
+              </article>
+              <article class="doc-card">
+                <div class="doc-card-b">
+                  <div>
+                    <div style="font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-bottom:3px;">S09</div>
+                    <h4>Tarea Académica N° 07 — Concreto Armado: Columnas y Placas</h4>
+                    <span>PDF · 2.12 MB</span>
+                  </div>
+                  <div class="btns">
+                    <a class="btn btn-v" href="pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_067-_SEMANA_09_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                    <a class="btn btn-d" href="pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_067-_SEMANA_09_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                  </div>
+                </div>
+              </article>
+              <article class="doc-card">
+                <div class="doc-card-b">
+                  <div>
+                    <div style="font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-bottom:3px;">S10</div>
+                    <h4>Tarea Académica N° 08 — Encofrados, Vigas y Losas</h4>
+                    <span>PDF · 0.24 MB</span>
+                  </div>
+                  <div class="btns">
+                    <a class="btn btn-v" href="pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_08-_SEMANA_10_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                    <a class="btn btn-d" href="pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_08-_SEMANA_10_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                  </div>
+                </div>
+              </article>
+              <article class="doc-card">
+                <div class="doc-card-b">
+                  <div>
+                    <div style="font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-bottom:3px;">S11</div>
+                    <h4>Tarea Académica N° 09 — Escaleras, Cisternas y Coberturas</h4>
+                    <span>PDF · 1.88 MB</span>
+                  </div>
+                  <div class="btns">
+                    <a class="btn btn-v" href="pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_09-_SEMANA_11_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                    <a class="btn btn-d" href="pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_09-_SEMANA_11_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                  </div>
+                </div>
+              </article>
+              <article class="doc-card">
+                <div class="doc-card-b">
+                  <div>
+                    <div style="font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-bottom:3px;">S13</div>
+                    <h4>Tarea Académica N° 10 — Albañilería Confinada y Armada</h4>
+                    <span>PDF · 1.40 MB</span>
+                  </div>
+                  <div class="btns">
+                    <a class="btn btn-v" href="pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_10-_SEMANA_13_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                    <a class="btn btn-d" href="pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_10-_SEMANA_13_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                  </div>
+                </div>
+              </article>
+              <article class="doc-card">
+                <div class="doc-card-b">
+                  <div>
+                    <div style="font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-bottom:3px;">S15</div>
+                    <h4>Tarea Académica N° 11 — Acabados, Revoques, Pisos y Zócalos</h4>
+                    <span>PDF · 3.28 MB</span>
+                  </div>
+                  <div class="btns">
+                    <a class="btn btn-v" href="pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_11-_SEMANA_15_-_Alejandro_Huaranga.pdf" target="_blank">Ver PDF</a>
+                    <a class="btn btn-d" href="pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_11-_SEMANA_15_-_Alejandro_Huaranga.pdf" download>Descargar</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div><strong>Alejandro José Felipe Huaranga Alan</strong> · Ingeniería Civil (UTP)</div>
+    <div>Material 100% gratuito · <a href="index.html#malla" style="color:#93c5fd;text-decoration:none;">Volver a la Malla Curricular →</a></div>
+  </footer>
+
+  <!-- MODAL UNIVERSAL (IMAGEN + EXCEL) -->
+  <div class="lb" id="lb" onclick="if(event.target===this) closeLb()">
+    <div class="lb-in">
+      <div class="lb-h"><h3 id="lbT"></h3><button class="lb-x" onclick="closeLb()">✕</button></div>
+      <div class="lb-m" id="lbBody"></div>
+      <div class="lb-f">
+        <span style="font-family:var(--mono);font-size:12px;color:var(--muted);" id="lbMeta"></span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-d" style="flex:0 0 auto;" id="lbDl" href="#" download>Descargar Archivo</a>
+          <a class="btn" style="flex:0 0 auto;background:#059669;color:#fff;" href="https://wa.me/Huarang_Acad?text=Hola%20Alejandro%2C%20vi%20tu%20curso%20de%20Construcci%C3%B3n%20(PCs%2C%20Examen%20Final%20y%20Expediente%20T%C3%A9cnico)%20y%20quisiera%20consultar%20por%20una%20asesor%C3%ADa." target="_blank">💬 Asesoría WSP</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a class="wa-assistant" href="https://wa.me/Huarang_Acad?text=Hola%20Alejandro%2C%20vi%20tu%20curso%20de%20Construcci%C3%B3n%20(PCs%2C%20Examen%20Final%20y%20Expediente%20T%C3%A9cnico)%20y%20quisiera%20consultar%20por%20una%20asesor%C3%ADa." target="_blank" rel="noopener">
+    <span class="wa-avatar">💬</span>
+    <span class="wa-txt"><strong>¿Necesitas ayuda o el E.T. completo?</strong><span>WhatsApp · @Huarang_Acad</span></span>
+  </a>
+
+  <script>
+    function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    const accItems = [...document.querySelectorAll('details.acc')];
+    accItems.forEach(d => {
+      d.addEventListener('toggle', () => {
+        if (d.open) accItems.forEach(other => { if (other !== d && other.open) other.open = false; });
+      });
+    });
+    function openAcc(id) {
+      const el = document.getElementById(id);
+      if (el) el.open = true;
+    }
+
+    const searchInput = document.getElementById('cSearch');
+    const filterBtns = [...document.querySelectorAll('.fpill')];
+    let activeFilter = 'all';
+    function applyFilter() {
+      const q = (searchInput.value || '').trim().toLowerCase();
+      let opened = false;
+      for (const el of accItems) {
+        const cats = (el.dataset.cat || '').split(' ');
+        const matchCat = activeFilter === 'all' || cats.includes(activeFilter);
+        const matchQ = !q || el.textContent.toLowerCase().includes(q);
+        const show = matchCat && matchQ;
+        el.classList.toggle('hidden-by-filter', !show);
+        if (show && !opened && (q || activeFilter !== 'all')) { el.open = true; opened = true; }
+      }
+    }
+    searchInput.addEventListener('input', applyFilter);
+    filterBtns.forEach(b => {
+      b.onclick = () => {
+        filterBtns.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        activeFilter = b.dataset.filter;
+        applyFilter();
+      };
+    });
+
+    function openImgLb(title, imgSrc, pdfUrl) {
+      document.getElementById('lbT').textContent = title;
+      document.getElementById('lbMeta').textContent = 'Plano Técnico A2 · AutoCAD';
+      document.getElementById('lbDl').href = pdfUrl;
+      const body = document.getElementById('lbBody');
+      body.className = 'lb-m img-mode';
+      body.innerHTML = '<img src="' + imgSrc + '" alt="Plano ampliado" />';
+      document.getElementById('lb').classList.add('open');
+    }
+
+    async function openExcelViewer(fileUrl, title) {
+      document.getElementById('lbT').textContent = '📊 Visor de Excel — ' + title;
+      document.getElementById('lbMeta').textContent = 'Cargando hoja de cálculo...';
+      document.getElementById('lbDl').href = fileUrl;
+      const body = document.getElementById('lbBody');
+      body.className = 'lb-m';
+      body.innerHTML = '<p style="color:#5a6370;">Cargando Excel...</p>';
+      document.getElementById('lb').classList.add('open');
+      try {
+        if (typeof XLSX === 'undefined') throw new Error('SheetJS no cargó');
+        const res = await fetch(fileUrl);
+        const wb = XLSX.read(await res.arrayBuffer(), { type: 'array' });
+        const names = wb.SheetNames;
+        document.getElementById('lbMeta').textContent = names.length + ' hoja' + (names.length===1?'':'s') + ' · Excel (.xlsx)';
+        function renderSheet(sh) {
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[sh], { header: 1, defval: '' }).slice(0, 250);
+          const tabs = names.map(n => '<button class="xl-tab ' + (n===sh?'active':'') + '" data-sh="' + esc(n) + '">' + esc(n) + '</button>').join('');
+          const tbl = '<div class="xl-wrap"><table class="xl-table">' + rows.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</table></div>';
+          body.innerHTML = '<div class="xl-tabs">' + tabs + '</div>' + tbl;
+          body.querySelectorAll('.xl-tab').forEach(b => { b.onclick = () => renderSheet(b.dataset.sh); });
+        }
+        renderSheet(names[0]);
+      } catch (e) {
+        body.innerHTML = '<p style="color:#e03c31;">No se pudo previsualizar. Descarga el archivo Excel abajo.</p>';
+      }
+    }
+    function closeLb() { document.getElementById('lb').classList.remove('open'); }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+  </script>
+</body>
+</html>
