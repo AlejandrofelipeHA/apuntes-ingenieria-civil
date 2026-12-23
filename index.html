@@ -37,6 +37,7 @@
       margin: 0; font-family: var(--sans);
       background: var(--white); color: var(--ink); line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
     }
 
     /* TOP BAR NEGRA TIPO NASA (SIEMPRE CON INICIO) */
@@ -441,11 +442,57 @@
       .proj-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 680px) {
-      header.hero { min-height: auto; padding: 260px 18px 0; }
-      .hero-bg { width: 100%; height: 280px; bottom: auto; }
-      .hero-grad { height: 284px; bottom: auto; background: linear-gradient(180deg, rgba(11,14,20,0.18) 0%, rgba(11,14,20,0.85) 82%, #0b0e14 100%); }
-      .hero-strip, .circle-row, .quad-grid, .proj-grid { grid-template-columns: 1fr; }
-      .wa-txt span { display: none; }
+      nav { padding: 0 14px; height: 56px; gap: 8px; }
+      .nav-brand { font-size: 13.5px; max-width: 58vw; overflow: hidden; text-overflow: ellipsis; }
+      .nav-brand span:last-child { overflow: hidden; text-overflow: ellipsis; }
+      .nav-links { gap: 8px; }
+      .nav-links .nav-home-m { display: none; }
+      .nav-wa { padding: 6px 10px; font-size: 12px; }
+
+      header.hero { min-height: auto; padding: 240px 16px 0; }
+      .hero-bg { width: 100%; height: 265px; bottom: auto; background-position: center 18%; }
+      .hero-grad { height: 269px; bottom: auto; background: linear-gradient(180deg, rgba(11,14,20,0.12) 0%, rgba(11,14,20,0.84) 80%, #0b0e14 100%); }
+      .hero h1 { font-size: 30px; letter-spacing: -0.9px; }
+      .hero-sub { font-size: 14.5px; margin-bottom: 20px; }
+      .hero-cta { width: 100%; justify-content: center; padding: 12px 16px; font-size: 14px; margin-bottom: 28px; }
+      .hero-strip { grid-template-columns: 1fr; gap: 14px; padding: 16px 0 22px; }
+
+      .wrap { padding: 0 16px; }
+      .band-white, .band-gray, .band-dark { padding: 40px 0; }
+      .sec-h2 { font-size: 26px; }
+      .bento { min-height: auto; gap: 12px; }
+      .bcard { min-height: 195px; padding: 16px; }
+      .bcard.big h3 { font-size: 20px; }
+      .circle-row { grid-template-columns: 1fr; gap: 14px; margin-top: 20px; padding-top: 18px; }
+      .c-thumb { width: 56px; height: 56px; }
+
+      .carousel-shell { padding: 14px; gap: 16px; }
+      .car-stage { min-height: 200px; max-height: 280px; }
+      .car-arrow { width: 34px; height: 34px; font-size: 17px; }
+      .car-info h3 { font-size: 20px; }
+      .car-info p { font-size: 13.5px; margin-bottom: 14px; }
+      .car-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .car-btns .btn { padding: 9px 10px; font-size: 12.5px; }
+      .car-btns .btn-wa { grid-column: 1 / -1; }
+
+      .quad-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .qcard { aspect-ratio: 4 / 5; padding: 14px; }
+      .qcard h3 { font-size: 15px; }
+
+      .malla-toolbar { padding: 10px 12px; }
+      .malla-search { min-width: 100%; font-size: 13.5px; }
+      .malla-ctrls { width: 100%; justify-content: space-between; }
+      .cycle-col { width: 148px; }
+
+      .proj-grid { grid-template-columns: 1fr; gap: 14px; }
+      .cta-banner { padding: 48px 16px; }
+      .cta-banner h2 { font-size: 26px; }
+      .cta-banner .btn-wa { width: 100%; justify-content: center; }
+
+      /* Botón flotante WSP compacto en móvil (burbuja limpia que no tapa botones) */
+      .wa-assistant { padding: 8px; right: 14px; bottom: 14px; }
+      .wa-txt { display: none; }
+      .wa-avatar { width: 40px; height: 40px; font-size: 20px; }
     }
   </style>
 </head>
