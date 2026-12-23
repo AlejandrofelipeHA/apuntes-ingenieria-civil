@@ -83,8 +83,39 @@
       padding: 72px 3vw 0;
     }
     .hero-bg {
-      position: absolute; top: 0; right: 0; bottom: 0; width: 72%;
+      position: absolute; top: -6%; right: 0; bottom: -6%; width: 72%;
       background-size: cover; background-position: center 22%; opacity: 0.88;
+      will-change: transform;
+      animation: heroZoomIn 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes heroZoomIn {
+      from { transform: scale(1.09); opacity: 0.4; }
+      to { transform: scale(1.0); opacity: 0.88; }
+    }
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(26px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-kicker { animation: riseIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both; }
+    .hero h1 { animation: riseIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both; }
+    .hero-sub { animation: riseIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.26s both; }
+    .hero-cta { animation: riseIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.36s both; }
+    .hero-strip { animation: riseIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.46s both; }
+
+    /* SCROLL REVEAL SUAVE ESTILO GEMINI / APPLE */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: 0.08s; }
+    .reveal-d2 { transition-delay: 0.16s; }
+    .reveal-d3 { transition-delay: 0.24s; }
+    .reveal-d4 { transition-delay: 0.32s; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .hero-bg, .hero-kicker, .hero h1, .hero-sub, .hero-cta, .hero-strip { animation: none; }
     }
     .hero-grad {
       position: absolute; inset: 0;
@@ -192,15 +223,20 @@
        BANDA 3: CARRUSEL HORIZONTAL DE PLANOS (COMPACTO, ZERO-CROP, SIN OCUPAR 80% DE LA PAGINA)
        ===================================================================== */
     .carousel-shell {
-      display: grid; grid-template-columns: 1.45fr 1fr; gap: 32px; align-items: center;
-      background: #fff; border: 1px solid var(--gray-line); border-radius: 6px; padding: 24px;
+      display: grid; grid-template-columns: 1.5fr 1fr; gap: 38px; align-items: center;
+      background: transparent; border: none; padding: 8px 0;
     }
     .car-stage {
-      position: relative; background: #f8fafc; border: 1px solid var(--gray-line);
-      border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center;
+      position: relative; background: #fff; border: none;
+      border-radius: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center;
       min-height: 360px; max-height: 520px; cursor: zoom-in;
+      box-shadow: 0 18px 46px rgba(11,14,20,0.08);
     }
-    .car-stage img { width: 100%; height: auto; max-height: 500px; object-fit: contain; display: block; }
+    .car-stage img {
+      width: 100%; height: auto; max-height: 500px; object-fit: contain; display: block;
+      transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .car-stage img.fading { opacity: 0; transform: scale(0.985); }
     .car-arrow {
       position: absolute; top: 50%; transform: translateY(-50%);
       width: 42px; height: 42px; border-radius: 50%; border: none;
@@ -261,15 +297,15 @@
     .qcard h3 { margin: 0; font-size: 21px; font-weight: 800; line-height: 1.18; }
 
     /* =====================================================================
-       BANDA 5: MALLA CURRICULAR INTERACTIVA (LIMPIA EN FONDO BLANCO)
+       BANDA 5: MALLA CURRICULAR ABIERTA FULL-WIDTH (SIN RECUADROS QUE LA EMBEBAN)
        ===================================================================== */
     .malla-toolbar {
       display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-      background: var(--gray-bg); border: 1px solid var(--gray-line); border-radius: 6px;
-      padding: 12px 16px; margin-bottom: 16px;
+      background: transparent; border: none; border-bottom: 1px solid var(--gray-line);
+      padding: 0 0 16px; margin-bottom: 18px;
     }
     .malla-search {
-      flex: 1; min-width: 240px; padding: 10px 14px; border-radius: 4px;
+      flex: 1; min-width: 240px; padding: 10px 14px; border-radius: 6px;
       border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink); font-size: 14px; font-family: var(--sans);
     }
     .malla-ctrls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -280,12 +316,13 @@
     .mbtn:hover { border-color: var(--ink); }
     .mbtn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-    .malla-layout { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+    .malla-fullbleed { width: 100%; padding: 0 2vw; }
+    .malla-layout { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
     @media (min-width: 1180px) { .malla-layout.has-drawer { grid-template-columns: 1fr 370px; } }
 
     .malla-scroll {
-      overflow-x: auto; padding: 18px 14px 28px;
-      background: var(--gray-bg); border: 1px solid var(--gray-line); border-radius: 6px;
+      overflow-x: auto; padding: 8px 4px 28px;
+      background: transparent; border: none;
     }
     .malla-canvas { position: relative; display: flex; gap: 14px; width: max-content; transform-origin: top left; }
     #edgeSvg { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
@@ -352,8 +389,9 @@
       position: relative; background: #0b0e14; color: #fff; overflow: hidden; padding: 78px 3vw;
     }
     .cta-banner-bg {
-      position: absolute; inset: 0; background: url('geomatica_assets/dron/foto_dron_3.jpg') center/cover no-repeat;
-      opacity: 0.65;
+      position: absolute; top: -18%; left: 0; right: 0; bottom: -18%;
+      background: url('geomatica_assets/dron/foto_dron_3.jpg') center/cover no-repeat;
+      opacity: 0.65; will-change: transform;
     }
     .cta-banner-grad {
       position: absolute; inset: 0;
@@ -549,12 +587,12 @@
     <!-- BANDA 2: DESTACADOS (BENTO GRID + 4 CIRCULOS — ESTILO NASA FEATURED NEWS) -->
     <section id="destacados" class="band-white">
       <div class="wrap">
-        <div class="sec-top">
+        <div class="sec-top reveal">
           <h2 class="sec-h2">Destacados</h2>
           <a class="sec-link" href="#malla">Ver los 22 cursos con material <span class="arrow-dot">→</span></a>
         </div>
 
-        <div class="bento">
+        <div class="bento reveal reveal-d1">
           <a class="bcard big" href="geomatica.html">
             <img src="geomatica_assets/dron/foto_dron_1.jpg" alt="Proyecto Final Geomática" />
             <div class="bcard-in">
@@ -589,7 +627,7 @@
           </div>
         </div>
 
-        <div class="circle-row">
+        <div class="circle-row reveal reveal-d2">
           <a class="c-item" href="geomatica.html">
             <img class="c-thumb" src="geomatica_assets/dron/foto_dron_2.jpg" alt="Geomática" />
             <div>
@@ -629,12 +667,12 @@
     <!-- BANDA 3: CARRUSEL COMPACTO DE PLANOS TÉCNICOS -->
     <section id="planos" class="band-gray">
       <div class="wrap">
-        <div class="sec-top">
+        <div class="sec-top reveal">
           <h2 class="sec-h2">Portafolio de Planos Técnicos</h2>
           <span style="font-family:var(--mono);font-size:13px;color:var(--muted);" id="carCounter">01 / 10 LÁMINAS A1 · A2</span>
         </div>
 
-        <div class="carousel-shell">
+        <div class="carousel-shell reveal reveal-d1">
           <div class="car-stage" id="carStage">
             <img id="carImg" src="" alt="Plano técnico" />
             <button class="car-arrow car-prev" id="carPrev" aria-label="Anterior">‹</button>
@@ -659,24 +697,24 @@
     <!-- BANDA 4: 4 TARJETAS VERTICALES OSCURAS (COMO "NASA SCIENCE") -->
     <section class="band-dark">
       <div class="wrap">
-        <div class="sec-top">
+        <div class="sec-top reveal">
           <h2 class="sec-h2" style="color:#fff;">Explora por Área</h2>
           <a class="sec-link" href="#malla" style="color:#fff;">Ir al Repositorio Completo <span class="arrow-dot">→</span></a>
         </div>
         <div class="quad-grid">
-          <a class="qcard" href="geomatica.html">
+          <a class="qcard reveal reveal-d1" href="geomatica.html">
             <img src="geomatica_assets/dron/foto_dron_1.jpg" alt="Proyectos Universitarios" />
             <div class="qcard-in"><h3>Proyectos Universitarios</h3><span class="arrow-dot">→</span></div>
           </a>
-          <a class="qcard" href="#proyectos">
+          <a class="qcard reveal reveal-d2" href="#proyectos">
             <img src="previews/alejandro_estacion_total.jpg" alt="Proyectos Privados" />
             <div class="qcard-in"><h3>Proyectos Privados y Campo</h3><span class="arrow-dot">→</span></div>
           </a>
-          <a class="qcard" href="#youtube">
+          <a class="qcard reveal reveal-d3" href="#youtube">
             <img src="geomatica_assets/dron/foto_dron_2.jpg" alt="Videos en YouTube" />
             <div class="qcard-in"><h3>Videos en YouTube</h3><span class="arrow-dot">→</span></div>
           </a>
-          <a class="qcard" href="#malla">
+          <a class="qcard reveal reveal-d4" href="#malla">
             <img src="previews/GEOMATICA_-_Plano_A1_Modelos_Digitales_Elevacion_DEM_-_Alejandro_Huaranga.jpg" alt="Apuntes y Malla" />
             <div class="qcard-in"><h3>Apuntes Gratis (114 PDFs)</h3><span class="arrow-dot">→</span></div>
           </a>
@@ -684,15 +722,15 @@
       </div>
     </section>
 
-    <!-- BANDA 5: MALLA CURRICULAR INTERACTIVA (CLARA Y ORDENADA) -->
+    <!-- BANDA 5: MALLA CURRICULAR ABIERTA FULL-WIDTH (SIN RECUADROS) -->
     <section id="malla" class="band-white">
       <div class="wrap">
-        <div class="sec-top">
+        <div class="sec-top reveal">
           <h2 class="sec-h2">Malla Curricular UTP — Material Gratuito</h2>
           <span style="font-family:var(--mono);font-size:12.5px;color:var(--muted);">22 CURSOS CON MATERIAL · 114 PDFS</span>
         </div>
 
-        <div class="malla-toolbar">
+        <div class="malla-toolbar reveal">
           <input id="mallaSearch" class="malla-search" type="search" placeholder="🔍 Buscar curso o documento (ej. Geomática, Topografía, Concreto, Cálculo, Estática)..." />
           <div class="malla-ctrls">
             <button id="onlyDocsBtn" class="mbtn">Solo con material (22)</button>
@@ -704,7 +742,9 @@
         </div>
 
         <div id="searchResults" style="display:none;margin-bottom:20px;"></div>
+      </div>
 
+      <div class="malla-fullbleed">
         <div class="malla-layout" id="mallaLayout">
           <div class="malla-scroll" id="mallaScroll">
             <div class="malla-canvas" id="mallaCanvas">
@@ -844,7 +884,15 @@
         '<button class="car-dot ' + (i === carIdx ? 'active' : '') + '" onclick="goCar(' + i + ')" aria-label="Plano ' + (i+1) + '"></button>'
       ).join('');
     }
-    window.goCar = (i) => { carIdx = (i + PLANS.length) % PLANS.length; renderCarousel(); };
+    window.goCar = (i) => {
+      const img = document.getElementById('carImg');
+      img.classList.add('fading');
+      setTimeout(() => {
+        carIdx = (i + PLANS.length) % PLANS.length;
+        renderCarousel();
+        requestAnimationFrame(() => img.classList.remove('fading'));
+      }, 150);
+    };
     document.getElementById('carPrev').onclick = (e) => { e.stopPropagation(); goCar(carIdx - 1); };
     document.getElementById('carNext').onclick = (e) => { e.stopPropagation(); goCar(carIdx + 1); };
     window.openPlanByIdx = (i) => { if (PLANS[i]) openLb(PLANS[i]); };
@@ -1121,6 +1169,36 @@
     applyZoom();
     renderMalla();
     window.addEventListener('resize', drawEdges);
+
+    // 8. Animaciones de entrada al hacer scroll + Parallax suave (estilo Gemini About)
+    const revObs = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); revObs.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+    const heroBgEl = document.getElementById('heroBg');
+    const ctaBgEl = document.querySelector('.cta-banner-bg');
+    let ticking = false;
+    function onScrollParallax() {
+      const y = window.scrollY;
+      if (heroBgEl && y < window.innerHeight * 1.2) {
+        const shift = Math.min(90, y * 0.18);
+        const sc = 1 + Math.min(0.08, y * 0.00012);
+        heroBgEl.style.transform = 'translate3d(0,' + shift + 'px,0) scale(' + sc + ')';
+      }
+      if (ctaBgEl) {
+        const rect = ctaBgEl.parentElement.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          const pct = (rect.top / window.innerHeight) - 0.5;
+          ctaBgEl.style.transform = 'translate3d(0,' + (pct * 56) + 'px,0) scale(1.06)';
+        }
+      }
+      ticking = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (!ticking) { requestAnimationFrame(onScrollParallax); ticking = true; }
+    }, { passive: true });
+
     if (window.location.hash.startsWith('#curso=')) {
       const code = decodeURIComponent(window.location.hash.slice('#curso='.length));
       if (byCode.has(code)) openFullCourse(code);
