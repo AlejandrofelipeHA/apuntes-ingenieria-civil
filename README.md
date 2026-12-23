@@ -1,13 +1,15 @@
-# Biblioteca Académica de Ingeniería Civil — Alejandro José Felipe Huaranga Alan
+# Portafolio de Planos y Biblioteca de Ingeniería Civil — Alejandro José Felipe Huaranga Alan
 
-Colección abierta y **100% gratuita** de **100 informes, laboratorios, exámenes y tareas** de Ingeniería Civil realizados en la Universidad Tecnológica del Perú (UTP), organizados por ciclo y curso.
+Galería visual de **9 planos técnicos A1/A2** (AutoCAD Civil 3D, QGIS, Topografía, Geomática) y colección abierta **100% gratuita** de **113 informes, laboratorios, exámenes y tareas** de Ingeniería Civil (UTP).
 
 - **Autor:** Alejandro José Felipe Huaranga Alan
-- **Acceso web gratuito:** https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/
+- **Web gratuita:** https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/
+- **Asesorías académicas / planos:** [@Huarang_Acad](https://wa.me/Huarang_Acad?text=Hola%20Alejandro%2C%20vi%20tus%20planos%20y%20biblioteca%20de%20Ingenier%C3%ADa%20Civil%20y%20quisiera%20consultar%20por%20una%20asesor%C3%ADa%20acad%C3%A9mica.)
 
-## Cursos incluidos (21)
+## Cursos incluidos (22)
 - **CONSTRUCCIÓN** (13 PDFs)
-- **GEOMÁTICA** (2 PDFs)
+- **ELASTICIDAD Y RESISTENCIA DE MATERIALES** (2 PDFs)
+- **GEOMÁTICA** (13 PDFs)
 - **LABORATORIO DE MECÁNICA DE FLUIDOS** (4 PDFs)
 - **TECNOLOGÍA DEL CONCRETO** (4 PDFs)
 - **FLUIDOS Y TERMODINÁMICA** (4 PDFs)

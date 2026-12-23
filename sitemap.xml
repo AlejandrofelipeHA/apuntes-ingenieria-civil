@@ -40,6 +40,8 @@
   <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_4_-_SEMANA_05_-_Alejandro_Huaranga.pdf</loc><priority>0.8</priority></url>
   <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/CONSTRUCCION/CONSTRUCCION_-_Tarea_Academica_N_4_-_SEMANA_05_-_Alejandro_Huaranga_2.pdf</loc><priority>0.8</priority></url>
   <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/DIBUJO_PARA_INGENIERIA/DIBUJO_PARA_INGENIERIA_-_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/ELASTICIDAD_Y_RESISTENCIA_DE_MATERIALES/ELASTICIDAD_Y_RESISTENCIA_-_Laboratorio_01_-_Alejandro_Huaranga.pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/ELASTICIDAD_Y_RESISTENCIA_DE_MATERIALES/ELASTICIDAD_Y_RESISTENCIA_-_Laboratorio_03_-_Alejandro_Huaranga.pdf</loc><priority>0.8</priority></url>
   <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/ESTADISTICA_DESCRIPTIVA_Y_PROBABILIDADES/ESTADISTICA_DESCRIPTIVA_Y_PROB_-_AC-S10-APF_Avance_de_proyecto_final_-_Alejandro_Huaranga.pdf</loc><priority>0.8</priority></url>
   <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/ESTADISTICA_DESCRIPTIVA_Y_PROBABILIDADES/ESTADISTICA_DESCRIPTIVA_Y_PROB_-_AC-S10-APF_Avance_de_proyecto_final_-_Alejandro_Huaranga_2.pdf</loc><priority>0.8</priority></url>
   <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/ESTADISTICA_DESCRIPTIVA_Y_PROBABILIDADES/ESTADISTICA_DESCRIPTIVA_Y_PROB_-_AC-S17-PROY_PROYECTO_FINAL_-_Alejandro_Huaranga.pdf</loc><priority>0.8</priority></url>
@@ -59,6 +61,17 @@
   <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/GEOLOGIA/GEOLOGIA_-_AC-S18_Semana_18_Tema_01_Evaluacion_-_-_Alejandro_Huaranga.pdf</loc><priority>0.8</priority></url>
   <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/GEOMATICA/GEOMATICA_-_AC-S11-APF3_Avance_de_proyecto_final_3_-_Alejandro_Huaranga.pdf</loc><priority>0.8</priority></url>
   <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/GEOMATICA/GEOMATICA_-_LAB2_TAREA_Subir_portada_virtual_con_e_-_Alejandro_Huaranga.pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_BMs_Monterrico_1-500_-_Alejandro_Huaranga.pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Clave_Proyecto_Final_-_Alejandro_Huaranga.pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Modelos_Digitales_Elevacion_DEM_-_Alejandro_Huaranga.pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Planimetria_Proyecto_Final_-_Alejandro_Huaranga.pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Topografia_Proyecto_Final_-_Alejandro_Huaranga.pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/GEOMATICA/GEOMATICA_-_Plano_A2_Localizacion_y_Ubicacion_-_Alejandro_Huaranga.pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/GEOMATICA/GEOMATICA_-_Plano_A2_Ubicacion_Monterrico_1-500_-_Alejandro_Huaranga.pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/GEOMATICA/GEOMATICA_-_Plano_PG-02_Bocatoma_Reque_Monsefu_-_Alejandro_Huaranga.pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/GEOMATICA/GEOMATICA_-_Plano_Topografico_Monterrico_Final_-_Alejandro_Huaranga.pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/GEOMATICA/GEOMATICA_-_Proyecto_Final_Memoria_Descriptiva_-_Alejandro_Huaranga.pdf</loc><priority>0.8</priority></url>
+  <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/GEOMATICA/GEOMATICA_-_Proyecto_Final_Resumen_Ejecutivo_-_Alejandro_Huaranga.pdf</loc><priority>0.8</priority></url>
   <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/INDIVIDUO_Y_MEDIO_AMBIENTE/INDIVIDUO_Y_MEDIO_AMBIENTE_-_AC-S08_Semana_08_-_Portafolio_Final_-_Alejandro_Huaranga.pdf</loc><priority>0.8</priority></url>
   <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/INDIVIDUO_Y_MEDIO_AMBIENTE/INDIVIDUO_Y_MEDIO_AMBIENTE_-_AC-S17_Semana_17_-_Portafolio_Final_PT_-_Alejandro_Huaranga.pdf</loc><priority>0.8</priority></url>
   <url><loc>https://alejandrofelipeha.github.io/apuntes-ingenieria-civil/pdfs/INDIVIDUO_Y_MEDIO_AMBIENTE/INDIVIDUO_Y_MEDIO_AMBIENTE_-_Semana_01_-_Tema_02_Tarea_-_Ecosistema_-_Alejandro_Huaranga.pdf</loc><priority>0.8</priority></url>
