@@ -16,8 +16,8 @@ window.MI_CONFIG = {
   // ZONA DE REDES SOCIALES (EDITA TUS ENLACES AQUÍ)
   redesSociales: [
     { nombre: "WhatsApp Business", usuario: "@Huarang_Acad", url: "https://wa.me/Huarang_Acad?text=Hola%20Alejandro%2C%20vi%20tus%20planos%20y%20portafolio%20de%20Ingenier%C3%ADa%20Civil%20y%20quisiera%20consultar%20por%20una%20asesor%C3%ADa%20o%20plano.", color: "#059669" },
+    { nombre: "YouTube · Tu profe Felipe", usuario: "@TuprofeFelipe", url: "https://www.youtube.com/@TuprofeFelipe", color: "#dc2626" },
     { nombre: "GitHub", usuario: "@AlejandrofelipeHA", url: "https://github.com/AlejandrofelipeHA", color: "#1e293b" },
-    { nombre: "YouTube", usuario: "Canal de Tutoriales", url: "https://www.youtube.com/", color: "#dc2626" },
     { nombre: "Scribd", usuario: "Documentos UTP", url: "https://es.scribd.com/", color: "#0284c7" },
     { nombre: "Studocu", usuario: "Apuntes Gratis", url: "https://www.studocu.com/pe", color: "#2563eb" }
   ],
@@ -72,9 +72,30 @@ window.MI_CONFIG = {
     }
   ],
 
-  // VIDEOS PROPIOS EN YOUTUBE (SOLO PEGA TUS LINKS AQUÍ CUANDO QUIERAS)
-  // Ejemplo: { titulo: "Cómo hacer curvas de nivel en Civil 3D", curso: "Topografía", url: "https://youtu.be/TU_CODIGO" }
-  videosYoutube: [],
+  // VIDEOS PROPIOS EN YOUTUBE — CANAL "Tu profe Felipe" (@TuprofeFelipe)
+  // Puedes agregar más cursos/listas cambiando "curso" (la web crea los filtros sola!)
+  videosYoutube: [
+    {
+      titulo: "Función cuadrática, raíz cuadrada y valor absoluto",
+      curso: "Cálculo I · UTP",
+      url: "https://youtu.be/GaNz6MJ73_U"
+    },
+    {
+      titulo: "Funciones, Dominio y Rango — Cálculo I UTP",
+      curso: "Cálculo I · UTP",
+      url: "https://youtu.be/h8svlew3rRo"
+    },
+    {
+      titulo: "Definición de Derivadas y Tablas — Cálculo I UTP",
+      curso: "Cálculo I · UTP",
+      url: "https://youtu.be/JziuoZtV0pg"
+    },
+    {
+      titulo: "Derivadas Trigonométricas, Regla de la Cadena e Implícitas",
+      curso: "Cálculo I · UTP",
+      url: "https://youtu.be/G06NuSPe0Ck"
+    }
+  ],
 
   // PLANOS DEL CARRUSEL
   planos: [

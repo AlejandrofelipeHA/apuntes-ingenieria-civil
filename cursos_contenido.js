@@ -404,7 +404,24 @@ window.CURSOS_CONTENIDO = {
   "100000I0N6": {
     "curso": "CÁLCULO I",
     "descripcion": "Entregables oficiales del sílabo de CÁLCULO I (3er ciclo), ordenados por unidad/evaluación.",
-    "videosYoutube": [],
+    "videosYoutube": [
+      {
+        "titulo": "Función cuadrática, raíz cuadrada y valor absoluto",
+        "url": "https://youtu.be/GaNz6MJ73_U"
+      },
+      {
+        "titulo": "Funciones, Dominio y Rango — Cálculo I UTP",
+        "url": "https://youtu.be/h8svlew3rRo"
+      },
+      {
+        "titulo": "Definición de Derivadas y Tablas — Cálculo I UTP",
+        "url": "https://youtu.be/JziuoZtV0pg"
+      },
+      {
+        "titulo": "Derivadas Trigonométricas, Regla de la Cadena e Implícitas — Cálculo I UTP",
+        "url": "https://youtu.be/G06NuSPe0Ck"
+      }
+    ],
     "secciones": [
       {
         "nombre": "Proyecto Final y Portafolio",
