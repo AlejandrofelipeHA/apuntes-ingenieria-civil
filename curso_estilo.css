@@ -1,0 +1,138 @@
+/* =========================================================================
+   ESTILO UNIFICADO Y LIMPIO PARA TODOS LOS CURSOS (ALTO CONTRASTE, CERO RUIDO)
+   ========================================================================= */
+
+/* 1. Quitar ruido visual innecesario (subtítulos repetitivos y textos largos) */
+.sec-count,
+.sub-label,
+.acc .sum-meta {
+  font-size: 0 !important;
+  gap: 0 !important;
+}
+.sec-count,
+.sub-label {
+  display: none !important;
+}
+.acc .sum-meta .sum-chev {
+  font-size: 13px !important;
+}
+
+/* 2. Separar claramente el bloque ABIERTO en NEGRO elegante */
+details.acc {
+  border-bottom: 1px solid #e2e8f0 !important;
+  border-radius: 0;
+  margin-bottom: 0;
+  transition: background 0.18s ease, margin 0.18s ease;
+}
+
+details.acc summary {
+  padding: 15px 12px !important;
+  border-radius: 6px;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+details.acc:not([open]) summary:hover {
+  background: #f1f5f9 !important;
+}
+
+/* ESTADO ABIERTO: CABECERA NEGRA + CUERPO SUAVE PARA DIFERENCIAR AL INSTANTE */
+details.acc[open] {
+  background: #f8fafc !important;
+  border: 1px solid #0b0e14 !important;
+  border-radius: 8px !important;
+  margin: 14px 0 18px !important;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(11, 14, 20, 0.08);
+}
+
+details.acc[open] summary {
+  background: #0b0e14 !important;
+  color: #ffffff !important;
+  border-radius: 0 !important;
+  padding: 16px 18px !important;
+}
+
+details.acc[open] summary .sum-title {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+details.acc[open] summary .sum-num {
+  background: #1a66ff !important;
+  color: #ffffff !important;
+}
+
+details.acc[open] summary .fija-badge {
+  background: #e03c31 !important;
+  color: #ffffff !important;
+  border-color: #e03c31 !important;
+}
+
+details.acc[open] summary .sum-chev {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+}
+
+details.acc[open] .acc-body {
+  padding: 20px 18px 22px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 3. Tarjetas internas limpias y compactas (menos texto, más aire) */
+.doc-card {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 2px 6px rgba(11, 14, 20, 0.03);
+}
+.doc-card span {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 4. Sílabo izquierdo con tarjeta oscura limpia para diferenciarlo del contenido */
+.silabo-aside {
+  background: #0b0e14 !important;
+  color: #e2e8f0 !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 22px 20px !important;
+}
+.silabo-aside .s-kicker { color: #60a5fa !important; }
+.silabo-aside .s-h2 { color: #ffffff !important; }
+.silabo-aside .s-meta {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+.silabo-aside .s-meta span { color: #94a3b8 !important; }
+.silabo-aside .s-meta strong { color: #ffffff !important; }
+.silabo-aside .s-eval {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #e2e8f0 !important;
+  border-left-color: #38bdf8 !important;
+}
+.silabo-aside .s-units li {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+.silabo-aside .u-tag { color: #60a5fa !important; }
+.silabo-aside .u-name { color: #f8fafc !important; }
+.silabo-aside .u-desc { display: none !important; } /* Quita exceso de texto en el sílabo */
+.silabo-aside .btn-v {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+.silabo-aside .btn-v:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+@media (max-width: 680px) {
+  details.acc[open] .acc-body {
+    padding: 14px 12px 16px !important;
+  }
+  details.acc[open] summary {
+    padding: 14px 12px !important;
+  }
+}
