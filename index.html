@@ -33,6 +33,7 @@
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+    section[id], footer[id], div[id] { scroll-margin-top: 74px; }
     body {
       margin: 0; font-family: var(--sans);
       background: var(--white); color: var(--ink); line-height: 1.55;
@@ -523,9 +524,11 @@
       .nav-links .nav-home-m { display: none; }
       .nav-wa { padding: 6px 10px; font-size: 12px; }
 
-      header.hero { min-height: auto; padding: 240px 16px 0; }
-      .hero-bg { width: 100%; height: 265px; bottom: auto; background-position: center 18%; }
-      .hero-grad { height: 269px; bottom: auto; background: linear-gradient(180deg, rgba(11,14,20,0.12) 0%, rgba(11,14,20,0.84) 80%, #0b0e14 100%); }
+      header.hero { min-height: auto; padding: 255px 16px 0; }
+      .hero-bg { top: 0; left: 0; right: 0; width: 100%; height: 280px; bottom: auto; background-position: center 12%; transform: none !important; animation: none !important; }
+      .hero-grad { top: 0; height: 286px; bottom: auto; background: linear-gradient(180deg, rgba(11,14,20,0.06) 0%, rgba(11,14,20,0.15) 45%, rgba(11,14,20,0.86) 80%, #0b0e14 100%); }
+      .hero-aurora::before { width: 280px; height: 280px; top: 210px; left: -60px; }
+      .hero-aurora::after { width: 240px; height: 240px; bottom: -40px; right: -40px; left: auto; }
       .hero h1 { font-size: 30px; letter-spacing: -0.9px; }
       .hero-sub { font-size: 14.5px; margin-bottom: 20px; }
       .hero-cta { width: 100%; justify-content: center; padding: 12px 16px; font-size: 14px; margin-bottom: 28px; }
@@ -553,9 +556,10 @@
       .qcard { aspect-ratio: 4 / 5; padding: 14px; }
       .qcard h3 { font-size: 15px; }
 
-      .malla-toolbar { padding: 10px 12px; }
+      .malla-toolbar { padding: 0 0 12px; gap: 8px; }
       .malla-search { min-width: 100%; font-size: 13.5px; }
-      .malla-ctrls { width: 100%; justify-content: space-between; }
+      .malla-ctrls { width: 100%; justify-content: space-between; flex-wrap: nowrap; gap: 5px; }
+      .malla-ctrls .mbtn { padding: 7px 9px; font-size: 12px; white-space: nowrap; }
       .cycle-col { width: 148px; }
 
       .proj-grid { grid-template-columns: 1fr; gap: 14px; }
@@ -1235,8 +1239,8 @@
         progEl.style.width = Math.min(100, (smoothY / maxScroll) * 100) + '%';
       }
 
-      // Parallax sedoso con desaceleración en Hero (sin saltos secos!)
-      if (heroBgEl && smoothY < window.innerHeight * 1.4) {
+      // Parallax sedoso con desaceleración en Hero (solo desktop/tablet para no tapar texto en celular)
+      if (heroBgEl && window.innerWidth > 680 && smoothY < window.innerHeight * 1.4) {
         const shift = smoothY * 0.22;
         const sc = 1 + Math.min(0.11, smoothY * 0.00016);
         heroBgEl.style.transform = 'translate3d(0,' + shift.toFixed(2) + 'px,0) scale(' + sc.toFixed(4) + ')';
