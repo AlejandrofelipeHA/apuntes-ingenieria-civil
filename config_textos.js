@@ -1,38 +1,82 @@
 // =========================================================================
-//  ARCHIVO DE TEXTOS EDITABLES (NO NECESITAS SABER PROGRAMAR!)
-//  Puedes abrir este archivo con el Bloc de Notas, cambiar cualquier texto
-//  entre comillas "...", guardar y subir a GitHub.
+//  ARCHIVO DE TEXTOS, FOTOS, VIDEOS Y REDES (EDITABLE EN BLOC DE NOTAS)
 // =========================================================================
 
 window.MI_CONFIG = {
-
-  // 1. TU NOMBRE Y PORTADA PRINCIPAL
   nombreCompleto: "Alejandro José Felipe Huaranga Alan",
-  etiquetaArriba: "Portafolio CAD / GIS · Acceso 100% Gratuito",
-  tituloGrandeParte1: "Planos Técnicos & Portafolio de",
-  tituloGrandeResaltado: "Ingeniería Civil",
-  descripcionPortada: "Planos en AutoCAD Civil 3D, QGIS, Fotogrametría y Topografía, además de una malla curricular interactiva con más de 110 documentos gratuitos (UTP).",
+  etiquetaArriba: "INGENIERÍA CIVIL · UTP · PORTAFOLIO & REPOSITORIO GRATUITO",
+  tituloGrande: "Planos, Apuntes y Proyectos de Ingeniería Civil",
+  descripcionPortada: "Planos en AutoCAD Civil 3D, QGIS y Fotogrametría, cursos universitarios ordenados por sílabo (114 PDFs gratis), fotografías de campo y asesorías técnicas.",
+  fotoHero: "previews/alejandro_estacion_total.jpg",
 
-  // 2. FOTO PRINCIPAL EN LA PORTADA (AL COSTADO DERECHO)
-  // Si más adelante quieres cambiar tu foto, guarda la nueva en "previews/" y cambia el nombre aquí:
-  fotoHeroDerecha: "previews/alejandro_estacion_total.jpg",
-  leyendaFotoHero: "Trabajo de campo · Levantamiento con Estación Total · Ingeniería Civil",
-
-  // 3. TU WHATSAPP DE ASESORÍAS
+  // WHATSAPP DE ASESORÍAS
   usuarioWhatsapp: "@Huarang_Acad",
   linkWhatsapp: "https://wa.me/Huarang_Acad?text=Hola%20Alejandro%2C%20vi%20tus%20planos%20y%20portafolio%20de%20Ingenier%C3%ADa%20Civil%20y%20quisiera%20consultar%20por%20una%20asesor%C3%ADa%20o%20plano.",
-  textoBotonWhatsapp: "💬 Solicitar Plano o Asesoría",
 
-  // 4. TÍTULOS DE LAS SECCIONES
-  seccionPlanosEtiqueta: "PROYECTOS DESTACADOS · FORMATO A1 / A2",
-  seccionPlanosTitulo: "Planos Técnicos en Alta Resolución",
-  seccionPlanosSubtitulo: "Desliza para ver los planos más representativos a pantalla completa o haz clic para ampliarlos y descargar el PDF.",
+  // ZONA DE REDES SOCIALES (EDITA TUS ENLACES AQUÍ)
+  redesSociales: [
+    { nombre: "WhatsApp Business", usuario: "@Huarang_Acad", url: "https://wa.me/Huarang_Acad?text=Hola%20Alejandro%2C%20vi%20tus%20planos%20y%20portafolio%20de%20Ingenier%C3%ADa%20Civil%20y%20quisiera%20consultar%20por%20una%20asesor%C3%ADa%20o%20plano.", color: "#059669" },
+    { nombre: "GitHub", usuario: "@AlejandrofelipeHA", url: "https://github.com/AlejandrofelipeHA", color: "#1e293b" },
+    { nombre: "YouTube", usuario: "Canal de Tutoriales", url: "https://www.youtube.com/", color: "#dc2626" },
+    { nombre: "Scribd", usuario: "Documentos UTP", url: "https://es.scribd.com/", color: "#0284c7" },
+    { nombre: "Studocu", usuario: "Apuntes Gratis", url: "https://www.studocu.com/pe", color: "#2563eb" }
+  ],
 
-  seccionMallaEtiqueta: "MALLA CURRICULAR INTERACTIVA · UTP INGENIERÍA CIVIL",
-  seccionMallaTitulo: "Explora los Cursos y Descarga el Material",
-  seccionMallaSubtitulo: "Los cursos resaltados en celeste ya tienen material gratuito. Haz clic en uno para ver su resumen y abrir el curso completo.",
+  // FOTOS DE PROYECTOS UNIVERSITARIOS Y PRIVADOS (AGREGA MÁS FOTOS AQUÍ)
+  fotosProyectos: [
+    {
+      tipo: "privado",
+      etiqueta: "TRABAJO DE CAMPO · PRIVADO",
+      titulo: "Levantamiento Topográfico con Estación Total",
+      descripcion: "Replanteo y levantamiento planimétrico-altimétrico de precisión en campo.",
+      imagen: "previews/alejandro_estacion_total.jpg"
+    },
+    {
+      tipo: "universitario",
+      etiqueta: "GEOMÁTICA · PROYECTO FINAL",
+      titulo: "Vuelo Fotogramétrico con Dron — Bocatoma Monsefú–Reque",
+      descripcion: "Captura aérea RPAS para generación de ortomosaico y modelos digitales de elevación (10 ha).",
+      imagen: "geomatica_assets/dron/foto_dron_1.jpg",
+      enlace: "geomatica.html"
+    },
+    {
+      tipo: "universitario",
+      etiqueta: "GEOMÁTICA · INFRAESTRUCTURA HIDRÁULICA",
+      titulo: "Canal Principal y Zona Agrícola — Toma Aérea DJI",
+      descripcion: "Registro aéreo georreferenciado con puntos de control geodésico PG-01 y PG-02.",
+      imagen: "geomatica_assets/dron/foto_dron_2.jpg",
+      enlace: "geomatica.html"
+    },
+    {
+      tipo: "privado",
+      etiqueta: "AUTOCAD · OBRA CIVIL",
+      titulo: "Plano de Ubicación, Localización y Corte de Vereda",
+      descripcion: "Elaboración de expediente técnico gráfico Esc. 1/500 y 1/20 con especificaciones de resane.",
+      imagen: "previews/CONSTRUCCION_-_Plano_de_Ubicacion_y_Corte_de_Vereda_-_Alejandro_Huaranga.jpg"
+    },
+    {
+      tipo: "universitario",
+      etiqueta: "GEOMÁTICA · ORTOFOTO Y DEM",
+      titulo: "Vista Panorámica del Área de Estudio (Dron DJI)",
+      descripcion: "Insumo base para el procesamiento en Agisoft Metashape y cartografía en QGIS.",
+      imagen: "geomatica_assets/dron/foto_dron_3.jpg",
+      enlace: "geomatica.html"
+    },
+    {
+      tipo: "universitario",
+      etiqueta: "GEOMÁTICA · CANAL DE RIEGO",
+      titulo: "Trazo de Infraestructura Hidráulica desde Dron",
+      descripcion: "Verificación de alineamiento y secciones transversales en campo.",
+      imagen: "geomatica_assets/dron/foto_dron_4.jpg",
+      enlace: "geomatica.html"
+    }
+  ],
 
-  // 5. PLANOS DESTACADOS (PUEDES EDITAR SUS TÍTULOS Y DESCRIPCIONES AQUÍ)
+  // VIDEOS PROPIOS EN YOUTUBE (SOLO PEGA TUS LINKS AQUÍ CUANDO QUIERAS)
+  // Ejemplo: { titulo: "Cómo hacer curvas de nivel en Civil 3D", curso: "Topografía", url: "https://youtu.be/TU_CODIGO" }
+  videosYoutube: [],
+
+  // PLANOS DEL CARRUSEL
   planos: [
   {
     "title": "Plano de Ubicación, Localización y Corte de Vereda (Esc. 1/500 · 1/20)",
@@ -145,5 +189,4 @@ window.MI_CONFIG = {
     "sizeMB": "1.20"
   }
 ]
-
 };

@@ -1,15 +1,4 @@
-// =========================================================================
-//  CONTENIDO DE CURSOS POR SÍLABO + VIDEOS DE YOUTUBE (EDITABLE EN BLOC DE NOTAS)
-//
-//  Cómo agregar un video de YouTube a cualquier curso:
-//    En "videosYoutube": [
-//      { titulo: "Explicación Semana 05", url: "https://youtu.be/CODIGO_DEL_VIDEO" }
-//    ]
-//
-//  Cómo renombrar o reordenar carpetas/entregables de un curso:
-//    Solo cambia el "nombre" de la sección o mueve el bloque arriba/abajo.
-// =========================================================================
-
+// CONTENIDO DE CURSOS POR SÍLABO (EDITABLE EN BLOC DE NOTAS)
 window.CURSOS_CONTENIDO = {
   "100000AL01": {
     "curso": "COMPRENSIÓN Y REDACCIÓN DE TEXTOS I",
