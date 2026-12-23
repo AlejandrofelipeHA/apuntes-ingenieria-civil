@@ -907,12 +907,7 @@ window.CURSOS_CONTENIDO = {
   "100000CI05": {
     "curso": "GEOMÁTICA",
     "descripcion": "Entregables oficiales del sílabo de GEOMÁTICA (5to ciclo), ordenados por unidad/evaluación.",
-    "videosYoutube": [
-      {
-        "titulo": "Presentación Proyecto Final de Geomática — Bocatoma Monsefú-Reque",
-        "url": "https://youtu.be/ag2psMGiQbs"
-      }
-    ],
+    "videosYoutube": [],
     "secciones": [
       {
         "nombre": "Laboratorios (Lab 01 → Lab 05)",
