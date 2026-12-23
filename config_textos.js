@@ -13,11 +13,10 @@ window.MI_CONFIG = {
   tituloGrandeResaltado: "Ingeniería Civil",
   descripcionPortada: "Planos en AutoCAD Civil 3D, QGIS, Fotogrametría y Topografía, además de una malla curricular interactiva con más de 110 documentos gratuitos (UTP).",
 
-  // 2. FOTO DE FONDO EN LA PORTADA (OPCIONAL PARA EL FUTURO!)
-  // Cuando tengas tu foto usando Estación Total o en obra:
-  //   a) Guarda tu foto dentro de la carpeta "previews" (ej. "mi_foto_estacion.jpg")
-  //   b) Cambia "" por "previews/mi_foto_estacion.jpg"
-  fotoFondoPortada: "",
+  // 2. FOTO PRINCIPAL EN LA PORTADA (AL COSTADO DERECHO)
+  // Si más adelante quieres cambiar tu foto, guarda la nueva en "previews/" y cambia el nombre aquí:
+  fotoHeroDerecha: "previews/alejandro_estacion_total.jpg",
+  leyendaFotoHero: "Trabajo de campo · Levantamiento con Estación Total · Ingeniería Civil",
 
   // 3. TU WHATSAPP DE ASESORÍAS
   usuarioWhatsapp: "@Huarang_Acad",

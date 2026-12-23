@@ -73,26 +73,68 @@
     }
     .nav-wa:hover { transform: translateY(-1px); box-shadow: 0 0 30px rgba(16, 185, 129, 0.5); }
 
-    /* HERO LIMPIO (listo para foto con Estación Total!) */
+    /* HERO 2 COLUMNAS (Texto izquierda + Foto con Estación Total derecha integrada al dark!) */
     header.hero {
       position: relative; z-index: 2;
-      min-height: 78vh;
+      min-height: 82vh;
       display: flex; align-items: center;
-      padding: 120px 6vw 80px;
+      padding: 110px 5vw 72px;
       background:
-        radial-gradient(ellipse 80% 60% at 75% 25%, rgba(37, 99, 235, 0.16), transparent 65%),
-        radial-gradient(ellipse 60% 50% at 15% 85%, rgba(16, 185, 129, 0.10), transparent 60%),
+        radial-gradient(ellipse 65% 55% at 78% 42%, rgba(37, 99, 235, 0.16), transparent 68%),
+        radial-gradient(ellipse 55% 45% at 15% 85%, rgba(16, 185, 129, 0.09), transparent 60%),
         #05070d;
-      background-size: cover;
-      background-position: center;
       overflow: hidden;
     }
-    header.hero.has-photo::before {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(90deg, rgba(5,7,13,0.94) 0%, rgba(5,7,13,0.72) 55%, rgba(5,7,13,0.45) 100%);
-      z-index: 0;
+    .hero-grid {
+      position: relative; z-index: 2;
+      width: 100%; max-width: 1400px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center;
     }
-    .hero-inner { position: relative; z-index: 2; max-width: 900px; }
+    @media (min-width: 980px) {
+      .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 48px; }
+    }
+    .hero-inner { position: relative; z-index: 2; }
+    .hero-photo-wrap {
+      position: relative;
+      border-radius: 24px;
+      padding: 6px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(16, 185, 129, 0.22), rgba(15, 23, 42, 0.4));
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), 0 0 50px rgba(56, 189, 248, 0.12);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s;
+    }
+    .hero-photo-wrap:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 34px 80px rgba(0, 0, 0, 0.8), 0 0 65px rgba(56, 189, 248, 0.22);
+    }
+    .hero-photo-frame {
+      position: relative;
+      border-radius: 19px;
+      overflow: hidden;
+      background: #0b101b;
+      aspect-ratio: 16 / 10.5;
+    }
+    .hero-photo-frame img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 22%;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero-photo-wrap:hover .hero-photo-frame img { transform: scale(1.03); }
+    .hero-photo-frame::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(5,7,13,0.12) 0%, transparent 32%, transparent 62%, rgba(5,7,13,0.88) 100%),
+        linear-gradient(90deg, rgba(5,7,13,0.35) 0%, transparent 25%);
+    }
+    .hero-photo-caption {
+      position: absolute; left: 18px; right: 18px; bottom: 15px; z-index: 3;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 12.5px; font-weight: 600; color: #e2e8f0;
+    }
+    .hero-photo-tag {
+      background: rgba(5, 7, 13, 0.75); border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      backdrop-filter: blur(6px);
+    }
     .hero-pill {
       display: inline-flex; align-items: center; gap: 8px;
       background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3);
@@ -165,40 +207,37 @@
       width: 100vw;
       min-height: 82vh;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       overflow: hidden;
-      background: #05070d;
-      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      background: #ffffff;
+      border-top: 2px solid #05070d;
       z-index: 2;
     }
     .bleed-bg {
       position: absolute;
-      inset: -24px;
+      inset: -16px;
       background-size: cover;
-      background-position: center;
-      filter: brightness(0.84) contrast(1.06);
-      transform: scale(1.03) translate3d(var(--px, 0px), var(--py, 0px), 0);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s;
+      background-position: 66% center;
+      filter: contrast(1.05);
+      transform: scale(1.02) translate3d(var(--px, 0px), var(--py, 0px), 0);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
-    .bleed-plan:hover .bleed-bg {
-      filter: brightness(0.95) contrast(1.08);
-    }
-    /* Viñeta oscura cinematográfica que integra el plano blanco al tema dark */
+    /* Degradado dark SOLO detrás del texto a la izquierda -> el resto del plano se ve 100% NÍTIDO y BRILLANTE! */
     .bleed-vignette {
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(90deg, rgba(5, 7, 13, 0.95) 0%, rgba(5, 7, 13, 0.78) 34%, rgba(5, 7, 13, 0.22) 68%, rgba(5, 7, 13, 0.85) 100%),
-        linear-gradient(180deg, rgba(5, 7, 13, 0.88) 0%, rgba(5, 7, 13, 0.08) 22%, rgba(5, 7, 13, 0.18) 72%, rgba(5, 7, 13, 0.96) 100%);
+        linear-gradient(90deg, rgba(5, 7, 13, 0.96) 0%, rgba(5, 7, 13, 0.88) 26%, rgba(5, 7, 13, 0.45) 42%, rgba(5, 7, 13, 0.0) 58%),
+        linear-gradient(180deg, rgba(5, 7, 13, 0.55) 0%, transparent 10%, transparent 90%, rgba(5, 7, 13, 0.72) 100%);
       pointer-events: none;
     }
     .bleed-content {
       position: relative;
       z-index: 3;
       width: 100%;
-      padding: 64px 6vw 58px;
-      max-width: 760px;
+      padding: 64px 5vw 58px;
+      max-width: 580px;
     }
     .bleed-num {
       font-family: ui-monospace, SFMono-Regular, monospace;
@@ -551,20 +590,32 @@
   <!-- CONTENEDOR PRINCIPAL (se oculta al abrir un curso completo) -->
   <div id="mainLanding">
     <header class="hero" id="heroBanner">
-      <div class="hero-inner">
-        <span class="hero-pill"><span class="pulse"></span> <span id="txtPill"></span></span>
-        <h1><span id="txtH1a"></span> <span class="grad" id="txtH1b"></span></h1>
-        <p class="hero-sub" id="txtSub"></p>
-        <div class="hero-actions">
-          <a class="btn-glow" href="#planos">Ver Planos a Pantalla Completa ↓</a>
-          <a class="btn-outline" href="#malla">Explorar Malla Curricular</a>
-          <a class="btn-outline" id="heroWa" style="border-color:rgba(16,185,129,0.45);color:#6ee7b7;" href="#" target="_blank" rel="noopener"></a>
+      <div class="hero-grid">
+        <div class="hero-inner">
+          <span class="hero-pill"><span class="pulse"></span> <span id="txtPill"></span></span>
+          <h1><span id="txtH1a"></span> <span class="grad" id="txtH1b"></span></h1>
+          <p class="hero-sub" id="txtSub"></p>
+          <div class="hero-actions">
+            <a class="btn-glow" href="#planos">Ver Planos a Pantalla Completa ↓</a>
+            <a class="btn-outline" href="#malla">Explorar Malla Curricular</a>
+            <a class="btn-outline" id="heroWa" style="border-color:rgba(16,185,129,0.45);color:#6ee7b7;" href="#" target="_blank" rel="noopener"></a>
+          </div>
+          <div class="hero-stats">
+            <div><strong id="stPlans">10</strong><span>Planos A1 / A2</span></div>
+            <div><strong>114</strong><span>Documentos Gratis</span></div>
+            <div><strong>22</strong><span>Cursos con Material</span></div>
+            <div><strong>100%</strong><span>Acceso Abierto</span></div>
+          </div>
         </div>
-        <div class="hero-stats">
-          <div><strong id="stPlans">10</strong><span>Planos A1 / A2</span></div>
-          <div><strong>114</strong><span>Documentos Gratis</span></div>
-          <div><strong>22</strong><span>Cursos con Material</span></div>
-          <div><strong>100%</strong><span>Acceso Abierto</span></div>
+
+        <div class="hero-photo-wrap" id="heroPhotoWrap">
+          <div class="hero-photo-frame">
+            <img id="heroPhotoImg" src="previews/alejandro_estacion_total.jpg" alt="Alejandro José Felipe Huaranga Alan operando Estación Total en campo - Ingeniería Civil" />
+            <div class="hero-photo-caption">
+              <span id="heroPhotoCap">Trabajo de campo · Estación Total</span>
+              <span class="hero-photo-tag">UTP · Ing. Civil</span>
+            </div>
+          </div>
         </div>
       </div>
     </header>
@@ -707,10 +758,11 @@
     document.getElementById('floatWa').href = CFG.linkWhatsapp;
     document.getElementById('lbWa').href = CFG.linkWhatsapp;
 
-    if (CFG.fotoFondoPortada) {
-      const hb = document.getElementById('heroBanner');
-      hb.style.backgroundImage = 'url("' + CFG.fotoFondoPortada + '")';
-      hb.classList.add('has-photo');
+    if (CFG.fotoHeroDerecha) {
+      document.getElementById('heroPhotoImg').src = CFG.fotoHeroDerecha;
+    }
+    if (CFG.leyendaFotoHero) {
+      document.getElementById('heroPhotoCap').textContent = CFG.leyendaFotoHero;
     }
 
     // 2. Movimiento suave con el mouse (luz ambiental + parallax sobre planos full-bleed)
