@@ -1076,18 +1076,19 @@
     function closeLb() { document.getElementById('lb').classList.remove('open'); }
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
 
-    // Parallax suave en la portada aérea de Geomática al bajar
+    // Parallax con inercia suave (lerp) en la portada aérea de Geomática
     const gBg = document.querySelector('.nasa-hero-bg');
-    let gTick = false;
-    window.addEventListener('scroll', () => {
-      if (!gTick) {
-        requestAnimationFrame(() => {
-          if (gBg && window.scrollY < 700) gBg.style.transform = 'translate3d(0,' + (window.scrollY * 0.22) + 'px,0) scale(' + (1 + window.scrollY * 0.0001) + ')';
-          gTick = false;
-        });
-        gTick = true;
+    let gSmooth = window.scrollY, gRaf = false;
+    function gAnim() {
+      const t = window.scrollY;
+      gSmooth += (t - gSmooth) * 0.085;
+      if (gBg && gSmooth < 800) {
+        gBg.style.transform = 'translate3d(0,' + (gSmooth * 0.24).toFixed(2) + 'px,0) scale(' + (1 + gSmooth * 0.00014).toFixed(4) + ')';
       }
-    }, { passive: true });
+      if (Math.abs(t - gSmooth) > 0.3) requestAnimationFrame(gAnim);
+      else gRaf = false;
+    }
+    window.addEventListener('scroll', () => { if (!gRaf) { gRaf = true; requestAnimationFrame(gAnim); } }, { passive: true });
   </script>
 </body>
 </html>
