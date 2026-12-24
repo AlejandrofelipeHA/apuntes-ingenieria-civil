@@ -569,6 +569,100 @@ window.CURSOS_CONTENIDO = {
       }
     ]
   },
+  "100000CV03": {
+    "curso": "MATERIALES DE CONSTRUCCIÓN",
+    "descripcion": "Entregables oficiales del sílabo de MATERIALES DE CONSTRUCCIÓN (4to ciclo), ordenados por unidad/evaluación.",
+    "videosYoutube": [],
+    "secciones": [
+      {
+        "nombre": "Guía de Laboratorio UTP",
+        "archivos": [
+          {
+            "titulo": "Guía Oficial UTP N° 01 — Propiedades del Cemento (100000C03V)",
+            "archivo": "pdfs/MATERIALES_DE_CONSTRUCCION/Guia_01_Propiedades_del_Cemento_UTP.pdf",
+            "vistaPrevia": "",
+            "pesoMB": "1.36",
+            "periodo": "UTP · Ingeniería Civil"
+          }
+        ]
+      },
+      {
+        "nombre": "Material de Clases por Tema (01 → 10)",
+        "archivos": [
+          {
+            "titulo": "Tema 01 — Agregados Pétreos (Parte 1)",
+            "archivo": "pdfs/MATERIALES_DE_CONSTRUCCION/Tema_01_Agregados.pdf",
+            "vistaPrevia": "",
+            "pesoMB": "12.92",
+            "periodo": "UTP · Ingeniería Civil"
+          },
+          {
+            "titulo": "Tema 02 — Agregados Pétreos (Parte 2)",
+            "archivo": "pdfs/MATERIALES_DE_CONSTRUCCION/Tema_02_Agregados.pdf",
+            "vistaPrevia": "",
+            "pesoMB": "9.50",
+            "periodo": "UTP · Ingeniería Civil"
+          },
+          {
+            "titulo": "Tema 03 — Rocas en la Construcción",
+            "archivo": "pdfs/MATERIALES_DE_CONSTRUCCION/Tema_03_Rocas.pdf",
+            "vistaPrevia": "",
+            "pesoMB": "5.05",
+            "periodo": "UTP · Ingeniería Civil"
+          },
+          {
+            "titulo": "Tema 04 — El Cemento Portland",
+            "archivo": "pdfs/MATERIALES_DE_CONSTRUCCION/Tema_04_Cemento.pdf",
+            "vistaPrevia": "",
+            "pesoMB": "6.33",
+            "periodo": "UTP · Ingeniería Civil"
+          },
+          {
+            "titulo": "Tema 05 — El Concreto",
+            "archivo": "pdfs/MATERIALES_DE_CONSTRUCCION/Tema_05_Concreto.pdf",
+            "vistaPrevia": "",
+            "pesoMB": "7.25",
+            "periodo": "UTP · Ingeniería Civil"
+          },
+          {
+            "titulo": "Tema 06 — Unidades de Albañilería (Ladrillos)",
+            "archivo": "pdfs/MATERIALES_DE_CONSTRUCCION/Tema_06_Ladrillos.pdf",
+            "vistaPrevia": "",
+            "pesoMB": "5.69",
+            "periodo": "UTP · Ingeniería Civil"
+          },
+          {
+            "titulo": "Tema 07 — El Yeso",
+            "archivo": "pdfs/MATERIALES_DE_CONSTRUCCION/Tema_07_Yeso.pdf",
+            "vistaPrevia": "",
+            "pesoMB": "3.73",
+            "periodo": "UTP · Ingeniería Civil"
+          },
+          {
+            "titulo": "Tema 08 — La Cal",
+            "archivo": "pdfs/MATERIALES_DE_CONSTRUCCION/Tema_08_Cal.pdf",
+            "vistaPrevia": "",
+            "pesoMB": "13.74",
+            "periodo": "UTP · Ingeniería Civil"
+          },
+          {
+            "titulo": "Tema 09 — La Madera Estructural",
+            "archivo": "pdfs/MATERIALES_DE_CONSTRUCCION/Tema_09_Madera.pdf",
+            "vistaPrevia": "",
+            "pesoMB": "4.96",
+            "periodo": "UTP · Ingeniería Civil"
+          },
+          {
+            "titulo": "Tema 10 — Tuberías e Instalaciones",
+            "archivo": "pdfs/MATERIALES_DE_CONSTRUCCION/Tema_10_Tuberias.pdf",
+            "vistaPrevia": "",
+            "pesoMB": "1.85",
+            "periodo": "UTP · Ingeniería Civil"
+          }
+        ]
+      }
+    ]
+  },
   "100000F3I1": {
     "curso": "FLUIDOS Y TERMODINÁMICA",
     "descripcion": "Entregables oficiales del sílabo de FLUIDOS Y TERMODINÁMICA (4to ciclo), ordenados por unidad/evaluación.",
@@ -708,6 +802,13 @@ window.CURSOS_CONTENIDO = {
             "vistaPrevia": "",
             "pesoMB": "0.61",
             "periodo": "2026-1 - Ciclo 1 Marzo"
+          },
+          {
+            "titulo": "Informe N° 03 — Levantamiento con Cinta y Manejo del Nivel",
+            "archivo": "pdfs/TOPOGRAFIA_-_INGENIERIA_CIVIL/TOPOGRAFIA_-_Informe_03_Levantamiento_Cinta_y_Nivel_-_Alejandro_Huaranga.pdf",
+            "vistaPrevia": "",
+            "pesoMB": "8.38",
+            "periodo": "UTP · Ingeniería Civil"
           },
           {
             "titulo": "Informe de cuarta salida a campo",
