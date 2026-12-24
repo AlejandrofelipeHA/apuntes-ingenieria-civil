@@ -1016,13 +1016,12 @@
       renderYt('all');
     }
 
-    // 6. Footer Editorial Social Links (limpio, sin recuadros tipo IA)
+    // 6. Footer Editorial Social Links (limpio, sin recuadros tipo IA, sin exponer correo personal)
     document.getElementById('footSocialList').innerHTML =
       '<li><a href="' + (CFG.linkWhatsapp || '#') + '" target="_blank" rel="noopener" style="color:#6ee7b7;font-weight:700;">WhatsApp · @Huarang_Acad ↗</a></li>' +
       (CFG.redesSociales || []).map(r =>
         '<li><a href="' + r.url + '" target="_blank" rel="noopener">' + esc(r.nombre) + ' ↗</a></li>'
-      ).join('') +
-      '<li><a href="mailto:' + esc(CFG.correo || '') + '">' + esc(CFG.correo || '') + '</a></li>';
+      ).join('');
 
     // 7. Lightbox
     function openLb(p) {
@@ -1255,6 +1254,15 @@
     }
     window.addEventListener('scroll', () => { if (!rafActive) { rafActive = true; requestAnimationFrame(animateMotion); } }, { passive: true });
     animateMotion();
+
+    // Protección básica contra clic derecho y atajos de inspección de código
+    document.addEventListener('contextmenu', (e) => e.preventDefault());
+    document.addEventListener('keydown', (e) => {
+      const k = (e.key || '').toUpperCase();
+      if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(k)) || (e.ctrlKey && k === 'U')) {
+        e.preventDefault();
+      }
+    });
   </script>
 </body>
 </html>

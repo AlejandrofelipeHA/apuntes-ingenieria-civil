@@ -55,4 +55,12 @@
   document.querySelectorAll('a[href*="wa.me"]').forEach(a => {
     if (a.textContent.includes('Asesoría WSP')) a.textContent = '💬 Consultar por WhatsApp';
   });
+  // Protección básica contra clic derecho y atajos de inspección de código
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toUpperCase();
+    if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(k)) || (e.ctrlKey && k === 'U')) {
+      e.preventDefault();
+    }
+  });
 })();

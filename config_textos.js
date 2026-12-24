@@ -11,13 +11,12 @@ window.MI_CONFIG = {
 
   usuarioWhatsapp: "@Huarang_Acad",
   linkWhatsapp: "https://wa.me/Huarang_Acad?text=Hola%20Alejandro%2C%20vi%20tu%20portafolio%20de%20Ingenier%C3%ADa%20Civil%20y%20quisiera%20consultar%20por%20una%20asesor%C3%ADa%20o%20plano.",
-  correo: "alejandrofelipe.ha@gmail.com",
 
   redesSociales: [
     { nombre: "YouTube · Tu profe Felipe", usuario: "@TuprofeFelipe", url: "https://www.youtube.com/@TuprofeFelipe" },
-    { nombre: "GitHub", usuario: "@AlejandrofelipeHA", url: "https://github.com/AlejandrofelipeHA" },
-    { nombre: "Scribd", usuario: "Documentos UTP", url: "https://es.scribd.com/" },
-    { nombre: "Studocu", usuario: "Apuntes Gratis", url: "https://www.studocu.com/pe" }
+    { nombre: "Facebook", usuario: "Perfil Oficial", url: "https://www.facebook.com/profile.php?id=61594883583105&locale=es_LA" },
+    { nombre: "Scribd", usuario: "Documentos UTP", url: "https://www.scribd.com/user/763937955/ALEJANDRO-JOSE-FELIPE-HUARANGA-ALAN" },
+    { nombre: "Studocu", usuario: "Apuntes Gratis", url: "https://www.studocu.com/pe/user/alejandro-jose-feli-huaranga-alan/9046781" }
   ],
 
   fotosProyectos: [
