@@ -6,24 +6,42 @@ window.MI_CONFIG = {
   nombreCompleto: "Alejandro José Felipe Huaranga Alan",
   etiquetaArriba: "INGENIERÍA CIVIL · UTP · PORTAFOLIO & REPOSITORIO GRATUITO",
   tituloGrande: "Planos, Apuntes y Proyectos de Ingeniería Civil",
-  descripcionPortada: "Planos en AutoCAD Civil 3D, QGIS y Fotogrametría, cursos universitarios ordenados por sílabo (114 PDFs gratis), fotografías de campo y asesorías técnicas.",
+  descripcionPortada: "Encuentra laboratorios, PCs, exámenes finales, libros, planos en AutoCAD Civil 3D / QGIS y modelado BIM en Revit — 100% gratis.",
   fotoHero: "previews/alejandro_estacion_total.jpg",
 
-  // WHATSAPP DE ASESORÍAS
   usuarioWhatsapp: "@Huarang_Acad",
-  linkWhatsapp: "https://wa.me/Huarang_Acad?text=Hola%20Alejandro%2C%20vi%20tus%20planos%20y%20portafolio%20de%20Ingenier%C3%ADa%20Civil%20y%20quisiera%20consultar%20por%20una%20asesor%C3%ADa%20o%20plano.",
+  linkWhatsapp: "https://wa.me/Huarang_Acad?text=Hola%20Alejandro%2C%20vi%20tu%20portafolio%20de%20Ingenier%C3%ADa%20Civil%20y%20quisiera%20consultar%20por%20una%20asesor%C3%ADa%20o%20plano.",
+  correo: "alejandrofelipe.ha@gmail.com",
 
-  // ZONA DE REDES SOCIALES (EDITA TUS ENLACES AQUÍ)
   redesSociales: [
-    { nombre: "WhatsApp Business", usuario: "@Huarang_Acad", url: "https://wa.me/Huarang_Acad?text=Hola%20Alejandro%2C%20vi%20tus%20planos%20y%20portafolio%20de%20Ingenier%C3%ADa%20Civil%20y%20quisiera%20consultar%20por%20una%20asesor%C3%ADa%20o%20plano.", color: "#059669" },
-    { nombre: "YouTube · Tu profe Felipe", usuario: "@TuprofeFelipe", url: "https://www.youtube.com/@TuprofeFelipe", color: "#dc2626" },
-    { nombre: "GitHub", usuario: "@AlejandrofelipeHA", url: "https://github.com/AlejandrofelipeHA", color: "#1e293b" },
-    { nombre: "Scribd", usuario: "Documentos UTP", url: "https://es.scribd.com/", color: "#0284c7" },
-    { nombre: "Studocu", usuario: "Apuntes Gratis", url: "https://www.studocu.com/pe", color: "#2563eb" }
+    { nombre: "YouTube · Tu profe Felipe", usuario: "@TuprofeFelipe", url: "https://www.youtube.com/@TuprofeFelipe" },
+    { nombre: "GitHub", usuario: "@AlejandrofelipeHA", url: "https://github.com/AlejandrofelipeHA" },
+    { nombre: "Scribd", usuario: "Documentos UTP", url: "https://es.scribd.com/" },
+    { nombre: "Studocu", usuario: "Apuntes Gratis", url: "https://www.studocu.com/pe" }
   ],
 
-  // FOTOS DE PROYECTOS UNIVERSITARIOS Y PRIVADOS (AGREGA MÁS FOTOS AQUÍ)
   fotosProyectos: [
+    {
+      tipo: "privado",
+      etiqueta: "REVIT BIM · PROYECTO PRIVADO",
+      titulo: "Modelado 3D Integral en Revit — Cobertura Metálica y Estructura",
+      descripcion: "Modelo BIM arquitectónico y estructural completo con tijerales metálicos, tanque elevado e instalaciones.",
+      imagen: "previews/revit_modelo_3d_estructura.jpg"
+    },
+    {
+      tipo: "privado",
+      etiqueta: "REVIT BIM · ARQUITECTURA Y ESTRUCTURA",
+      titulo: "Sección Isométrica 3D — Muros de Albañilería y Pórticos",
+      descripcion: "Distribución interior, ejes estructurales, columnas de confinamiento y ductos de escalera en Revit.",
+      imagen: "previews/revit_planta_3d_muros.jpg"
+    },
+    {
+      tipo: "privado",
+      etiqueta: "REVIT BIM · DETALLE CONSTRUCTIVO",
+      titulo: "Detalle 3D de Losa Aligerada, Viguetas y Caja de Escalera",
+      descripcion: "Modelado detallado de ladrillo de techo, losa maciza, vigas de amarre y encuentro de muros portantes.",
+      imagen: "previews/revit_detalle_losa_escalera.jpg"
+    },
     {
       tipo: "privado",
       etiqueta: "TRABAJO DE CAMPO · PRIVADO",
@@ -32,72 +50,29 @@ window.MI_CONFIG = {
       imagen: "previews/alejandro_estacion_total.jpg"
     },
     {
-      tipo: "universitario",
-      etiqueta: "GEOMÁTICA · PROYECTO FINAL",
-      titulo: "Vuelo Fotogramétrico con Dron — Bocatoma Monsefú–Reque",
-      descripcion: "Captura aérea RPAS para generación de ortomosaico y modelos digitales de elevación (10 ha).",
-      imagen: "geomatica_assets/dron/foto_dron_1.jpg",
-      enlace: "geomatica.html"
-    },
-    {
-      tipo: "universitario",
-      etiqueta: "GEOMÁTICA · INFRAESTRUCTURA HIDRÁULICA",
-      titulo: "Canal Principal y Zona Agrícola — Toma Aérea DJI",
-      descripcion: "Registro aéreo georreferenciado con puntos de control geodésico PG-01 y PG-02.",
-      imagen: "geomatica_assets/dron/foto_dron_2.jpg",
-      enlace: "geomatica.html"
-    },
-    {
       tipo: "privado",
       etiqueta: "AUTOCAD · OBRA CIVIL",
       titulo: "Plano de Ubicación, Localización y Corte de Vereda",
-      descripcion: "Elaboración de expediente técnico gráfico Esc. 1/500 y 1/20 con especificaciones de resane.",
+      descripcion: "Expediente técnico gráfico Esc. 1/500 y 1/20 con especificaciones de rotura y resane de pavimento.",
       imagen: "previews/CONSTRUCCION_-_Plano_Ubicacion_y_Corte_Vereda_-_Alejandro_Huaranga.jpg"
     },
     {
       tipo: "universitario",
-      etiqueta: "GEOMÁTICA · ORTOFOTO Y DEM",
-      titulo: "Vista Panorámica del Área de Estudio (Dron DJI)",
-      descripcion: "Insumo base para el procesamiento en Agisoft Metashape y cartografía en QGIS.",
-      imagen: "geomatica_assets/dron/foto_dron_3.jpg",
-      enlace: "geomatica.html"
-    },
-    {
-      tipo: "universitario",
-      etiqueta: "GEOMÁTICA · CANAL DE RIEGO",
-      titulo: "Trazo de Infraestructura Hidráulica desde Dron",
-      descripcion: "Verificación de alineamiento y secciones transversales en campo.",
-      imagen: "geomatica_assets/dron/foto_dron_4.jpg",
+      etiqueta: "GEOMÁTICA · PROYECTO FINAL",
+      titulo: "Planimetría con Ortofoto (10 ha) — Bocatoma Monsefú–Reque",
+      descripcion: "Levantamiento geodésico y fotogramétrico con dron DJI, puntos PG-01/PG-02 y cartografía en Civil 3D y QGIS.",
+      imagen: "previews/GEOMATICA_-_Plano_A1_Planimetria_Proyecto_Final_-_Alejandro_Huaranga.jpg",
       enlace: "geomatica.html"
     }
   ],
 
-  // VIDEOS PROPIOS EN YOUTUBE — CANAL "Tu profe Felipe" (@TuprofeFelipe)
-  // Puedes agregar más cursos/listas cambiando "curso" (la web crea los filtros sola!)
   videosYoutube: [
-    {
-      titulo: "Función cuadrática, raíz cuadrada y valor absoluto",
-      curso: "Cálculo I · UTP",
-      url: "https://youtu.be/GaNz6MJ73_U"
-    },
-    {
-      titulo: "Funciones, Dominio y Rango — Cálculo I UTP",
-      curso: "Cálculo I · UTP",
-      url: "https://youtu.be/h8svlew3rRo"
-    },
-    {
-      titulo: "Definición de Derivadas y Tablas — Cálculo I UTP",
-      curso: "Cálculo I · UTP",
-      url: "https://youtu.be/JziuoZtV0pg"
-    },
-    {
-      titulo: "Derivadas Trigonométricas, Regla de la Cadena e Implícitas",
-      curso: "Cálculo I · UTP",
-      url: "https://youtu.be/G06NuSPe0Ck"
-    }
+    { titulo: "Función cuadrática, raíz cuadrada y valor absoluto", curso: "Cálculo I · UTP", url: "https://youtu.be/GaNz6MJ73_U" },
+    { titulo: "Funciones, Dominio y Rango — Cálculo I UTP", curso: "Cálculo I · UTP", url: "https://youtu.be/h8svlew3rRo" },
+    { titulo: "Definición de Derivadas y Tablas — Cálculo I UTP", curso: "Cálculo I · UTP", url: "https://youtu.be/JziuoZtV0pg" },
+    { titulo: "Derivadas Trigonométricas, Regla de la Cadena e Implícitas", curso: "Cálculo I · UTP", url: "https://youtu.be/G06NuSPe0Ck" }
   ],
 
-  // PLANOS DEL CARRUSEL
   planos: [
   {
     "title": "Plano de Ubicación, Localización y Corte de Vereda (Esc. 1/500 · 1/20)",

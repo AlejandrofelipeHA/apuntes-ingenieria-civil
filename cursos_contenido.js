@@ -916,34 +916,13 @@ window.CURSOS_CONTENIDO = {
     "videosYoutube": [],
     "secciones": [
       {
-        "nombre": "Laboratorios (Lab 01 → Lab 05)",
+        "nombre": "Laboratorios y Proyecto Final",
         "archivos": [
           {
-            "titulo": "Plano A1 de BMs Geodésicos - Monterrico (Esc. 1:500)",
-            "archivo": "pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_BMs_Monterrico_1-500_-_Alejandro_Huaranga.pdf",
-            "vistaPrevia": "previews/GEOMATICA_-_Plano_A1_BMs_Monterrico_1-500_-_Alejandro_Huaranga.jpg",
-            "pesoMB": "2.68",
-            "periodo": "2026-2 - Ciclo 2 Agosto"
-          },
-          {
-            "titulo": "Plano A2 de Ubicación y Localización - Monterrico (Esc. 1:500)",
-            "archivo": "pdfs/GEOMATICA/GEOMATICA_-_Plano_A2_Ubicacion_Monterrico_1-500_-_Alejandro_Huaranga.pdf",
-            "vistaPrevia": "previews/GEOMATICA_-_Plano_A2_Ubicacion_Monterrico_1-500_-_Alejandro_Huaranga.jpg",
-            "pesoMB": "1.30",
-            "periodo": "2026-2 - Ciclo 2 Agosto"
-          },
-          {
-            "titulo": "Plano Topográfico Final - Sector Monterrico",
-            "archivo": "pdfs/GEOMATICA/GEOMATICA_-_Plano_Topografico_Monterrico_Final_-_Alejandro_Huaranga.pdf",
-            "vistaPrevia": "previews/GEOMATICA_-_Plano_Topografico_Monterrico_Final_-_Alejandro_Huaranga.jpg",
-            "pesoMB": "1.36",
-            "periodo": "2026-2 - Ciclo 2 Agosto"
-          },
-          {
-            "titulo": "Plano A1 de Modelos Digitales de Elevación (DEM)",
-            "archivo": "pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Modelos_Digitales_Elevacion_DEM_-_Alejandro_Huaranga.pdf",
-            "vistaPrevia": "previews/GEOMATICA_-_Plano_A1_Modelos_Digitales_Elevacion_DEM_-_Alejandro_Huaranga.jpg",
-            "pesoMB": "23.31",
+            "titulo": "LAB2. TAREA (Subir portada virtual con enlace OneDrive d",
+            "archivo": "pdfs/GEOMATICA/GEOMATICA_-_LAB2_TAREA_Subir_portada_virtual_con_e_-_Alejandro_Huaranga.pdf",
+            "vistaPrevia": "",
+            "pesoMB": "4.58",
             "periodo": "2026-2 - Ciclo 2 Agosto"
           },
           {
@@ -954,48 +933,17 @@ window.CURSOS_CONTENIDO = {
             "periodo": "2026-2 - Ciclo 2 Agosto"
           },
           {
-            "titulo": "LAB2. TAREA (Subir portada virtual con enlace OneDrive d",
-            "archivo": "pdfs/GEOMATICA/GEOMATICA_-_LAB2_TAREA_Subir_portada_virtual_con_e_-_Alejandro_Huaranga.pdf",
-            "vistaPrevia": "",
-            "pesoMB": "4.58",
-            "periodo": "2026-2 - Ciclo 2 Agosto"
-          }
-        ]
-      },
-      {
-        "nombre": "Proyecto Final — Documentación",
-        "archivos": [
-          {
-            "titulo": "Proyecto Final de Geomática - Resumen Ejecutivo",
-            "archivo": "pdfs/GEOMATICA/GEOMATICA_-_Proyecto_Final_Resumen_Ejecutivo_-_Alejandro_Huaranga.pdf",
-            "vistaPrevia": "",
-            "pesoMB": "0.21",
+            "titulo": "Plano A1 de BMs Geodésicos - Monterrico (Esc. 1:500)",
+            "archivo": "pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_BMs_Monterrico_1-500_-_Alejandro_Huaranga.pdf",
+            "vistaPrevia": "previews/GEOMATICA_-_Plano_A1_BMs_Monterrico_1-500_-_Alejandro_Huaranga.jpg",
+            "pesoMB": "2.68",
             "periodo": "2026-2 - Ciclo 2 Agosto"
           },
           {
-            "titulo": "Proyecto Final de Geomática - Memoria Descriptiva Completa",
-            "archivo": "pdfs/GEOMATICA/GEOMATICA_-_Proyecto_Final_Memoria_Descriptiva_-_Alejandro_Huaranga.pdf",
-            "vistaPrevia": "",
-            "pesoMB": "5.91",
-            "periodo": "2026-2 - Ciclo 2 Agosto"
-          }
-        ]
-      },
-      {
-        "nombre": "Proyecto Final — Planos A1 / A2",
-        "archivos": [
-          {
-            "titulo": "Plano A2 de Localización y Ubicación - Proyecto Final",
-            "archivo": "pdfs/GEOMATICA/GEOMATICA_-_Plano_A2_Localizacion_y_Ubicacion_-_Alejandro_Huaranga.pdf",
-            "vistaPrevia": "previews/GEOMATICA_-_Plano_A2_Localizacion_y_Ubicacion_-_Alejandro_Huaranga.jpg",
-            "pesoMB": "21.11",
-            "periodo": "2026-2 - Ciclo 2 Agosto"
-          },
-          {
-            "titulo": "Plano Clave A1 - Distribución de Láminas del Proyecto",
-            "archivo": "pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Clave_Proyecto_Final_-_Alejandro_Huaranga.pdf",
-            "vistaPrevia": "previews/GEOMATICA_-_Plano_A1_Clave_Proyecto_Final_-_Alejandro_Huaranga.jpg",
-            "pesoMB": "14.94",
+            "titulo": "Plano A1 de Modelos Digitales de Elevación (DEM)",
+            "archivo": "pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Modelos_Digitales_Elevacion_DEM_-_Alejandro_Huaranga.pdf",
+            "vistaPrevia": "previews/GEOMATICA_-_Plano_A1_Modelos_Digitales_Elevacion_DEM_-_Alejandro_Huaranga.jpg",
+            "pesoMB": "23.31",
             "periodo": "2026-2 - Ciclo 2 Agosto"
           },
           {
@@ -1013,10 +961,52 @@ window.CURSOS_CONTENIDO = {
             "periodo": "2026-2 - Ciclo 2 Agosto"
           },
           {
+            "titulo": "Plano A2 de Localización y Ubicación - Proyecto Final",
+            "archivo": "pdfs/GEOMATICA/GEOMATICA_-_Plano_A2_Localizacion_y_Ubicacion_-_Alejandro_Huaranga.pdf",
+            "vistaPrevia": "previews/GEOMATICA_-_Plano_A2_Localizacion_y_Ubicacion_-_Alejandro_Huaranga.jpg",
+            "pesoMB": "21.11",
+            "periodo": "2026-2 - Ciclo 2 Agosto"
+          },
+          {
+            "titulo": "Plano A2 de Ubicación y Localización - Monterrico (Esc. 1:500)",
+            "archivo": "pdfs/GEOMATICA/GEOMATICA_-_Plano_A2_Ubicacion_Monterrico_1-500_-_Alejandro_Huaranga.pdf",
+            "vistaPrevia": "previews/GEOMATICA_-_Plano_A2_Ubicacion_Monterrico_1-500_-_Alejandro_Huaranga.jpg",
+            "pesoMB": "1.30",
+            "periodo": "2026-2 - Ciclo 2 Agosto"
+          },
+          {
+            "titulo": "Plano Clave A1 - Distribución de Láminas del Proyecto",
+            "archivo": "pdfs/GEOMATICA/GEOMATICA_-_Plano_A1_Clave_Proyecto_Final_-_Alejandro_Huaranga.pdf",
+            "vistaPrevia": "previews/GEOMATICA_-_Plano_A1_Clave_Proyecto_Final_-_Alejandro_Huaranga.jpg",
+            "pesoMB": "14.94",
+            "periodo": "2026-2 - Ciclo 2 Agosto"
+          },
+          {
             "titulo": "Plano Técnico PG-02 - Levantamiento Bocatoma Reque Monsefú",
             "archivo": "pdfs/GEOMATICA/GEOMATICA_-_Plano_PG-02_Bocatoma_Reque_Monsefu_-_Alejandro_Huaranga.pdf",
             "vistaPrevia": "previews/GEOMATICA_-_Plano_PG-02_Bocatoma_Reque_Monsefu_-_Alejandro_Huaranga.jpg",
             "pesoMB": "1.20",
+            "periodo": "2026-2 - Ciclo 2 Agosto"
+          },
+          {
+            "titulo": "Plano Topográfico Final - Sector Monterrico",
+            "archivo": "pdfs/GEOMATICA/GEOMATICA_-_Plano_Topografico_Monterrico_Final_-_Alejandro_Huaranga.pdf",
+            "vistaPrevia": "previews/GEOMATICA_-_Plano_Topografico_Monterrico_Final_-_Alejandro_Huaranga.jpg",
+            "pesoMB": "1.36",
+            "periodo": "2026-2 - Ciclo 2 Agosto"
+          },
+          {
+            "titulo": "Proyecto Final de Geomática - Memoria Descriptiva Completa",
+            "archivo": "pdfs/GEOMATICA/GEOMATICA_-_Proyecto_Final_Memoria_Descriptiva_-_Alejandro_Huaranga.pdf",
+            "vistaPrevia": "",
+            "pesoMB": "5.91",
+            "periodo": "2026-2 - Ciclo 2 Agosto"
+          },
+          {
+            "titulo": "Proyecto Final de Geomática - Resumen Ejecutivo",
+            "archivo": "pdfs/GEOMATICA/GEOMATICA_-_Proyecto_Final_Resumen_Ejecutivo_-_Alejandro_Huaranga.pdf",
+            "vistaPrevia": "",
+            "pesoMB": "0.21",
             "periodo": "2026-2 - Ciclo 2 Agosto"
           }
         ]
@@ -1039,21 +1029,21 @@ window.CURSOS_CONTENIDO = {
             "periodo": "2026-2 - Ciclo 2 Agosto"
           },
           {
-            "titulo": "INFORMES 2, 3 Y 4",
+            "titulo": "Lab 02 — Diseño de Mezcla Sin Aditivo",
             "archivo": "pdfs/TECNOLOGIA_DEL_CONCRETO/TECNOLOGIA_DEL_CONCRETO_-_INFORMES_2_3_Y_4_-_Alejandro_Huaranga.pdf",
             "vistaPrevia": "",
             "pesoMB": "3.53",
             "periodo": "2026-2 - Ciclo 2 Agosto"
           },
           {
-            "titulo": "INFORMES 2, 3 Y 4",
+            "titulo": "Lab 03 — Diseño de Mezcla Con Aditivos",
             "archivo": "pdfs/TECNOLOGIA_DEL_CONCRETO/TECNOLOGIA_DEL_CONCRETO_-_INFORMES_2_3_Y_4_-_Alejandro_Huaranga_2.pdf",
             "vistaPrevia": "",
             "pesoMB": "3.56",
             "periodo": "2026-2 - Ciclo 2 Agosto"
           },
           {
-            "titulo": "INFORMES 2, 3 Y 4",
+            "titulo": "Lab 04 — Esclerometría y Diamantinas",
             "archivo": "pdfs/TECNOLOGIA_DEL_CONCRETO/TECNOLOGIA_DEL_CONCRETO_-_INFORMES_2_3_Y_4_-_Alejandro_Huaranga_3.pdf",
             "vistaPrevia": "",
             "pesoMB": "0.65",
@@ -1134,5 +1124,11 @@ window.CURSOS_CONTENIDO = {
         ]
       }
     ]
+  },
+  "100000IN78": {
+    "curso": "MECÁNICA DE FLUIDOS",
+    "descripcion": "Entregables oficiales del sílabo de MECÁNICA DE FLUIDOS (6to ciclo), ordenados por unidad/evaluación.",
+    "videosYoutube": [],
+    "secciones": []
   }
 };
