@@ -326,24 +326,35 @@
     .cn-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 7px; font-size: 10.5px; color: var(--muted); }
     .cn-badge { background: #eef4ff; color: var(--accent); padding: 2px 6px; border-radius: 3px; font-weight: 700; font-size: 10px; }
 
-    /* MODAL INSTANTÁNEO DE CURSO (CERO SCROLL EN CELULAR Y PC!) */
+    /* PANEL LATERAL DE CURSO (DRAWER LIMPIO Y GRATUITO — CERO ASPECTO DE POPUP/ANUNCIO) */
     .cmodal-bg {
-      position: fixed; inset: 0; z-index: 2800; background: rgba(11,14,20,0.72); backdrop-filter: blur(5px);
-      display: none; align-items: center; justify-content: center; padding: 16px;
+      position: fixed; inset: 0; z-index: 2800; background: rgba(11,14,20,0.22);
+      display: none; justify-content: flex-end; align-items: stretch;
     }
     .cmodal-bg.open { display: flex; }
     .cmodal {
-      background: #fff; color: var(--ink); border-radius: 10px; max-width: 540px; width: 100%;
-      overflow: hidden; box-shadow: 0 28px 70px rgba(0,0,0,0.42);
-      animation: modalPop 0.2s cubic-bezier(0.16,1,0.3,1);
+      background: #fff; color: var(--ink); width: 100%; max-width: 460px; height: 100%;
+      display: flex; flex-direction: column; overflow: hidden;
+      border-left: 1px solid var(--gray-line); box-shadow: -12px 0 38px rgba(15,23,42,0.14);
+      animation: drawerSlide 0.22s cubic-bezier(0.16,1,0.3,1);
     }
-    @keyframes modalPop { from { opacity: 0; transform: translateY(16px) scale(0.97); } to { opacity: 1; transform: none; } }
-    .cmodal-h { background: var(--dark); color: #fff; padding: 20px 22px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-    .cmodal-h h3 { margin: 5px 0 0; font-size: 20px; font-weight: 800; line-height: 1.2; }
-    .cmodal-x { background: rgba(255,255,255,0.14); color: #fff; border: none; width: 32px; height: 32px; border-radius: 6px; cursor: pointer; font-size: 16px; flex-shrink: 0; }
-    .cmodal-b { padding: 20px 22px 24px; max-height: 70vh; overflow-y: auto; }
-    .cm-item { padding: 9px 12px; border-left: 3px solid var(--accent); background: var(--gray-bg); margin-bottom: 7px; font-size: 13px; font-weight: 600; color: var(--ink); display: flex; justify-content: space-between; gap: 10px; text-decoration: none; }
-    .cm-item:hover { background: #eef4ff; }
+    @keyframes drawerSlide { from { opacity: 0; transform: translateX(36px); } to { opacity: 1; transform: none; } }
+    .cmodal-h { background: #fff; color: var(--ink); padding: 22px 24px 18px; border-bottom: 1px solid var(--gray-line); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .cmodal-h h3 { margin: 6px 0 0; font-size: 21px; font-weight: 800; line-height: 1.2; color: var(--ink); letter-spacing: -0.3px; }
+    .cmodal-x { background: var(--gray-bg); color: var(--ink); border: 1px solid var(--gray-line); width: 34px; height: 34px; border-radius: 6px; cursor: pointer; font-size: 16px; flex-shrink: 0; }
+    .cmodal-x:hover { background: var(--ink); color: #fff; }
+    .cmodal-b { padding: 20px 24px 28px; flex: 1; overflow-y: auto; }
+    .cm-free { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px; color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+    .cm-sec { font-family: var(--mono); font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin: 18px 0 10px; }
+    .cm-item { padding: 10px 12px; border: 1px solid var(--gray-line); border-left: 3px solid var(--accent); border-radius: 5px; background: #fff; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: var(--ink); display: flex; justify-content: space-between; align-items: center; gap: 10px; text-decoration: none; transition: background 0.15s, border-color 0.15s; }
+    .cm-item:hover { background: #f8fafc; border-color: var(--accent); }
+    .cm-help { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--gray-line); font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .cm-help a { color: #059669; font-weight: 700; text-decoration: none; }
+    .cm-help a:hover { text-decoration: underline; }
+    @media (max-width: 680px) {
+      .cmodal-bg { align-items: flex-end; }
+      .cmodal { max-width: 100%; height: auto; max-height: 82vh; border-left: none; border-radius: 14px 14px 0 0; }
+    }
 
     /* PROYECTOS Y YOUTUBE */
     .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -813,7 +824,7 @@
     <div class="cmodal">
       <div class="cmodal-h">
         <div>
-          <div style="font-family:var(--mono);font-size:11px;color:#93c5fd;" id="cmMeta"></div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:600;letter-spacing:0.6px;" id="cmMeta"></div>
           <h3 id="cmTitle"></h3>
         </div>
         <button class="cmodal-x" onclick="closeCourseModal()">✕</button>
@@ -1133,19 +1144,23 @@
       const waCourse = 'https://wa.me/Huarang_Acad?text=' + encodeURIComponent('Hola Alejandro, necesito ayuda o asesoría en el curso de ' + c.name + ' (UTP).');
       let html = '';
       if (!c.dedicated && c.docs.length === 0) {
-        html = '<p style="margin:0 0 18px;color:var(--muted);font-size:14.5px;">Todavía no hay archivos públicos subidos de este curso, pero puedo ayudarte directamente con tus tareas o exámenes.</p>' +
-               '<a class="btn btn-wa" style="width:100%;" href="' + waCourse + '" target="_blank" rel="noopener">💬 Consultar por WhatsApp (@Huarang_Acad) →</a>';
+        html = '<p style="margin:0 0 16px;color:var(--muted);font-size:14.5px;line-height:1.6;">Aún estoy recopilando los apuntes públicos de este curso. Si buscas un tema puntual o necesitas apoyo, puedes escribirme.</p>' +
+               '<div class="cm-help" style="margin-top:8px;">¿Buscas material o asesoría en <strong>' + esc(c.name) + '</strong>? <a href="' + waCourse + '" target="_blank" rel="noopener">Escribir por WhatsApp →</a></div>';
       } else {
+        html += '<div class="cm-free">✓ ACCESO LIBRE · 100% GRATUITO</div>';
         if (c.dedicated) {
-          html += '<a class="btn btn-dark" style="width:100%;margin-bottom:14px;" href="' + c.dedicated.url + '">Abrir Curso Completo (' + esc(c.dedicated.badge) + ') →</a>';
-          html += '<p style="margin:0 0 16px;font-size:14px;color:var(--ink-2);line-height:1.55;">' + esc(c.dedicated.summary) + '</p>';
+          html += '<p style="margin:0 0 16px;font-size:14px;color:var(--ink-2);line-height:1.6;">' + esc(c.dedicated.summary) + '</p>';
+          html += '<a class="btn btn-blue" style="width:100%;" href="' + c.dedicated.url + '">Entrar al curso completo gratis →</a>';
         } else {
-          html += '<button class="btn btn-dark" style="width:100%;margin-bottom:14px;" onclick="closeCourseModal();openFullCourse(\'' + c.code + '\')">Abrir Curso Completo (' + c.docs.length + ' PDFs) →</button>';
-          for (const d of c.docs.slice(0, 5)) {
-            html += '<a class="cm-item" href="' + d.url + '" target="_blank" rel="noopener"><span>' + esc(d.title) + '</span><span style="color:var(--muted);font-size:11.5px;white-space:nowrap;">PDF ↗</span></a>';
+          html += '<button class="btn btn-blue" style="width:100%;" onclick="closeCourseModal();openFullCourse(\'' + c.code + '\')">Ver todos los archivos (' + c.docs.length + ' PDFs gratis) →</button>';
+        }
+        if (c.docs.length > 0) {
+          html += '<div class="cm-sec">Acceso directo a PDFs (' + c.docs.length + ')</div>';
+          for (const d of c.docs.slice(0, 6)) {
+            html += '<a class="cm-item" href="' + d.url + '" target="_blank" rel="noopener"><span>' + esc(d.title) + '</span><span style="color:var(--accent);font-family:var(--mono);font-size:11px;white-space:nowrap;">PDF ↗</span></a>';
           }
         }
-        html += '<a class="btn btn-wa" style="width:100%;margin-top:10px;" href="' + waCourse + '" target="_blank" rel="noopener">💬 ¿Necesitas ayuda en ' + esc(c.name) + '?</a>';
+        html += '<div class="cm-help">¿Necesitas ayuda personalizada, resolver una práctica o un plano de <strong>' + esc(c.name) + '</strong>? <a href="' + waCourse + '" target="_blank" rel="noopener">Consultar por WhatsApp →</a></div>';
       }
       document.getElementById('cmBody').innerHTML = html;
       document.getElementById('courseModalBg').classList.add('open');
